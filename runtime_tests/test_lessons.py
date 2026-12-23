@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from scripts.lesson_code import answers_path, blocks, consoles
@@ -38,11 +39,6 @@ def documents():
 
 class LessonTests(unittest.TestCase):
     def setUp(self):
-        folder = tempfile.TemporaryDirectory()
-        self.addCleanup(folder.cleanup)
-        self.project = Path(folder.name) / "stockroom"
-        shutil.copytree(ROOT / "stockroom", self.project,
-                        ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
         # With CI or BUILD_NUMBER set, pytest prints a longer summary than a
         # learner sees in a terminal.
         self.environment = {k: v for k, v in os.environ.items()
@@ -50,20 +46,28 @@ class LessonTests(unittest.TestCase):
                             and not k.startswith(("PYTEST_", "COV_", "COVERAGE_"))}
         self.environment.update(COLUMNS="80", PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
 
-    def run_python(self, *arguments):
-        return subprocess.run([sys.executable, *arguments], cwd=self.project,
-                              env=self.environment, capture_output=True, text=True,
-                              encoding="utf-8", timeout=120)
+    def run_consoles(self, path):
+        """Run the commands of one document, in order, in its own copy of the project."""
+        found = []
+        with tempfile.TemporaryDirectory() as folder:
+            project = Path(folder) / "stockroom"
+            shutil.copytree(ROOT / "stockroom", project,
+                            ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+            for command, output in consoles((ROOT / path).read_text(encoding="utf-8")):
+                result = subprocess.run(
+                    [sys.executable, *shlex.split(command)[1:]], cwd=project,
+                    env=self.environment, capture_output=True, text=True,
+                    encoding="utf-8", timeout=120)
+                found.append((path, command, output, result.stdout + result.stderr))
+        return found
 
     def test_consoles_show_the_real_output(self):
-        total = 0
-        for path in documents():
-            for command, output in consoles((ROOT / path).read_text(encoding="utf-8")):
-                total += 1
-                with self.subTest(path=path, command=command):
-                    result = self.run_python(*shlex.split(command)[1:])
-                    self.assertEqual(normalized(result.stdout + result.stderr), normalized(output))
-        self.assertGreater(total, 0)
+        with ThreadPoolExecutor(4) as pool:
+            found = [run for runs in pool.map(self.run_consoles, documents()) for run in runs]
+        self.assertGreater(len(found), 0)
+        for path, command, output, real in found:
+            with self.subTest(path=path, command=command):
+                self.assertEqual(normalized(real), normalized(output))
 
     def test_python_sessions_show_the_real_output(self):
         total = 0

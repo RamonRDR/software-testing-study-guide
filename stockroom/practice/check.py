@@ -21,11 +21,14 @@ import subprocess
 import sys
 import tempfile
 import xml.etree.ElementTree as ElementTree
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
 RULES = "stockroom/rules.py"
 TIMEOUT = 60
+# Each defect has its own copy and its own process, so a few can run together.
+WORKERS = 4
 
 
 class CheckError(Exception):
@@ -126,8 +129,9 @@ def check(suite, names, project=PROJECT, catalog=None, any_order=False):
     if any_order:
         require_any_order(project, suite)
     caught = {}
-    for name in names:
-        process, outcomes = run_suite(project, suite, defects[name])
+    with ThreadPoolExecutor(WORKERS) as pool:
+        runs = list(pool.map(lambda name: run_suite(project, suite, defects[name]), names))
+    for name, (process, outcomes) in zip(names, runs):
         # Only a test that ran and failed counts, not a suite that broke.
         if process.returncode not in (0, 1) or len(outcomes) != count:
             raise CheckError(f"the suite could not run with {name}\n\n"
