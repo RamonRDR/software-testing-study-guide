@@ -1,0 +1,133 @@
+{
+  "defects": {
+    "m02-restock-list-out-of-order": {
+      "file": "stockroom/stock.py",
+      "description": "products are listed in the order they were added",
+      "old": "for sku in sorted(self._products)]",
+      "new": "for sku in self._products]"
+    },
+    "m02-days-left-converts-text": {
+      "file": "stockroom/forecast.py",
+      "description": "daily_use that is not a number is converted",
+      "old": "raise TypeError(\"daily_use must be a number\")",
+      "new": "daily_use = float(daily_use)"
+    },
+    "m02-days-left-accepts-any-number": {
+      "file": "stockroom/forecast.py",
+      "description": "daily_use may be zero or negative",
+      "old": "if not daily_use > 0:",
+      "new": "if False:"
+    },
+    "m02-minimum-is-refused": {
+      "description": "the smallest valid number is refused",
+      "old": "if value < minimum:",
+      "new": "if value <= minimum:"
+    },
+    "m02-below-minimum-is-accepted": {
+      "description": "one less than the smallest valid number is accepted",
+      "old": "if value < minimum:",
+      "new": "if value < minimum - 1:"
+    },
+    "m02-order-ships-one-too-many": {
+      "file": "stockroom/orders.py",
+      "description": "an order for one unit above the stock ships",
+      "old": "if amount <= product.quantity:",
+      "new": "if amount <= product.quantity + 1:"
+    },
+    "m02-backorder-needs-payment": {
+      "file": "stockroom/orders.py",
+      "description": "an unpaid order without stock is rejected",
+      "old": "\"backorder\" if backorder_allowed else",
+      "new": "\"backorder\" if backorder_allowed and paid else"
+    },
+    "m02-sku-accepts-lowercase": {
+      "description": "a SKU with lowercase letters is accepted",
+      "old": "re.compile(r\"[A-Z]{3}-[0-9]{3}\")",
+      "new": "re.compile(r\"[A-Za-z]{3}-[0-9]{3}\")"
+    },
+    "m02-name-accepts-spaces": {
+      "description": "a name with only spaces is accepted",
+      "old": "if not self.name.strip():",
+      "new": "if not self.name:"
+    },
+    "m02-quantity-accepts-negatives": {
+      "description": "a negative quantity is accepted",
+      "old": "\"quantity\", self.quantity, minimum=0",
+      "new": "\"quantity\", self.quantity, minimum=self.quantity"
+    },
+    "m02-reorder-point-accepts-negatives": {
+      "description": "a negative reorder point is accepted",
+      "old": "self.reorder_point, minimum=0",
+      "new": "self.reorder_point, minimum=self.reorder_point"
+    },
+    "m02-add-changes-before-failing": {
+      "file": "stockroom/stock.py",
+      "description": "add replaces the product and only then refuses the repeated SKU",
+      "old": "        if product.sku in self._products:\n            raise ValueError(f\"{product.sku} is already in the stock\")\n        self._products[product.sku] = product\n",
+      "new": "        repeated = product.sku in self._products\n        self._products[product.sku] = product\n        if repeated:\n            raise ValueError(f\"{product.sku} is already in the stock\")\n"
+    }
+  },
+  "exercises": {
+    "m02/from-rule-to-cases": {
+      "defects": [
+        "restock-always",
+        "m02-restock-list-out-of-order"
+      ],
+      "start": "MISSED"
+    },
+    "m02/equivalence-partitions": {
+      "defects": [
+        "days-left-rounds",
+        "m02-days-left-accepts-any-number",
+        "m02-days-left-converts-text"
+      ],
+      "start": "MISSED"
+    },
+    "m02/boundary-values": {
+      "defects": [
+        "m02-below-minimum-is-accepted",
+        "m02-minimum-is-refused",
+        "decision-refuses-last-unit",
+        "m02-order-ships-one-too-many"
+      ],
+      "start": "MISSED"
+    },
+    "m02/parametrization": {
+      "defects": [
+        "days-left-rounds"
+      ],
+      "start": "MISSED"
+    },
+    "m02/decision-tables": {
+      "defects": [
+        "decision-ignores-payment",
+        "decision-ignores-backorder",
+        "m02-backorder-needs-payment"
+      ],
+      "start": "MISSED"
+    },
+    "m02/negative-cases": {
+      "defects": [
+        "m02-sku-accepts-lowercase",
+        "m02-name-accepts-spaces",
+        "m02-quantity-accepts-negatives",
+        "m02-reorder-point-accepts-negatives"
+      ],
+      "start": "MISSED"
+    },
+    "m02/state-after-failure": {
+      "defects": [
+        "remove-all-changes-before-failing"
+      ],
+      "start": "MISSED"
+    },
+    "m02/invariants-and-properties": {
+      "defects": [
+        "receive-ignores-amount",
+        "remove-ignores-amount",
+        "remove-rejects-last-unit"
+      ],
+      "start": "MISSED"
+    }
+  }
+}
