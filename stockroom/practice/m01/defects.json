@@ -1,0 +1,79 @@
+{
+  "defects": {
+    "m01-remove-all-stops-early": {
+      "file": "stockroom/stock.py",
+      "description": "remove_all changes only the first product",
+      "old": "        self._products.update(changed)",
+      "new": "        self._products.update(list(changed.items())[:1])"
+    },
+    "m01-receive-accepts-zero": {
+      "file": "stockroom/rules.py",
+      "description": "receive accepts zero units",
+      "old": "\"\"\"Return the product with amount more units.\"\"\"\n    _require_whole_number(\"amount\", amount, minimum=1)",
+      "new": "\"\"\"Return the product with amount more units.\"\"\"\n    _require_whole_number(\"amount\", amount, minimum=0)"
+    },
+    "m01-remove-loses-its-error": {
+      "file": "stockroom/rules.py",
+      "description": "remove no longer raises InsufficientStock",
+      "old": "if amount > product.quantity:",
+      "new": "if False:"
+    },
+    "m01-error-shows-wrong-stock": {
+      "file": "stockroom/rules.py",
+      "description": "the InsufficientStock message shows the wrong stock",
+      "old": "has {product.quantity} units",
+      "new": "has {amount} units"
+    },
+    "m01-products-keep-entry-order": {
+      "file": "stockroom/stock.py",
+      "description": "products come in the order in which they were added",
+      "old": "for sku in sorted(self._products)]",
+      "new": "for sku in self._products]"
+    }
+  },
+  "exercises": {
+    "m01/assert-and-introspection": {
+      "defects": [
+        "remove-adds-units",
+        "remove-ignores-amount"
+      ],
+      "start": "MISSED"
+    },
+    "m01/arrange-act-assert": {
+      "defects": [
+        "remove-ignores-amount",
+        "m01-remove-all-stops-early"
+      ],
+      "start": "MISSED"
+    },
+    "m01/test-names": {
+      "defects": [
+        "remove-rejects-last-unit",
+        "remove-ignores-amount"
+      ],
+      "start": "MISSED"
+    },
+    "m01/testing-exceptions": {
+      "defects": [
+        "m01-receive-accepts-zero",
+        "m01-remove-loses-its-error",
+        "m01-error-shows-wrong-stock"
+      ],
+      "start": "MISSED"
+    },
+    "m01/comparing-values": {
+      "defects": [
+        "days-left-rounds",
+        "m01-products-keep-entry-order"
+      ],
+      "start": "MISSED"
+    },
+    "m01/markers-skip-xfail": {
+      "defects": [
+        "restock-ignores-reorder-point",
+        "remove-rejects-last-unit"
+      ],
+      "start": "skipped or expected-to-fail"
+    }
+  }
+}
