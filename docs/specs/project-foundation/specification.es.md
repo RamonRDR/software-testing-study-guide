@@ -40,7 +40,7 @@ Son metas de estudio, sin promesa de empleo ni certificación.
 | M10 | Referencia de pruebas | 12 |
 | M11 | Práctica y entrevistas técnicas | 8 |
 
-Total: 96 entradas planificadas (68 lecciones, 8 proyectos, 12 categorías de referencia, 8 capítulos de evaluación). M00 está publicado (7 lecciones).
+Total: 96 entradas planificadas (68 lecciones, 8 proyectos, 12 categorías de referencia, 8 capítulos de evaluación). Los módulos M00 a M03 están publicados (31 lecciones).
 
 ## Proyectos
 

@@ -24,3 +24,14 @@ Conferido localmente em 23/12/2026 com Python 3.12.3 no Linux:
 - A atividade do ciclo diário foi feita à mão: o teste previsto falhou, passou depois que a mudança foi desfeita, e nenhuma mudança sobrou.
 
 Este registro não verifica: os comandos de PowerShell da aula de ambiente, o Windows e o Codex Review. Os dois últimos ficam no PR. Os defeitos plantados mostram o que uma suíte detecta, não que ela está completa.
+
+## Sprint 3
+
+Conferido localmente em 23/12/2026 com Python 3.12.3 no Linux:
+
+- Todos os comandos e sessões de Python do M00 ao M03 foram executados, e a saída é igual à do texto, sem considerar os tempos.
+- As soluções encontram todos os defeitos plantados dos seus exercícios, e a suíte do próprio projeto encontra os 32 dos catálogos.
+- Essa última conferência achou uma lacuna na suíte: nenhum teste percebia acentos gravados como códigos. Um teste foi acrescentado.
+- Os três módulos foram escritos separadamente e depois lidos em conjunto em inglês. As traduções foram lidas por amostra.
+
+Este registro não verifica: os comandos de PowerShell sobre código de saída do M01, o Windows e o Codex Review. Os dois últimos ficam no PR. Duas afirmações do M03 sobre as pastas temporárias do pytest vêm da documentação dele e não foram testadas.

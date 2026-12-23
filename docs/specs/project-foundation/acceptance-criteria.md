@@ -25,6 +25,18 @@ A checked item has evidence in the repository or in the PR; the others depend on
 - [x] AC-02.03 · The commands and Python sessions shown in the lessons give the output shown
 - [x] AC-02.04 · The checker accepts each solution, catches every planted defect and reports each incomplete start
 - [x] AC-02.05 · The checker refuses suites that fail on the correct code, are empty, skip tests or break
-- [ ] AC-02.06 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-02.07 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-02.08 · Authorized squash and check of main after the merge
+- [x] AC-02.06 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-02.07 · Codex Review and separate audit on the exact HEAD
+- [x] AC-02.08 · Authorized squash and check of main after the merge
+
+## Sprint 3
+
+- [x] AC-03.01 · M01, M02 and M03 published with 24 lessons in three languages, with equal code and results
+- [x] AC-03.02 · Every activity has an answer, linked from the lesson, in three languages
+- [x] AC-03.03 · Stockroom 0.2.0 passes in two orders, without skips and with full branch coverage
+- [x] AC-03.04 · Each solution catches the defects of its exercise, and each start is reported as incomplete
+- [x] AC-03.05 · The project's own suite catches every planted defect in the catalogs
+- [x] AC-03.06 · The English lessons and answers of the three modules were read together, and the translations by sample
+- [ ] AC-03.07 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-03.08 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-03.09 · Authorized squash and check of main after the merge

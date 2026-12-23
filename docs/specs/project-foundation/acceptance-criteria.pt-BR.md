@@ -25,6 +25,18 @@ Um item marcado tem evidência no repositório ou no PR; os outros dependem do G
 - [x] AC-02.03 · Os comandos e as sessões de Python mostrados nas aulas dão a saída mostrada
 - [x] AC-02.04 · O verificador aceita cada solução, encontra todo defeito plantado e acusa cada start incompleto
 - [x] AC-02.05 · O verificador recusa suítes que falham no código correto, estão vazias, pulam testes ou quebram
-- [ ] AC-02.06 · CI passa no Ubuntu e no Windows, com logs lidos
-- [ ] AC-02.07 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-02.08 · Squash autorizado e conferência da main depois do merge
+- [x] AC-02.06 · CI passa no Ubuntu e no Windows, com logs lidos
+- [x] AC-02.07 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-02.08 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 3
+
+- [x] AC-03.01 · M01, M02 e M03 publicados com 24 aulas em três idiomas, com código e resultados iguais
+- [x] AC-03.02 · Toda atividade tem resposta, com link na aula, em três idiomas
+- [x] AC-03.03 · Stockroom 0.2.0 passa em duas ordens, sem testes pulados e com cobertura total de desvios
+- [x] AC-03.04 · Cada solução encontra os defeitos do seu exercício, e cada start é acusado como incompleto
+- [x] AC-03.05 · A suíte do próprio projeto encontra todos os defeitos plantados dos catálogos
+- [x] AC-03.06 · As aulas e respostas em inglês dos três módulos foram lidas em conjunto, e as traduções por amostra
+- [ ] AC-03.07 · CI passa no Ubuntu e no Windows, com logs lidos
+- [ ] AC-03.08 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-03.09 · Squash autorizado e conferência da main depois do merge

@@ -6,11 +6,11 @@
 
 Um guia gratuito e independente de testes de software com Python e pytest, em inglês, português e espanhol. Você aprende a desenhar casos, escrever e depurar testes, isolar arquivos e bancos, usar dublês com cuidado e provar que a sua suíte encontra defeitos. A prática usa o Stockroom, um estoque fictício pequeno que roda na sua própria máquina.
 
-**Estado:** em desenvolvimento. O módulo M00 está publicado, e os módulos M01 a M11 estão planejados.
+**Estado:** em desenvolvimento. Os módulos M00 a M03 estão publicados, e os módulos M04 a M11 estão planejados.
 
 ## Comece aqui
 
-**M00 · Primeiros passos e ambiente**
+**M00 · Primeiros passos e ambiente** ([Respostas](../../modules/m00/answers/README.pt-BR.md))
 
 1. [Por que testar software](../../modules/m00/why-test/README.pt-BR.md)
 2. [Ambiente virtual e dependências fixadas](../../modules/m00/python-environment/README.pt-BR.md)
@@ -20,7 +20,40 @@ Um guia gratuito e independente de testes de software com Python e pytest, em in
 6. [Arquivos de teste e estrutura do projeto](../../modules/m00/test-layout/README.pt-BR.md)
 7. [O ciclo diário de testes](../../modules/m00/daily-test-loop/README.pt-BR.md)
 
-Cada aula termina com uma atividade, e as [respostas](../../modules/m00/answers/README.pt-BR.md) ficam em um arquivo separado. Antes de executar os exemplos, [prepare o ambiente](../../modules/m00/python-environment/README.pt-BR.md).
+**M01 · Fundamentos do pytest** ([Respostas](../../modules/m01/answers/README.pt-BR.md))
+
+1. [assert e o relatório de falha](../../modules/m01/assert-and-introspection/README.pt-BR.md)
+2. [Preparar, agir, verificar](../../modules/m01/arrange-act-assert/README.pt-BR.md)
+3. [Nomes que explicam o comportamento](../../modules/m01/test-names/README.pt-BR.md)
+4. [Escolher quais testes executar](../../modules/m01/selecting-tests/README.pt-BR.md)
+5. [Testar exceções](../../modules/m01/testing-exceptions/README.pt-BR.md)
+6. [Comparar números e coleções](../../modules/m01/comparing-values/README.pt-BR.md)
+7. [Marcadores, skip e xfail](../../modules/m01/markers-skip-xfail/README.pt-BR.md)
+8. [Ler relatórios e códigos de saída](../../modules/m01/reading-reports/README.pt-BR.md)
+
+**M02 · Desenho de casos e casos negativos** ([Respostas](../../modules/m02/answers/README.pt-BR.md))
+
+1. [Da regra aos casos de teste](../../modules/m02/from-rule-to-cases/README.pt-BR.md)
+2. [Partições de equivalência](../../modules/m02/equivalence-partitions/README.pt-BR.md)
+3. [Valores-limite](../../modules/m02/boundary-values/README.pt-BR.md)
+4. [Testes parametrizados](../../modules/m02/parametrization/README.pt-BR.md)
+5. [Tabelas de decisão](../../modules/m02/decision-tables/README.pt-BR.md)
+6. [Entradas inválidas e casos negativos](../../modules/m02/negative-cases/README.pt-BR.md)
+7. [Estado depois de uma falha](../../modules/m02/state-after-failure/README.pt-BR.md)
+8. [Invariantes e raciocínio por propriedades](../../modules/m02/invariants-and-properties/README.pt-BR.md)
+
+**M03 · Fixtures e dados de teste** ([Respostas](../../modules/m03/answers/README.pt-BR.md))
+
+1. [Sua primeira fixture](../../modules/m03/first-fixture/README.pt-BR.md)
+2. [Preparação e limpeza com yield](../../modules/m03/setup-and-cleanup/README.pt-BR.md)
+3. [Escopo de fixtures](../../modules/m03/fixture-scope/README.pt-BR.md)
+4. [Compartilhar fixtures com conftest.py](../../modules/m03/conftest/README.pt-BR.md)
+5. [Arquivos temporários com tmp_path](../../modules/m03/tmp-path/README.pt-BR.md)
+6. [Fábricas de dados](../../modules/m03/data-factories/README.pt-BR.md)
+7. [Fixtures parametrizadas](../../modules/m03/parametrized-fixtures/README.pt-BR.md)
+8. [Isolamento e ordem dos testes](../../modules/m03/isolation-and-order/README.pt-BR.md)
+
+Cada aula termina com uma atividade, e as respostas ficam em um arquivo separado para cada módulo. Antes de executar os exemplos, [prepare o ambiente](../../modules/m00/python-environment/README.pt-BR.md).
 
 ## Mais sobre o guia
 

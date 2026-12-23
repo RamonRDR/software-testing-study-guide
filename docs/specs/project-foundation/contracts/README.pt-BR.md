@@ -19,19 +19,28 @@ Doze categorias, com 100 registros no total. Os campos de cada registro são def
 
 ## Stockroom
 
-O [Stockroom](../../../../stockroom/stockroom/rules.py) 0.1.0 oferece `Product`, `receive`, `remove` e `needs_restock`. Tipos inválidos geram `TypeError`, valores inválidos geram `ValueError`, e retirar mais do que o estoque gera `InsufficientStock`. As operações devolvem um produto novo e nunca alteram o original. Os próximos sprints ampliam este contrato por versão.
+O [Stockroom](../../../../stockroom/stockroom/rules.py) 0.2.0 tem cinco módulos:
+
+- `rules`: `Product`, `receive`, `remove` e `needs_restock`. Eles devolvem um produto novo e nunca alteram o original.
+- `stock`: `Stock` guarda vários produtos e muda no próprio objeto. `remove_all` retira unidades de todos os produtos pedidos ou de nenhum.
+- `orders`: `decide_order` devolve `"ship"`, `"hold"`, `"backorder"` ou `"reject"`.
+- `forecast`: `days_left` devolve quantos dias o estoque dura.
+- `storage`: `save` e `load` guardam um estoque em um arquivo JSON.
+
+Tipos inválidos geram `TypeError`, valores inválidos geram `ValueError`, retirar mais do que o estoque gera `InsufficientStock`, e um SKU que não está no estoque gera `UnknownProduct`. Os próximos sprints ampliam este contrato por versão.
 
 ## Aulas e prática
 
 O M00 define o formato das aulas dos outros módulos. O [validador](../../../../scripts/lesson_code.py) e o [teste das aulas](../../../../runtime_tests/test_lessons.py) conferem esse formato.
 
 - Os blocos de código são iguais nos três idiomas.
-- Um bloco que começa com `# practice/...` é cópia exata desse arquivo na pasta `stockroom`.
+- Um bloco que começa com `# practice/...`, `# tests/...` ou `# pyproject.toml` é cópia exata desse arquivo na pasta `stockroom`.
+- Um bloco que começa com `# from` e um caminho mostra um trecho desse arquivo.
 - Um bloco de texto que começa com `$ python` mostra um comando e a saída real dele, e um bloco `pycon` é uma sessão real de Python. O CI executa os dois.
 - Os comandos são executados na pasta `stockroom`.
 - As respostas de um módulo ficam em `modules/mNN/answers`, com um título por aula.
 
-Um exercício fica em `stockroom/practice/mNN/slug`, com `start` e `solution`. Os defeitos plantados dele estão no [catálogo](../../../../stockroom/practice/defects.json): cada um substitui um trecho que aparece exatamente uma vez em `rules.py`. O [verificador](../../../../stockroom/practice/check.py) exige uma suíte que passe no código correto, sem testes pulados, e que falhe com cada defeito.
+Um exercício fica em `stockroom/practice/mNN/slug`, com `start` e `solution`. Os defeitos plantados dele vêm do [catálogo comum](../../../../stockroom/practice/defects.json) ou do `defects.json` do módulo: cada um substitui um trecho que aparece exatamente uma vez em um arquivo do Stockroom. O exercício com `anyOrder` também precisa passar do último teste para o primeiro. O [verificador](../../../../stockroom/practice/check.py) exige uma suíte que passe no código correto, sem testes pulados, e que falhe com cada defeito.
 
 ## Learning Hub
 

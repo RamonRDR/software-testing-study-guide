@@ -25,6 +25,18 @@ Un elemento marcado tiene evidencia en el repositorio o en el PR; los demás dep
 - [x] AC-02.03 · Los comandos y las sesiones de Python mostrados en las lecciones dan la salida mostrada
 - [x] AC-02.04 · El verificador acepta cada solución, encuentra todos los defectos plantados y señala cada start incompleto
 - [x] AC-02.05 · El verificador rechaza suites que fallan con el código correcto, están vacías, omiten pruebas o se rompen
-- [ ] AC-02.06 · CI pasa en Ubuntu y Windows, con logs leídos
-- [ ] AC-02.07 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-02.08 · Squash autorizado y verificación de main después del merge
+- [x] AC-02.06 · CI pasa en Ubuntu y Windows, con logs leídos
+- [x] AC-02.07 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-02.08 · Squash autorizado y verificación de main después del merge
+
+## Sprint 3
+
+- [x] AC-03.01 · M01, M02 y M03 publicados con 24 lecciones en tres idiomas, con código y resultados iguales
+- [x] AC-03.02 · Toda actividad tiene respuesta, enlazada desde la lección, en tres idiomas
+- [x] AC-03.03 · Stockroom 0.2.0 pasa en dos órdenes, sin pruebas omitidas y con cobertura total de ramas
+- [x] AC-03.04 · Cada solución encuentra los defectos de su ejercicio, y cada start se señala como incompleto
+- [x] AC-03.05 · La suite del propio proyecto encuentra todos los defectos plantados de los catálogos
+- [x] AC-03.06 · Las lecciones y respuestas en inglés de los tres módulos se leyeron en conjunto, y las traducciones por muestra
+- [ ] AC-03.07 · CI pasa en Ubuntu y Windows, con logs leídos
+- [ ] AC-03.08 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-03.09 · Squash autorizado y verificación de main después del merge

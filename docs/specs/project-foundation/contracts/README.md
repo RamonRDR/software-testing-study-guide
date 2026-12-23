@@ -19,19 +19,28 @@ Twelve categories with 100 entries in total. The fields of each entry are define
 
 ## Stockroom
 
-[Stockroom](../../../../stockroom/stockroom/rules.py) 0.1.0 offers `Product`, `receive`, `remove` and `needs_restock`. Invalid types raise `TypeError`, invalid values raise `ValueError`, and removing more than the stock raises `InsufficientStock`. Operations return a new product and never change the original. Later sprints extend this contract by version.
+[Stockroom](../../../../stockroom/stockroom/rules.py) 0.2.0 has five modules:
+
+- `rules`: `Product`, `receive`, `remove` and `needs_restock`. They return a new product and never change the original.
+- `stock`: `Stock` keeps several products and changes in place. `remove_all` takes units from all the requested products or from none.
+- `orders`: `decide_order` returns `"ship"`, `"hold"`, `"backorder"` or `"reject"`.
+- `forecast`: `days_left` returns how many days the stock lasts.
+- `storage`: `save` and `load` keep a stock in a JSON file.
+
+Invalid types raise `TypeError`, invalid values raise `ValueError`, removing more than the stock raises `InsufficientStock`, and a SKU that is not in the stock raises `UnknownProduct`. Later sprints extend this contract by version.
 
 ## Lessons and practice
 
 M00 sets the format for the lessons of the other modules. The [validator](../../../../scripts/lesson_code.py) and the [lesson test](../../../../runtime_tests/test_lessons.py) check it.
 
 - Code blocks are the same in the three languages.
-- A block that starts with `# practice/...` is an exact copy of that file in the `stockroom` folder.
+- A block that starts with `# practice/...`, `# tests/...` or `# pyproject.toml` is an exact copy of that file in the `stockroom` folder.
+- A block that starts with `# from` and a path shows a passage of that file.
 - A text block that starts with `$ python` shows a command and its real output, and a `pycon` block is a real Python session. CI runs both.
 - The commands are run in the `stockroom` folder.
 - The answers of a module are in `modules/mNN/answers`, with one heading per lesson.
 
-An exercise lives in `stockroom/practice/mNN/slug`, with `start` and `solution`. Its planted defects are in the [catalog](../../../../stockroom/practice/defects.json): each one replaces a passage that appears exactly once in `rules.py`. The [checker](../../../../stockroom/practice/check.py) requires a suite that passes on the correct code, without skipped tests, and that fails on each defect.
+An exercise lives in `stockroom/practice/mNN/slug`, with `start` and `solution`. Its planted defects come from the [shared catalog](../../../../stockroom/practice/defects.json) or from the `defects.json` of its module: each one replaces a passage that appears exactly once in a file of Stockroom. The exercise with `anyOrder` must also pass from the last test to the first. The [checker](../../../../stockroom/practice/check.py) requires a suite that passes on the correct code, without skipped tests, and that fails on each defect.
 
 ## Learning Hub
 
