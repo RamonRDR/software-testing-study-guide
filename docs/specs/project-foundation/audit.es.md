@@ -13,3 +13,14 @@ Verificado localmente el 23/12/2026 con Python 3.12.3 en Linux:
 Repositorio verificado por lectura el mismo día: público, MIT, `main` en `b372891`, solo squash, eliminación automática de ramas fusionadas, secret scanning y push protection activados. El ruleset `main protection` (30372933) está activo y sin bypass; exige PR, conversaciones resueltas e historial lineal, y bloquea la eliminación y el force push.
 
 Este registro no verifica: Windows, los checks obligatorios ni Codex Review. Su evidencia queda en el PR.
+
+## Sprint 2
+
+Verificado localmente el 23/12/2026 con Python 3.12.3 en Linux:
+
+- Todos los comandos y sesiones de Python de M00 se ejecutaron, y la salida coincide con el texto, sin contar los tiempos.
+- Las soluciones encuentran todos los defectos plantados de sus ejercicios, y la suite del propio proyecto encuentra los seis del catálogo.
+- Los tres starts se comportan como se documenta: dos no tienen pruebas recolectadas, y uno no encuentra ninguno de los dos defectos.
+- La actividad del ciclo diario se hizo a mano: la prueba prevista falló, pasó después de deshacer el cambio, y no quedó ningún cambio.
+
+Este registro no verifica: los comandos de PowerShell de la lección de entorno, Windows ni Codex Review. Los dos últimos quedan en el PR. Los defectos plantados muestran lo que una suite detecta, no que esté completa.

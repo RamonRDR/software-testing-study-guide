@@ -1,0 +1,39 @@
+{
+  "defects": {
+    "receive-ignores-amount": {
+      "description": "receive always adds one unit",
+      "old": "quantity=product.quantity + amount",
+      "new": "quantity=product.quantity + 1"
+    },
+    "remove-adds-units": {
+      "description": "remove adds units instead of taking them",
+      "old": "quantity=product.quantity - amount",
+      "new": "quantity=product.quantity + amount"
+    },
+    "remove-ignores-amount": {
+      "description": "remove always takes one unit",
+      "old": "quantity=product.quantity - amount",
+      "new": "quantity=product.quantity - 1"
+    },
+    "remove-rejects-last-unit": {
+      "description": "remove refuses to empty the stock",
+      "old": "if amount > product.quantity:",
+      "new": "if amount >= product.quantity:"
+    },
+    "restock-ignores-reorder-point": {
+      "description": "a product at its reorder point does not need restock",
+      "old": "product.quantity <= product.reorder_point",
+      "new": "product.quantity < product.reorder_point"
+    },
+    "restock-always": {
+      "description": "every product needs restock",
+      "old": "return product.quantity <= product.reorder_point",
+      "new": "return True"
+    }
+  },
+  "exercises": {
+    "m00/first-test": ["remove-adds-units", "remove-ignores-amount"],
+    "m00/watching-a-test-fail": ["restock-ignores-reorder-point", "restock-always"],
+    "m00/test-layout": ["receive-ignores-amount", "remove-ignores-amount"]
+  }
+}

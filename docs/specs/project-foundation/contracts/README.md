@@ -21,6 +21,18 @@ Twelve categories with 100 entries in total. The fields of each entry are define
 
 [Stockroom](../../../../stockroom/stockroom/rules.py) 0.1.0 offers `Product`, `receive`, `remove` and `needs_restock`. Invalid types raise `TypeError`, invalid values raise `ValueError`, and removing more than the stock raises `InsufficientStock`. Operations return a new product and never change the original. Later sprints extend this contract by version.
 
+## Lessons and practice
+
+M00 sets the format for the lessons of the other modules. The [validator](../../../../scripts/lesson_code.py) and the [lesson test](../../../../runtime_tests/test_lessons.py) check it.
+
+- Code blocks are the same in the three languages.
+- A block that starts with `# practice/...` is an exact copy of that file in the `stockroom` folder.
+- A text block that starts with `$ python` shows a command and its real output, and a `pycon` block is a real Python session. CI runs both.
+- The commands are run in the `stockroom` folder.
+- The answers of a module are in `modules/mNN/answers`, with one heading per lesson.
+
+An exercise lives in `stockroom/practice/mNN/slug`, with `start` and `solution`. Its planted defects are in the [catalog](../../../../stockroom/practice/defects.json): each one replaces a passage that appears exactly once in `rules.py`. The [checker](../../../../stockroom/practice/check.py) requires a suite that passes on the correct code, without skipped tests, and that fails on each defect.
+
 ## Learning Hub
 
 The consumer, the lock and the negative cases arrive in Sprint 7.

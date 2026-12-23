@@ -2,7 +2,9 @@
 
 [English](acceptance-criteria.md) · [Português](acceptance-criteria.pt-BR.md) · [Español](acceptance-criteria.es.md)
 
-Sprint 1. A checked item has evidence in the repository; the others depend on GitHub.
+## Sprint 1
+
+A checked item has evidence in the repository or in the PR; the others depend on GitHub.
 
 - [x] AC-01.01 · Public repository, MIT license and approved settings, read back
 - [x] AC-01.02 · Foundation documents and ten ADRs in three languages
@@ -11,7 +13,18 @@ Sprint 1. A checked item has evidence in the repository; the others depend on Gi
 - [x] AC-01.05 · Overlap map reviewed against the published guides
 - [x] AC-01.06 · Stockroom 0.1.0 passes in two orders, without skips and with full branch coverage
 - [x] AC-01.07 · Every dependency has an exact version and hashes
-- [ ] AC-01.08 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-01.09 · Four required checks in strict mode, read back
-- [ ] AC-01.10 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-01.11 · Authorized squash and check of main after the merge
+- [x] AC-01.08 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-01.09 · Four required checks in strict mode, read back
+- [x] AC-01.10 · Codex Review and separate audit on the exact HEAD
+- [x] AC-01.11 · Authorized squash and check of main after the merge
+
+## Sprint 2
+
+- [x] AC-02.01 · M00 published with seven lessons in three languages, with equal code and results
+- [x] AC-02.02 · Every activity has an answer, linked from the lesson, in three languages
+- [x] AC-02.03 · The commands and Python sessions shown in the lessons give the output shown
+- [x] AC-02.04 · The checker accepts each solution, catches every planted defect and reports each incomplete start
+- [x] AC-02.05 · The checker refuses suites that fail on the correct code, are empty, skip tests or break
+- [ ] AC-02.06 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-02.07 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-02.08 · Authorized squash and check of main after the merge
