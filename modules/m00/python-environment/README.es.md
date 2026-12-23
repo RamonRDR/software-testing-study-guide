@@ -41,18 +41,18 @@ py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-Instala el lock, entra en la carpeta del proyecto y ejecuta sus pruebas. De aquí en adelante, todos los comandos de la guía se ejecutan en la carpeta `stockroom`, con el entorno activo:
+Instala el lock, entra en la carpeta del proyecto y ejecuta las pruebas de sus reglas. De aquí en adelante, todos los comandos de la guía se ejecutan en la carpeta `stockroom`, con el entorno activo:
 
 ```bash
 python -m pip install --require-hashes --only-binary :all: -r requirements/runtime.txt
 cd stockroom
 python -m pytest --version
-python -m pytest -q
+python -m pytest -q tests/test_rules.py
 ```
 
 ## Resultados esperados
 
-La versión es la del lock, y las 28 pruebas del proyecto pasan. El tiempo cambia en cada ejecución:
+La versión es la del lock, y las 28 pruebas de las reglas de inventario pasan. El tiempo cambia en cada ejecución:
 
 ```text
 $ python -m pytest --version
@@ -60,7 +60,7 @@ pytest 9.2.0
 ```
 
 ```text
-$ python -m pytest -q
+$ python -m pytest -q tests/test_rules.py
 ............................                                             [100%]
 28 passed in 0.03s
 ```

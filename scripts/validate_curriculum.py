@@ -399,7 +399,7 @@ def validate_repository(root=ROOT):
         manifest = parse_json(paths[MANIFEST].read_text(encoding="utf-8"))
         schema = parse_json(paths[SCHEMA].read_text(encoding="utf-8"))
         contents = {name: path.read_bytes().decode("utf-8") for name, path in paths.items()
-                    if name.endswith((".md", ".py"))}
+                    if name.endswith((".md", ".py", ".toml", ".json"))}
         errors = validate_manifest(manifest, schema, paths, contents)
         return errors or lesson_code_errors(manifest, contents)
     except (ValueError, OSError, KeyError, TypeError, IndexError, re.error) as exc:

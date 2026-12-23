@@ -142,7 +142,7 @@ Si el verificador dice que un defecto pasó, mira el número de pruebas: con 1 e
 La prueba que falla es `test_remove_can_empty_the_stock`. La regla rota: debe ser posible retirar todas las unidades. El verificador muestra el mismo fallo sin cambiar tus archivos:
 
 ```text
-$ python practice/check.py tests --show remove-rejects-last-unit
+$ python practice/check.py tests/test_rules.py --show remove-rejects-last-unit
 ..F.........................                                             [100%]
 =================================== FAILURES ===================================
 _______________________ test_remove_can_empty_the_stock ________________________
@@ -157,7 +157,7 @@ FAILED suite/test_rules.py::test_remove_can_empty_the_stock - stockroom.rules...
 1 failed, 27 passed in 0.05s
 ```
 
-Con `-x`, pytest se detiene ahí y no ejecuta el resto. Después de deshacer el cambio, `--lf` ejecuta solo esa prueba, y pasa. Luego la suite completa pasa con 28 pruebas, y `git diff stockroom/rules.py` no muestra nada. Las respuestas que escribiste en las carpetas `start` son otros cambios, y puedes conservarlas.
+Con `-x`, pytest se detiene ahí y no ejecuta el resto. Después de deshacer el cambio, `--lf` ejecuta solo esa prueba, y pasa. Luego la suite completa pasa, y `git diff stockroom/rules.py` no muestra nada. Las respuestas que escribiste en las carpetas `start` son otros cambios, y puedes conservarlas.
 
 Una buena respuesta dice la regla con palabras. "Falló la línea 22" dice dónde, no qué se rompió.
 

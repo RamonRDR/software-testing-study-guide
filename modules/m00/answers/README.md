@@ -142,7 +142,7 @@ If the checker says that a defect was missed, look at the number of tests: with 
 The test that fails is `test_remove_can_empty_the_stock`. The broken rule: it must be possible to remove all the units. The checker shows the same failure without changing your files:
 
 ```text
-$ python practice/check.py tests --show remove-rejects-last-unit
+$ python practice/check.py tests/test_rules.py --show remove-rejects-last-unit
 ..F.........................                                             [100%]
 =================================== FAILURES ===================================
 _______________________ test_remove_can_empty_the_stock ________________________
@@ -157,7 +157,7 @@ FAILED suite/test_rules.py::test_remove_can_empty_the_stock - stockroom.rules...
 1 failed, 27 passed in 0.05s
 ```
 
-With `-x`, pytest stops right there and does not run the rest. After you undo the change, `--lf` runs only that test, and it passes. The complete suite then passes with 28 tests, and `git diff stockroom/rules.py` shows nothing. The answers you wrote in the `start` folders are other changes, and you can keep them.
+With `-x`, pytest stops right there and does not run the rest. After you undo the change, `--lf` runs only that test, and it passes. The complete suite then passes, and `git diff stockroom/rules.py` shows nothing. The answers you wrote in the `start` folders are other changes, and you can keep them.
 
 A good answer names the rule in words. "Line 22 failed" says where, not what was broken.
 

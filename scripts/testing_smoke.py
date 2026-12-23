@@ -2,7 +2,7 @@
 
 Requires the hashed lock in requirements/runtime.txt. Runs only the suite
 tracked in this repository, twice: in file order and in reverse order. Both
-runs must pass with the same tests, without skips, and the rules must have
+runs must pass with the same tests, without skips, and the code must have
 full branch coverage. Learner code is never executed.
 """
 import json
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "stockroom"
 TIMEOUT = 120
 # Update on purpose, together with the suite.
-EXPECTED_TESTS = 28
+EXPECTED_TESTS = 66
 ENVIRONMENT = {"PYTHONDONTWRITEBYTECODE": "1", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"}
 
 
@@ -69,7 +69,7 @@ def check(project=PROJECT, expected=EXPECTED_TESTS):
             errors.extend(f"{label}: {name} {outcome}" for name, outcome in results if outcome != "passed")
             covered = json.loads(data.read_text(encoding="utf-8"))["totals"]
             if covered["missing_lines"] or covered.get("missing_branches"):
-                errors.append(f"{label}: incomplete coverage of the rules")
+                errors.append(f"{label}: incomplete coverage of the code")
     if len(runs) == 2 and runs[1] != runs[0][::-1]:
         errors.append("the second run did not use the reverse order")
     return errors, len(nodes)

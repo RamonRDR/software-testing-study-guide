@@ -42,6 +42,15 @@ class LessonCodeTests(unittest.TestCase):
         del self.contents["stockroom/practice/m00/one/example/test_one.py"]
         self.assert_error("block differs from")
 
+    def test_passage_of_a_file(self):
+        self.contents["stockroom/stockroom/rules.py"] = "import re\n\n\ndef one():\n    return 1\n"
+        for path in list(self.contents):
+            if "/one/README" in path:
+                self.contents[path] += "\n```python\n# from stockroom/rules.py\ndef one():\n    return 1\n```\n"
+        self.assertEqual(self.errors(), [])
+        self.contents["stockroom/stockroom/rules.py"] = "def one():\n    return 2\n"
+        self.assert_error("passage not found in stockroom/rules.py")
+
     def test_missing_answers_file(self):
         del self.contents["modules/m00/answers/README.es.md"]
         self.assert_error("README.es.md: missing answers file")

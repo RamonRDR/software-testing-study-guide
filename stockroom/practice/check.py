@@ -5,9 +5,13 @@ Run it from the stockroom folder, with the environment of M00 active:
     python practice/check.py m00/first-test             your suite, in start
     python practice/check.py m00/first-test --solution  the published solution
     python practice/check.py tests                      the project's own suite
+    python practice/check.py tests/test_rules.py        one file of that suite
 
 The suite must pass on the correct code and fail on each planted defect. The
 defects are planted in a temporary copy, so your files never change.
+
+The defects of Stockroom are in practice/defects.json. The exercises of each
+module, and the defects that only they use, are in practice/mNN/defects.json.
 """
 import argparse
 import json
@@ -29,19 +33,34 @@ class CheckError(Exception):
 
 
 def load_catalog(project=PROJECT):
-    return json.loads((project / "practice" / "defects.json").read_text(encoding="utf-8"))
+    """Join the shared defects with the file of each module. Names never repeat."""
+    practice = project / "practice"
+    catalog = {"defects": {}, "exercises": {}}
+    for path in [practice / "defects.json", *sorted(practice.glob("m*/defects.json"))]:
+        part = json.loads(path.read_text(encoding="utf-8"))
+        for kind, items in part.items():
+            repeated = catalog[kind].keys() & items.keys()
+            if repeated:
+                raise CheckError(f"repeated name in {path.name}: {', '.join(sorted(repeated))}")
+            catalog[kind].update(items)
+    return catalog
+
+
+def target(defect):
+    """Return the file that receives the defect."""
+    return defect.get("file", RULES)
 
 
 def plant(source, defect):
     """Return the source with the defect, which must fit in exactly one place."""
     if source.count(defect["old"]) != 1:
-        raise CheckError("the defect does not match " + RULES
+        raise CheckError("the defect does not match " + target(defect)
                          + ". Restore that file and try again.")
     return source.replace(defect["old"], defect["new"])
 
 
-def run_suite(project, suite, defect=None, options=("-q",)):
-    """Run the suite in a temporary copy. Return the process and its outcomes."""
+def run_suite(project, suite, defect=None, options=("-q",), nodes=("suite",)):
+    """Run a folder or file in a temporary copy. Return the process and its outcomes."""
     environment = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST_")}
     environment.update(PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1",
                        PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
@@ -49,16 +68,20 @@ def run_suite(project, suite, defect=None, options=("-q",)):
         copy = Path(folder) / "copy"
         ignore = shutil.ignore_patterns("__pycache__", ".pytest_cache")
         shutil.copytree(project / "stockroom", copy / "stockroom", ignore=ignore)
-        shutil.copytree(suite, copy / "suite", ignore=ignore)
+        if suite.is_file():
+            (copy / "suite").mkdir()
+            shutil.copy(suite, copy / "suite")
+        else:
+            shutil.copytree(suite, copy / "suite", ignore=ignore)
         shutil.copy(project / "pyproject.toml", copy)
         if defect:
-            rules = copy / RULES
-            rules.write_text(plant(rules.read_text(encoding="utf-8"), defect), encoding="utf-8")
+            source = copy / target(defect)
+            source.write_text(plant(source.read_text(encoding="utf-8"), defect), encoding="utf-8")
         report = Path(folder) / "report.xml"
         try:
             process = subprocess.run(
                 [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", *options,
-                 f"--junitxml={report}", "-o", "junit_logging=no", "suite"],
+                 f"--junitxml={report}", "-o", "junit_logging=no", *nodes],
                 cwd=copy, env=environment, capture_output=True, text=True,
                 encoding="utf-8", errors="replace", timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
@@ -86,10 +109,22 @@ def baseline(project, suite):
     return len(outcomes)
 
 
-def check(suite, names, project=PROJECT, catalog=None):
+def require_any_order(project, suite):
+    """Require a suite that also passes from the last test to the first."""
+    listing, _ = run_suite(project, suite, options=("--collect-only", "-q"))
+    nodes = [line for line in listing.stdout.splitlines() if "::" in line]
+    process, _ = run_suite(project, suite, nodes=nodes[::-1])
+    if process.returncode != 0:
+        raise CheckError("the suite fails when the tests run in reverse order\n\n"
+                         + process.stdout + process.stderr)
+
+
+def check(suite, names, project=PROJECT, catalog=None, any_order=False):
     """Return the number of tests and, for each defect, whether it was caught."""
     defects = (catalog or load_catalog(project))["defects"]
     count = baseline(project, suite)
+    if any_order:
+        require_any_order(project, suite)
     caught = {}
     for name in names:
         process, outcomes = run_suite(project, suite, defects[name])
@@ -107,25 +142,32 @@ def check(suite, names, project=PROJECT, catalog=None):
 def main(arguments=None):
     catalog = load_catalog()
     parser = argparse.ArgumentParser(description="Check a test suite against planted defects.")
-    parser.add_argument("exercise", choices=[*catalog["exercises"], "tests"])
+    files = sorted("tests/" + path.name for path in (PROJECT / "tests").glob("test_*.py"))
+    parser.add_argument("exercise", choices=[*catalog["exercises"], "tests", *files])
     parser.add_argument("--solution", action="store_true",
                         help="check the published solution instead of start")
     parser.add_argument("--show", metavar="DEFECT", choices=list(catalog["defects"]),
                         help="show the pytest output with one planted defect")
     options = parser.parse_args(arguments)
+    any_order = False
     if options.exercise == "tests":
         suite, names = PROJECT / "tests", list(catalog["defects"])
+    elif options.exercise in files:
+        suite = PROJECT / options.exercise
+        tested = "stockroom/" + suite.name.removeprefix("test_")
+        names = [name for name, defect in catalog["defects"].items() if target(defect) == tested]
     else:
         folder = "solution" if options.solution else "start"
         suite = PROJECT / "practice" / options.exercise / folder
-        names = catalog["exercises"][options.exercise]
+        names = catalog["exercises"][options.exercise]["defects"]
+        any_order = catalog["exercises"][options.exercise].get("anyOrder", False)
     try:
         if options.show:
             process, _ = run_suite(PROJECT, suite, catalog["defects"][options.show],
                                    ("-q", "--tb=short"))
             print(process.stdout + process.stderr, end="")
             return process.returncode
-        count, caught = check(suite, names, catalog=catalog)
+        count, caught = check(suite, names, catalog=catalog, any_order=any_order)
     except CheckError as error:
         print(f"Not checked: {error}")
         return 1

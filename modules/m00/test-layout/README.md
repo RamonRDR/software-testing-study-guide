@@ -22,8 +22,10 @@ stockroom/
   stockroom/
     __init__.py
     rules.py
+    ...
   tests/
     test_rules.py
+    ...
   practice/
     check.py
     m00/
@@ -36,18 +38,20 @@ The outer `stockroom` is the project folder. The inner one is the package, the c
 The project tells pytest how to work in `pyproject.toml`:
 
 ```toml
+# pyproject.toml
 [tool.pytest.ini_options]
 # Run pytest from this folder: python -m pytest
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = ["--strict-markers", "--strict-config", "--import-mode=importlib"]
 xfail_strict = true
+markers = ["slow: takes longer than the others"]
 ```
 
 - `testpaths`: where to look when you give no path. That is why `practice`, with tests that fail on purpose, does not take part in the normal run.
 - `pythonpath`: adds this folder to the import path, so that `from stockroom.rules import ...` works.
 - `--import-mode=importlib`: lets two folders have test files with the same name.
-- The two `--strict` options turn typing mistakes in markers and settings into errors. `xfail_strict` concerns tests marked as expected to fail. Module M01 returns to markers.
+- The two `--strict` options turn typing mistakes in markers and settings into errors. `xfail_strict` concerns tests marked as expected to fail. `markers` lists the markers that the project accepts. Module M01 returns to them.
 
 This example folder has two files, `test_receive.py` and `remove_checks.py`. The first one has two checks:
 

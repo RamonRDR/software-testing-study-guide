@@ -78,7 +78,7 @@ FAILED practice/m00/daily-test-loop/example/test_loop.py::test_remove_takes_unit
 1 failed, 2 passed in 0.02s
 ```
 
-The second repeats the same failure and ends with "1 failed": the two tests that passed were left out. The third runs the suite of the project, which does not include this folder, and its 28 tests pass.
+The second repeats the same failure and ends with "1 failed": the two tests that passed were left out. The third runs the suite of the project, which does not include this folder, and all its tests pass.
 
 ## Common errors
 

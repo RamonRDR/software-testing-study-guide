@@ -2,6 +2,8 @@
 
 - The code blocks of a lesson are the same in the three languages.
 - A block whose first line is `# practice/...` is an exact copy of that file.
+- A block whose first line is `# from stockroom/...` is a passage of that file,
+  copied without changes.
 - A text block whose first line starts with `$ python` is a console: a command
   and its real output, compared by runtime_tests/test_lessons.py.
 - Each lesson links to its answer, in the answers file of the module.
@@ -9,7 +11,8 @@
 import re
 
 FENCE = re.compile(r"^(`{3,}|~{3,})(\w*)[^\n]*\n(.*?)^\1 *$", re.MULTILINE | re.DOTALL)
-PRACTICE = re.compile(r"# (practice/[\w./-]+)\Z")
+PRACTICE = re.compile(r"# ((?:practice/|tests/)[\w./-]+|pyproject\.toml)\Z")
+EXCERPT = re.compile(r"# from ([\w./-]+)\Z")
 PROJECT = "stockroom/"
 SUFFIXES = {"en": "", "pt-BR": ".pt-BR", "es": ".es"}
 
@@ -46,9 +49,15 @@ def code_errors(group, contents):
         if version != versions[0]:
             errors.append(path + ": code blocks differ from the English version")
     for language, code in versions[0]:
-        match = PRACTICE.match(code.partition("\n")[0])
+        first, _, body = code.partition("\n")
+        match = PRACTICE.match(first)
         if match and contents.get(PROJECT + match[1], "").replace("\r\n", "\n") != code:
             errors.append(group[0] + ": block differs from " + match[1])
+        match = EXCERPT.match(first)
+        if match and ("\n" + body not in
+                      "\n" + contents.get(PROJECT + match[1], "").replace("\r\n", "\n")
+                      or not body.strip()):
+            errors.append(group[0] + ": passage not found in " + match[1])
     return errors
 
 

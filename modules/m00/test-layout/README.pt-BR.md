@@ -22,8 +22,10 @@ stockroom/
   stockroom/
     __init__.py
     rules.py
+    ...
   tests/
     test_rules.py
+    ...
   practice/
     check.py
     m00/
@@ -36,18 +38,20 @@ O `stockroom` de fora é a pasta do projeto. O de dentro é o pacote, o código 
 O projeto diz ao pytest como trabalhar no arquivo `pyproject.toml`:
 
 ```toml
+# pyproject.toml
 [tool.pytest.ini_options]
 # Run pytest from this folder: python -m pytest
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = ["--strict-markers", "--strict-config", "--import-mode=importlib"]
 xfail_strict = true
+markers = ["slow: takes longer than the others"]
 ```
 
 - `testpaths`: onde procurar quando você não informa um caminho. É por isso que `practice`, com testes que falham de propósito, não entra na execução normal.
 - `pythonpath`: acrescenta esta pasta ao caminho de import, para que `from stockroom.rules import ...` funcione.
 - `--import-mode=importlib`: permite que duas pastas tenham arquivos de teste com o mesmo nome.
-- As duas opções `--strict` transformam em erro as falhas de digitação em marcadores e configurações. `xfail_strict` trata de testes marcados como falha esperada. O módulo M01 volta aos marcadores.
+- As duas opções `--strict` transformam em erro as falhas de digitação em marcadores e configurações. `xfail_strict` trata de testes marcados como falha esperada. `markers` lista os marcadores que o projeto aceita. O módulo M01 volta a eles.
 
 Esta pasta de exemplo tem dois arquivos, `test_receive.py` e `remove_checks.py`. O primeiro tem duas conferências:
 
