@@ -1,0 +1,3354 @@
+{
+  "schemaVersion": "0.1.0",
+  "guideId": "software-testing-study-guide",
+  "status": "planned",
+  "locales": [
+    "en",
+    "pt-BR",
+    "es"
+  ],
+  "profile": "Standard",
+  "inventory": {
+    "quizzes": [
+      12,
+      12,
+      12
+    ],
+    "challenges": [
+      4,
+      4,
+      4
+    ],
+    "technicalQuestions": [
+      8,
+      8,
+      8
+    ],
+    "projects": [
+      3,
+      3,
+      2
+    ],
+    "mocks": [
+      1,
+      1,
+      1
+    ],
+    "mockMinutes": [
+      30,
+      45,
+      60
+    ],
+    "seniorityOrder": [
+      "junior",
+      "mid-level",
+      "senior"
+    ],
+    "assessmentRecords": 75,
+    "referenceEntries": 100,
+    "referenceCategories": 12
+  },
+  "modules": [
+    {
+      "id": "M00",
+      "order": 1,
+      "titles": {
+        "en": "Getting Started & Environment",
+        "pt-BR": "Primeiros passos e ambiente",
+        "es": "Primeros pasos y entorno"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m00.why-test",
+          "moduleId": "M00",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Why Test Software",
+            "pt-BR": "Por que testar software",
+            "es": "Por qué probar software"
+          },
+          "objectives": {
+            "en": [
+              "Explain what an automated test proves, what it cannot prove and when it is worth writing"
+            ],
+            "pt-BR": [
+              "Explicar o que um teste automatizado prova, o que ele não prova e quando vale a pena escrevê-lo"
+            ],
+            "es": [
+              "Explicar qué demuestra una prueba automatizada, qué no puede demostrar y cuándo conviene escribirla"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/why-test/README.md",
+            "pt-BR": "modules/m00/why-test/README.pt-BR.md",
+            "es": "modules/m00/why-test/README.es.md"
+          }
+        },
+        {
+          "id": "m00.python-environment",
+          "moduleId": "M00",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Virtual Environment and Pinned Dependencies",
+            "pt-BR": "Ambiente virtual e dependências fixadas",
+            "es": "Entorno virtual y dependencias fijadas"
+          },
+          "objectives": {
+            "en": [
+              "Create a virtual environment and install pytest from the hashed lock"
+            ],
+            "pt-BR": [
+              "Criar um ambiente virtual e instalar o pytest a partir do lock com hashes"
+            ],
+            "es": [
+              "Crear un entorno virtual e instalar pytest desde el lock con hashes"
+            ]
+          },
+          "prerequisites": [
+            "m00.why-test"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/python-environment/README.md",
+            "pt-BR": "modules/m00/python-environment/README.pt-BR.md",
+            "es": "modules/m00/python-environment/README.es.md"
+          }
+        },
+        {
+          "id": "m00.the-stockroom-project",
+          "moduleId": "M00",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "The Stockroom Project",
+            "pt-BR": "O projeto Stockroom",
+            "es": "El proyecto Stockroom"
+          },
+          "objectives": {
+            "en": [
+              "Describe the rules of the Stockroom project and find each one in its code"
+            ],
+            "pt-BR": [
+              "Descrever as regras do projeto Stockroom e localizar cada uma no código"
+            ],
+            "es": [
+              "Describir las reglas del proyecto Stockroom y localizar cada una en su código"
+            ]
+          },
+          "prerequisites": [
+            "m00.python-environment"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/the-stockroom-project/README.md",
+            "pt-BR": "modules/m00/the-stockroom-project/README.pt-BR.md",
+            "es": "modules/m00/the-stockroom-project/README.es.md"
+          }
+        },
+        {
+          "id": "m00.first-test",
+          "moduleId": "M00",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Your First Test",
+            "pt-BR": "Seu primeiro teste",
+            "es": "Tu primera prueba"
+          },
+          "objectives": {
+            "en": [
+              "Write, run and read one passing test for a stock rule"
+            ],
+            "pt-BR": [
+              "Escrever, executar e ler um teste que passa para uma regra de estoque"
+            ],
+            "es": [
+              "Escribir, ejecutar y leer una prueba que pasa para una regla de inventario"
+            ]
+          },
+          "prerequisites": [
+            "m00.the-stockroom-project"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/first-test/README.md",
+            "pt-BR": "modules/m00/first-test/README.pt-BR.md",
+            "es": "modules/m00/first-test/README.es.md"
+          }
+        },
+        {
+          "id": "m00.watching-a-test-fail",
+          "moduleId": "M00",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Watching a Test Fail",
+            "pt-BR": "Ver um teste falhar",
+            "es": "Ver fallar una prueba"
+          },
+          "objectives": {
+            "en": [
+              "Make a test fail on purpose to confirm that it can detect a defect"
+            ],
+            "pt-BR": [
+              "Fazer um teste falhar de propósito para confirmar que ele detecta um defeito"
+            ],
+            "es": [
+              "Hacer fallar una prueba a propósito para confirmar que detecta un defecto"
+            ]
+          },
+          "prerequisites": [
+            "m00.first-test"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/watching-a-test-fail/README.md",
+            "pt-BR": "modules/m00/watching-a-test-fail/README.pt-BR.md",
+            "es": "modules/m00/watching-a-test-fail/README.es.md"
+          }
+        },
+        {
+          "id": "m00.test-layout",
+          "moduleId": "M00",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Test Files and Project Layout",
+            "pt-BR": "Arquivos de teste e estrutura do projeto",
+            "es": "Archivos de prueba y estructura del proyecto"
+          },
+          "objectives": {
+            "en": [
+              "Organize code and tests so that pytest finds and imports both"
+            ],
+            "pt-BR": [
+              "Organizar código e testes para que o pytest encontre e importe os dois"
+            ],
+            "es": [
+              "Organizar código y pruebas para que pytest encuentre e importe ambos"
+            ]
+          },
+          "prerequisites": [
+            "m00.watching-a-test-fail"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/test-layout/README.md",
+            "pt-BR": "modules/m00/test-layout/README.pt-BR.md",
+            "es": "modules/m00/test-layout/README.es.md"
+          }
+        },
+        {
+          "id": "m00.daily-test-loop",
+          "moduleId": "M00",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "The Daily Test Loop",
+            "pt-BR": "O ciclo diário de testes",
+            "es": "El ciclo diario de pruebas"
+          },
+          "objectives": {
+            "en": [
+              "Use a short loop of running, reading and fixing while changing code"
+            ],
+            "pt-BR": [
+              "Usar um ciclo curto de executar, ler e corrigir enquanto altera o código"
+            ],
+            "es": [
+              "Usar un ciclo corto de ejecutar, leer y corregir mientras cambias el código"
+            ]
+          },
+          "prerequisites": [
+            "m00.test-layout"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m00/daily-test-loop/README.md",
+            "pt-BR": "modules/m00/daily-test-loop/README.pt-BR.md",
+            "es": "modules/m00/daily-test-loop/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "order": 2,
+      "titles": {
+        "en": "pytest Fundamentals",
+        "pt-BR": "Fundamentos do pytest",
+        "es": "Fundamentos de pytest"
+      },
+      "prerequisites": [
+        "M00"
+      ],
+      "entries": [
+        {
+          "id": "m01.assert-and-introspection",
+          "moduleId": "M01",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "assert and Its Failure Report",
+            "pt-BR": "assert e o relatório de falha",
+            "es": "assert y su informe de fallo"
+          },
+          "objectives": {
+            "en": [
+              "Write plain assertions and read the values that pytest shows when they fail"
+            ],
+            "pt-BR": [
+              "Escrever asserções simples e ler os valores que o pytest mostra quando elas falham"
+            ],
+            "es": [
+              "Escribir aserciones simples y leer los valores que pytest muestra cuando fallan"
+            ]
+          },
+          "prerequisites": [
+            "m00.daily-test-loop"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/assert-and-introspection/README.md",
+            "pt-BR": "modules/m01/assert-and-introspection/README.pt-BR.md",
+            "es": "modules/m01/assert-and-introspection/README.es.md"
+          }
+        },
+        {
+          "id": "m01.arrange-act-assert",
+          "moduleId": "M01",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Arrange, Act, Assert",
+            "pt-BR": "Preparar, agir, verificar",
+            "es": "Preparar, actuar, verificar"
+          },
+          "objectives": {
+            "en": [
+              "Separate the preparation, the action and the check of a test"
+            ],
+            "pt-BR": [
+              "Separar a preparação, a ação e a verificação de um teste"
+            ],
+            "es": [
+              "Separar la preparación, la acción y la verificación de una prueba"
+            ]
+          },
+          "prerequisites": [
+            "m01.assert-and-introspection"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/arrange-act-assert/README.md",
+            "pt-BR": "modules/m01/arrange-act-assert/README.pt-BR.md",
+            "es": "modules/m01/arrange-act-assert/README.es.md"
+          }
+        },
+        {
+          "id": "m01.test-names",
+          "moduleId": "M01",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Names That Explain Behavior",
+            "pt-BR": "Nomes que explicam o comportamento",
+            "es": "Nombres que explican el comportamiento"
+          },
+          "objectives": {
+            "en": [
+              "Name tests by the rule and the expected result, not by the function called"
+            ],
+            "pt-BR": [
+              "Nomear testes pela regra e pelo resultado esperado, não pela função chamada"
+            ],
+            "es": [
+              "Nombrar pruebas por la regla y el resultado esperado, no por la función llamada"
+            ]
+          },
+          "prerequisites": [
+            "m01.arrange-act-assert"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/test-names/README.md",
+            "pt-BR": "modules/m01/test-names/README.pt-BR.md",
+            "es": "modules/m01/test-names/README.es.md"
+          }
+        },
+        {
+          "id": "m01.selecting-tests",
+          "moduleId": "M01",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Selecting Which Tests to Run",
+            "pt-BR": "Escolher quais testes executar",
+            "es": "Elegir qué pruebas ejecutar"
+          },
+          "objectives": {
+            "en": [
+              "Select tests by path, node ID and expression, and rerun only the last failures"
+            ],
+            "pt-BR": [
+              "Selecionar testes por caminho, node ID e expressão, e repetir só as últimas falhas"
+            ],
+            "es": [
+              "Seleccionar pruebas por ruta, node ID y expresión, y repetir solo los últimos fallos"
+            ]
+          },
+          "prerequisites": [
+            "m01.test-names"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/selecting-tests/README.md",
+            "pt-BR": "modules/m01/selecting-tests/README.pt-BR.md",
+            "es": "modules/m01/selecting-tests/README.es.md"
+          }
+        },
+        {
+          "id": "m01.testing-exceptions",
+          "moduleId": "M01",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Testing Exceptions",
+            "pt-BR": "Testar exceções",
+            "es": "Probar excepciones"
+          },
+          "objectives": {
+            "en": [
+              "Check the type and the relevant message of an expected exception"
+            ],
+            "pt-BR": [
+              "Verificar o tipo e a mensagem relevante de uma exceção esperada"
+            ],
+            "es": [
+              "Comprobar el tipo y el mensaje relevante de una excepción esperada"
+            ]
+          },
+          "prerequisites": [
+            "m01.selecting-tests"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/testing-exceptions/README.md",
+            "pt-BR": "modules/m01/testing-exceptions/README.pt-BR.md",
+            "es": "modules/m01/testing-exceptions/README.es.md"
+          }
+        },
+        {
+          "id": "m01.comparing-values",
+          "moduleId": "M01",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Comparing Numbers and Collections",
+            "pt-BR": "Comparar números e coleções",
+            "es": "Comparar números y colecciones"
+          },
+          "objectives": {
+            "en": [
+              "Choose an exact, approximate or unordered comparison that fits the rule"
+            ],
+            "pt-BR": [
+              "Escolher uma comparação exata, aproximada ou sem ordem adequada à regra"
+            ],
+            "es": [
+              "Elegir una comparación exacta, aproximada o sin orden que se ajuste a la regla"
+            ]
+          },
+          "prerequisites": [
+            "m01.testing-exceptions"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/comparing-values/README.md",
+            "pt-BR": "modules/m01/comparing-values/README.pt-BR.md",
+            "es": "modules/m01/comparing-values/README.es.md"
+          }
+        },
+        {
+          "id": "m01.markers-skip-xfail",
+          "moduleId": "M01",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Markers, skip and xfail",
+            "pt-BR": "Marcadores, skip e xfail",
+            "es": "Marcadores, skip y xfail"
+          },
+          "objectives": {
+            "en": [
+              "Register markers and use skip and xfail without hiding real failures"
+            ],
+            "pt-BR": [
+              "Registrar marcadores e usar skip e xfail sem esconder falhas reais"
+            ],
+            "es": [
+              "Registrar marcadores y usar skip y xfail sin ocultar fallos reales"
+            ]
+          },
+          "prerequisites": [
+            "m01.comparing-values"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/markers-skip-xfail/README.md",
+            "pt-BR": "modules/m01/markers-skip-xfail/README.pt-BR.md",
+            "es": "modules/m01/markers-skip-xfail/README.es.md"
+          }
+        },
+        {
+          "id": "m01.reading-reports",
+          "moduleId": "M01",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Reading Reports and Exit Codes",
+            "pt-BR": "Ler relatórios e códigos de saída",
+            "es": "Leer informes y códigos de salida"
+          },
+          "objectives": {
+            "en": [
+              "Interpret the summary, the outcome letters and the exit code of a run"
+            ],
+            "pt-BR": [
+              "Interpretar o resumo, as letras de resultado e o código de saída de uma execução"
+            ],
+            "es": [
+              "Interpretar el resumen, las letras de resultado y el código de salida de una ejecución"
+            ]
+          },
+          "prerequisites": [
+            "m01.markers-skip-xfail"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m01/reading-reports/README.md",
+            "pt-BR": "modules/m01/reading-reports/README.pt-BR.md",
+            "es": "modules/m01/reading-reports/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "order": 3,
+      "titles": {
+        "en": "Test Case Design & Negative Cases",
+        "pt-BR": "Desenho de casos e casos negativos",
+        "es": "Diseño de casos y casos negativos"
+      },
+      "prerequisites": [
+        "M01"
+      ],
+      "entries": [
+        {
+          "id": "m02.from-rule-to-cases",
+          "moduleId": "M02",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "From a Rule to Test Cases",
+            "pt-BR": "Da regra aos casos de teste",
+            "es": "De la regla a los casos de prueba"
+          },
+          "objectives": {
+            "en": [
+              "Turn a written rule into a list of cases with inputs and expected results"
+            ],
+            "pt-BR": [
+              "Transformar uma regra escrita em uma lista de casos com entradas e resultados esperados"
+            ],
+            "es": [
+              "Convertir una regla escrita en una lista de casos con entradas y resultados esperados"
+            ]
+          },
+          "prerequisites": [
+            "m01.reading-reports"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/from-rule-to-cases/README.md",
+            "pt-BR": "modules/m02/from-rule-to-cases/README.pt-BR.md",
+            "es": "modules/m02/from-rule-to-cases/README.es.md"
+          }
+        },
+        {
+          "id": "m02.equivalence-partitions",
+          "moduleId": "M02",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Equivalence Partitions",
+            "pt-BR": "Partições de equivalência",
+            "es": "Particiones de equivalencia"
+          },
+          "objectives": {
+            "en": [
+              "Group inputs that must behave alike and pick one case from each group"
+            ],
+            "pt-BR": [
+              "Agrupar entradas que devem se comportar igual e escolher um caso de cada grupo"
+            ],
+            "es": [
+              "Agrupar entradas que deben comportarse igual y elegir un caso de cada grupo"
+            ]
+          },
+          "prerequisites": [
+            "m02.from-rule-to-cases"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/equivalence-partitions/README.md",
+            "pt-BR": "modules/m02/equivalence-partitions/README.pt-BR.md",
+            "es": "modules/m02/equivalence-partitions/README.es.md"
+          }
+        },
+        {
+          "id": "m02.boundary-values",
+          "moduleId": "M02",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Boundary Values",
+            "pt-BR": "Valores-limite",
+            "es": "Valores límite"
+          },
+          "objectives": {
+            "en": [
+              "Test the values on and beside each boundary of a rule"
+            ],
+            "pt-BR": [
+              "Testar os valores no limite e ao lado de cada limite de uma regra"
+            ],
+            "es": [
+              "Probar los valores en el límite y junto a cada límite de una regla"
+            ]
+          },
+          "prerequisites": [
+            "m02.equivalence-partitions"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/boundary-values/README.md",
+            "pt-BR": "modules/m02/boundary-values/README.pt-BR.md",
+            "es": "modules/m02/boundary-values/README.es.md"
+          }
+        },
+        {
+          "id": "m02.parametrization",
+          "moduleId": "M02",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Parametrized Tests",
+            "pt-BR": "Testes parametrizados",
+            "es": "Pruebas parametrizadas"
+          },
+          "objectives": {
+            "en": [
+              "Run one test over several cases with readable IDs"
+            ],
+            "pt-BR": [
+              "Executar um teste com vários casos e IDs legíveis"
+            ],
+            "es": [
+              "Ejecutar una prueba con varios casos e IDs legibles"
+            ]
+          },
+          "prerequisites": [
+            "m02.boundary-values"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/parametrization/README.md",
+            "pt-BR": "modules/m02/parametrization/README.pt-BR.md",
+            "es": "modules/m02/parametrization/README.es.md"
+          }
+        },
+        {
+          "id": "m02.decision-tables",
+          "moduleId": "M02",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Decision Tables",
+            "pt-BR": "Tabelas de decisão",
+            "es": "Tablas de decisión"
+          },
+          "objectives": {
+            "en": [
+              "Cover the combinations of conditions that change a result"
+            ],
+            "pt-BR": [
+              "Cobrir as combinações de condições que mudam um resultado"
+            ],
+            "es": [
+              "Cubrir las combinaciones de condiciones que cambian un resultado"
+            ]
+          },
+          "prerequisites": [
+            "m02.parametrization"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/decision-tables/README.md",
+            "pt-BR": "modules/m02/decision-tables/README.pt-BR.md",
+            "es": "modules/m02/decision-tables/README.es.md"
+          }
+        },
+        {
+          "id": "m02.negative-cases",
+          "moduleId": "M02",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Invalid Input and Negative Cases",
+            "pt-BR": "Entradas inválidas e casos negativos",
+            "es": "Entradas inválidas y casos negativos"
+          },
+          "objectives": {
+            "en": [
+              "Check that invalid input is rejected with the documented error"
+            ],
+            "pt-BR": [
+              "Verificar que uma entrada inválida é recusada com o erro documentado"
+            ],
+            "es": [
+              "Comprobar que una entrada inválida se rechaza con el error documentado"
+            ]
+          },
+          "prerequisites": [
+            "m02.decision-tables"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/negative-cases/README.md",
+            "pt-BR": "modules/m02/negative-cases/README.pt-BR.md",
+            "es": "modules/m02/negative-cases/README.es.md"
+          }
+        },
+        {
+          "id": "m02.state-after-failure",
+          "moduleId": "M02",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "State After a Failure",
+            "pt-BR": "Estado depois de uma falha",
+            "es": "Estado después de un fallo"
+          },
+          "objectives": {
+            "en": [
+              "Verify that a rejected operation leaves the data unchanged"
+            ],
+            "pt-BR": [
+              "Verificar que uma operação recusada não altera os dados"
+            ],
+            "es": [
+              "Verificar que una operación rechazada no altera los datos"
+            ]
+          },
+          "prerequisites": [
+            "m02.negative-cases"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/state-after-failure/README.md",
+            "pt-BR": "modules/m02/state-after-failure/README.pt-BR.md",
+            "es": "modules/m02/state-after-failure/README.es.md"
+          }
+        },
+        {
+          "id": "m02.invariants-and-properties",
+          "moduleId": "M02",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Invariants and Property Thinking",
+            "pt-BR": "Invariantes e raciocínio por propriedades",
+            "es": "Invariantes y razonamiento por propiedades"
+          },
+          "objectives": {
+            "en": [
+              "State a property that holds for every valid input and check it over many cases"
+            ],
+            "pt-BR": [
+              "Enunciar uma propriedade válida para toda entrada aceita e verificá-la em muitos casos"
+            ],
+            "es": [
+              "Enunciar una propiedad válida para toda entrada aceptada y comprobarla en muchos casos"
+            ]
+          },
+          "prerequisites": [
+            "m02.state-after-failure"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m02/invariants-and-properties/README.md",
+            "pt-BR": "modules/m02/invariants-and-properties/README.pt-BR.md",
+            "es": "modules/m02/invariants-and-properties/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "order": 4,
+      "titles": {
+        "en": "Fixtures & Test Data",
+        "pt-BR": "Fixtures e dados de teste",
+        "es": "Fixtures y datos de prueba"
+      },
+      "prerequisites": [
+        "M02"
+      ],
+      "entries": [
+        {
+          "id": "m03.first-fixture",
+          "moduleId": "M03",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Your First Fixture",
+            "pt-BR": "Sua primeira fixture",
+            "es": "Tu primera fixture"
+          },
+          "objectives": {
+            "en": [
+              "Move repeated preparation to a fixture and request it by name"
+            ],
+            "pt-BR": [
+              "Mover uma preparação repetida para uma fixture e pedi-la pelo nome"
+            ],
+            "es": [
+              "Mover una preparación repetida a una fixture y pedirla por su nombre"
+            ]
+          },
+          "prerequisites": [
+            "m02.invariants-and-properties"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/first-fixture/README.md",
+            "pt-BR": "modules/m03/first-fixture/README.pt-BR.md",
+            "es": "modules/m03/first-fixture/README.es.md"
+          }
+        },
+        {
+          "id": "m03.setup-and-cleanup",
+          "moduleId": "M03",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Setup and Cleanup with yield",
+            "pt-BR": "Preparação e limpeza com yield",
+            "es": "Preparación y limpieza con yield"
+          },
+          "objectives": {
+            "en": [
+              "Release a resource after the test, even when the test fails"
+            ],
+            "pt-BR": [
+              "Liberar um recurso depois do teste, mesmo quando ele falha"
+            ],
+            "es": [
+              "Liberar un recurso después de la prueba, aunque falle"
+            ]
+          },
+          "prerequisites": [
+            "m03.first-fixture"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/setup-and-cleanup/README.md",
+            "pt-BR": "modules/m03/setup-and-cleanup/README.pt-BR.md",
+            "es": "modules/m03/setup-and-cleanup/README.es.md"
+          }
+        },
+        {
+          "id": "m03.fixture-scope",
+          "moduleId": "M03",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Fixture Scope",
+            "pt-BR": "Escopo de fixtures",
+            "es": "Alcance de las fixtures"
+          },
+          "objectives": {
+            "en": [
+              "Choose a scope by weighing speed against isolation"
+            ],
+            "pt-BR": [
+              "Escolher um escopo pesando velocidade e isolamento"
+            ],
+            "es": [
+              "Elegir un alcance sopesando velocidad y aislamiento"
+            ]
+          },
+          "prerequisites": [
+            "m03.setup-and-cleanup"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/fixture-scope/README.md",
+            "pt-BR": "modules/m03/fixture-scope/README.pt-BR.md",
+            "es": "modules/m03/fixture-scope/README.es.md"
+          }
+        },
+        {
+          "id": "m03.conftest",
+          "moduleId": "M03",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Sharing Fixtures with conftest.py",
+            "pt-BR": "Compartilhar fixtures com conftest.py",
+            "es": "Compartir fixtures con conftest.py"
+          },
+          "objectives": {
+            "en": [
+              "Share fixtures by folder and explain where each one comes from"
+            ],
+            "pt-BR": [
+              "Compartilhar fixtures por pasta e explicar de onde cada uma vem"
+            ],
+            "es": [
+              "Compartir fixtures por carpeta y explicar de dónde viene cada una"
+            ]
+          },
+          "prerequisites": [
+            "m03.fixture-scope"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/conftest/README.md",
+            "pt-BR": "modules/m03/conftest/README.pt-BR.md",
+            "es": "modules/m03/conftest/README.es.md"
+          }
+        },
+        {
+          "id": "m03.tmp-path",
+          "moduleId": "M03",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Temporary Files with tmp_path",
+            "pt-BR": "Arquivos temporários com tmp_path",
+            "es": "Archivos temporales con tmp_path"
+          },
+          "objectives": {
+            "en": [
+              "Test code that reads and writes files without touching real data"
+            ],
+            "pt-BR": [
+              "Testar código que lê e grava arquivos sem tocar em dados reais"
+            ],
+            "es": [
+              "Probar código que lee y escribe archivos sin tocar datos reales"
+            ]
+          },
+          "prerequisites": [
+            "m03.conftest"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/tmp-path/README.md",
+            "pt-BR": "modules/m03/tmp-path/README.pt-BR.md",
+            "es": "modules/m03/tmp-path/README.es.md"
+          }
+        },
+        {
+          "id": "m03.data-factories",
+          "moduleId": "M03",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Data Factories",
+            "pt-BR": "Fábricas de dados",
+            "es": "Fábricas de datos"
+          },
+          "objectives": {
+            "en": [
+              "Build test data that shows only the values that matter to the test"
+            ],
+            "pt-BR": [
+              "Criar dados de teste que mostram só os valores importantes para o teste"
+            ],
+            "es": [
+              "Crear datos de prueba que muestran solo los valores importantes para la prueba"
+            ]
+          },
+          "prerequisites": [
+            "m03.tmp-path"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/data-factories/README.md",
+            "pt-BR": "modules/m03/data-factories/README.pt-BR.md",
+            "es": "modules/m03/data-factories/README.es.md"
+          }
+        },
+        {
+          "id": "m03.parametrized-fixtures",
+          "moduleId": "M03",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Parametrized Fixtures",
+            "pt-BR": "Fixtures parametrizadas",
+            "es": "Fixtures parametrizadas"
+          },
+          "objectives": {
+            "en": [
+              "Run the same tests against more than one prepared context"
+            ],
+            "pt-BR": [
+              "Executar os mesmos testes em mais de um contexto preparado"
+            ],
+            "es": [
+              "Ejecutar las mismas pruebas en más de un contexto preparado"
+            ]
+          },
+          "prerequisites": [
+            "m03.data-factories"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/parametrized-fixtures/README.md",
+            "pt-BR": "modules/m03/parametrized-fixtures/README.pt-BR.md",
+            "es": "modules/m03/parametrized-fixtures/README.es.md"
+          }
+        },
+        {
+          "id": "m03.isolation-and-order",
+          "moduleId": "M03",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Isolation and Test Order",
+            "pt-BR": "Isolamento e ordem dos testes",
+            "es": "Aislamiento y orden de las pruebas"
+          },
+          "objectives": {
+            "en": [
+              "Find and remove state shared between tests"
+            ],
+            "pt-BR": [
+              "Encontrar e remover estado compartilhado entre testes"
+            ],
+            "es": [
+              "Encontrar y eliminar estado compartido entre pruebas"
+            ]
+          },
+          "prerequisites": [
+            "m03.parametrized-fixtures"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m03/isolation-and-order/README.md",
+            "pt-BR": "modules/m03/isolation-and-order/README.pt-BR.md",
+            "es": "modules/m03/isolation-and-order/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "order": 5,
+      "titles": {
+        "en": "Test Doubles & Mocks",
+        "pt-BR": "Dublês e mocks",
+        "es": "Dobles de prueba y mocks"
+      },
+      "prerequisites": [
+        "M03"
+      ],
+      "entries": [
+        {
+          "id": "m04.kinds-of-doubles",
+          "moduleId": "M04",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Kinds of Test Doubles",
+            "pt-BR": "Tipos de dublês",
+            "es": "Tipos de dobles"
+          },
+          "objectives": {
+            "en": [
+              "Distinguish stub, fake, spy and mock by what each one is for"
+            ],
+            "pt-BR": [
+              "Distinguir stub, fake, spy e mock pela finalidade de cada um"
+            ],
+            "es": [
+              "Distinguir stub, fake, spy y mock por la finalidad de cada uno"
+            ]
+          },
+          "prerequisites": [
+            "m03.isolation-and-order"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/kinds-of-doubles/README.md",
+            "pt-BR": "modules/m04/kinds-of-doubles/README.pt-BR.md",
+            "es": "modules/m04/kinds-of-doubles/README.es.md"
+          }
+        },
+        {
+          "id": "m04.dependencies-as-parameters",
+          "moduleId": "M04",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Dependencies as Parameters",
+            "pt-BR": "Dependências como parâmetros",
+            "es": "Dependencias como parámetros"
+          },
+          "objectives": {
+            "en": [
+              "Pass a dependency in so that a test can replace it without patching"
+            ],
+            "pt-BR": [
+              "Receber uma dependência por parâmetro para o teste trocá-la sem patch"
+            ],
+            "es": [
+              "Recibir una dependencia por parámetro para que la prueba la reemplace sin patch"
+            ]
+          },
+          "prerequisites": [
+            "m04.kinds-of-doubles"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/dependencies-as-parameters/README.md",
+            "pt-BR": "modules/m04/dependencies-as-parameters/README.pt-BR.md",
+            "es": "modules/m04/dependencies-as-parameters/README.es.md"
+          }
+        },
+        {
+          "id": "m04.hand-written-fakes",
+          "moduleId": "M04",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Hand-Written Fakes",
+            "pt-BR": "Fakes escritos à mão",
+            "es": "Fakes escritos a mano"
+          },
+          "objectives": {
+            "en": [
+              "Write a small fake that behaves like the real dependency for the tested rule"
+            ],
+            "pt-BR": [
+              "Escrever um fake pequeno que se comporta como a dependência real para a regra testada"
+            ],
+            "es": [
+              "Escribir un fake pequeño que se comporta como la dependencia real para la regla probada"
+            ]
+          },
+          "prerequisites": [
+            "m04.dependencies-as-parameters"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/hand-written-fakes/README.md",
+            "pt-BR": "modules/m04/hand-written-fakes/README.pt-BR.md",
+            "es": "modules/m04/hand-written-fakes/README.es.md"
+          }
+        },
+        {
+          "id": "m04.monkeypatch",
+          "moduleId": "M04",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Replacing Values with monkeypatch",
+            "pt-BR": "Substituir valores com monkeypatch",
+            "es": "Reemplazar valores con monkeypatch"
+          },
+          "objectives": {
+            "en": [
+              "Replace attributes and environment variables only during a test"
+            ],
+            "pt-BR": [
+              "Substituir atributos e variáveis de ambiente só durante um teste"
+            ],
+            "es": [
+              "Reemplazar atributos y variables de entorno solo durante una prueba"
+            ]
+          },
+          "prerequisites": [
+            "m04.hand-written-fakes"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/monkeypatch/README.md",
+            "pt-BR": "modules/m04/monkeypatch/README.pt-BR.md",
+            "es": "modules/m04/monkeypatch/README.es.md"
+          }
+        },
+        {
+          "id": "m04.mock-objects",
+          "moduleId": "M04",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Mock Objects and Call Checks",
+            "pt-BR": "Objetos mock e verificação de chamadas",
+            "es": "Objetos mock y verificación de llamadas"
+          },
+          "objectives": {
+            "en": [
+              "Configure a mock and verify only the calls that are part of the contract"
+            ],
+            "pt-BR": [
+              "Configurar um mock e verificar só as chamadas que fazem parte do contrato"
+            ],
+            "es": [
+              "Configurar un mock y verificar solo las llamadas que forman parte del contrato"
+            ]
+          },
+          "prerequisites": [
+            "m04.monkeypatch"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/mock-objects/README.md",
+            "pt-BR": "modules/m04/mock-objects/README.pt-BR.md",
+            "es": "modules/m04/mock-objects/README.es.md"
+          }
+        },
+        {
+          "id": "m04.where-to-patch",
+          "moduleId": "M04",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Where to Patch and autospec",
+            "pt-BR": "Onde aplicar o patch e autospec",
+            "es": "Dónde aplicar el patch y autospec"
+          },
+          "objectives": {
+            "en": [
+              "Patch the name where it is looked up and reject calls the real object would reject"
+            ],
+            "pt-BR": [
+              "Aplicar o patch no nome onde ele é consultado e recusar chamadas que o objeto real recusaria"
+            ],
+            "es": [
+              "Aplicar el patch en el nombre donde se consulta y rechazar llamadas que el objeto real rechazaría"
+            ]
+          },
+          "prerequisites": [
+            "m04.mock-objects"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/where-to-patch/README.md",
+            "pt-BR": "modules/m04/where-to-patch/README.pt-BR.md",
+            "es": "modules/m04/where-to-patch/README.es.md"
+          }
+        },
+        {
+          "id": "m04.controlling-time",
+          "moduleId": "M04",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Controlling Time and Randomness",
+            "pt-BR": "Controlar tempo e aleatoriedade",
+            "es": "Controlar el tiempo y la aleatoriedad"
+          },
+          "objectives": {
+            "en": [
+              "Make code that depends on the clock or on chance repeatable"
+            ],
+            "pt-BR": [
+              "Tornar repetível um código que depende do relógio ou do acaso"
+            ],
+            "es": [
+              "Hacer repetible un código que depende del reloj o del azar"
+            ]
+          },
+          "prerequisites": [
+            "m04.where-to-patch"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/controlling-time/README.md",
+            "pt-BR": "modules/m04/controlling-time/README.pt-BR.md",
+            "es": "modules/m04/controlling-time/README.es.md"
+          }
+        },
+        {
+          "id": "m04.too-many-mocks",
+          "moduleId": "M04",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "When There Are Too Many Mocks",
+            "pt-BR": "Quando há mocks demais",
+            "es": "Cuando hay demasiados mocks"
+          },
+          "objectives": {
+            "en": [
+              "Recognize tests tied to the implementation and rewrite them around behavior"
+            ],
+            "pt-BR": [
+              "Reconhecer testes presos à implementação e reescrevê-los em torno do comportamento"
+            ],
+            "es": [
+              "Reconocer pruebas atadas a la implementación y reescribirlas en torno al comportamiento"
+            ]
+          },
+          "prerequisites": [
+            "m04.controlling-time"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m04/too-many-mocks/README.md",
+            "pt-BR": "modules/m04/too-many-mocks/README.pt-BR.md",
+            "es": "modules/m04/too-many-mocks/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "order": 6,
+      "titles": {
+        "en": "Integration Tests",
+        "pt-BR": "Testes de integração",
+        "es": "Pruebas de integración"
+      },
+      "prerequisites": [
+        "M04"
+      ],
+      "entries": [
+        {
+          "id": "m05.choosing-the-level",
+          "moduleId": "M05",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Choosing the Test Level",
+            "pt-BR": "Escolher o nível do teste",
+            "es": "Elegir el nivel de la prueba"
+          },
+          "objectives": {
+            "en": [
+              "Choose between a unit and an integration test by the risk each one covers"
+            ],
+            "pt-BR": [
+              "Escolher entre teste unitário e de integração pelo risco que cada um cobre"
+            ],
+            "es": [
+              "Elegir entre prueba unitaria y de integración por el riesgo que cubre cada una"
+            ]
+          },
+          "prerequisites": [
+            "m04.too-many-mocks"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/choosing-the-level/README.md",
+            "pt-BR": "modules/m05/choosing-the-level/README.pt-BR.md",
+            "es": "modules/m05/choosing-the-level/README.es.md"
+          }
+        },
+        {
+          "id": "m05.files-and-csv",
+          "moduleId": "M05",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Files and CSV Import",
+            "pt-BR": "Arquivos e importação de CSV",
+            "es": "Archivos e importación de CSV"
+          },
+          "objectives": {
+            "en": [
+              "Test an importer with valid, malformed and partially valid files"
+            ],
+            "pt-BR": [
+              "Testar um importador com arquivos válidos, malformados e parcialmente válidos"
+            ],
+            "es": [
+              "Probar un importador con archivos válidos, malformados y parcialmente válidos"
+            ]
+          },
+          "prerequisites": [
+            "m05.choosing-the-level"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/files-and-csv/README.md",
+            "pt-BR": "modules/m05/files-and-csv/README.pt-BR.md",
+            "es": "modules/m05/files-and-csv/README.es.md"
+          }
+        },
+        {
+          "id": "m05.sqlite-isolation",
+          "moduleId": "M05",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "An Isolated SQLite Database",
+            "pt-BR": "Um banco SQLite isolado",
+            "es": "Una base SQLite aislada"
+          },
+          "objectives": {
+            "en": [
+              "Give each test its own SQLite database with a known schema and data"
+            ],
+            "pt-BR": [
+              "Dar a cada teste seu próprio banco SQLite, com schema e dados conhecidos"
+            ],
+            "es": [
+              "Dar a cada prueba su propia base SQLite, con esquema y datos conocidos"
+            ]
+          },
+          "prerequisites": [
+            "m05.files-and-csv"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/sqlite-isolation/README.md",
+            "pt-BR": "modules/m05/sqlite-isolation/README.pt-BR.md",
+            "es": "modules/m05/sqlite-isolation/README.es.md"
+          }
+        },
+        {
+          "id": "m05.transactions-and-constraints",
+          "moduleId": "M05",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Transactions and Constraints",
+            "pt-BR": "Transações e restrições",
+            "es": "Transacciones y restricciones"
+          },
+          "objectives": {
+            "en": [
+              "Verify that a failed operation rolls back and that constraints reject bad data"
+            ],
+            "pt-BR": [
+              "Verificar que uma operação com falha é revertida e que as restrições recusam dados ruins"
+            ],
+            "es": [
+              "Verificar que una operación fallida se revierte y que las restricciones rechazan datos incorrectos"
+            ]
+          },
+          "prerequisites": [
+            "m05.sqlite-isolation"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/transactions-and-constraints/README.md",
+            "pt-BR": "modules/m05/transactions-and-constraints/README.pt-BR.md",
+            "es": "modules/m05/transactions-and-constraints/README.es.md"
+          }
+        },
+        {
+          "id": "m05.command-line-tests",
+          "moduleId": "M05",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Testing a Command Line",
+            "pt-BR": "Testar uma linha de comando",
+            "es": "Probar una línea de comandos"
+          },
+          "objectives": {
+            "en": [
+              "Check the output, the error stream and the exit code of a command"
+            ],
+            "pt-BR": [
+              "Verificar a saída, o fluxo de erro e o código de saída de um comando"
+            ],
+            "es": [
+              "Comprobar la salida, el flujo de error y el código de salida de un comando"
+            ]
+          },
+          "prerequisites": [
+            "m05.transactions-and-constraints"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/command-line-tests/README.md",
+            "pt-BR": "modules/m05/command-line-tests/README.pt-BR.md",
+            "es": "modules/m05/command-line-tests/README.es.md"
+          }
+        },
+        {
+          "id": "m05.api-tests",
+          "moduleId": "M05",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Testing a Small API",
+            "pt-BR": "Testar uma API pequena",
+            "es": "Probar una API pequeña"
+          },
+          "objectives": {
+            "en": [
+              "Test the status, body and errors of a small FastAPI application in process"
+            ],
+            "pt-BR": [
+              "Testar status, corpo e erros de uma aplicação FastAPI pequena no mesmo processo"
+            ],
+            "es": [
+              "Probar estado, cuerpo y errores de una aplicación FastAPI pequeña en el mismo proceso"
+            ]
+          },
+          "prerequisites": [
+            "m05.command-line-tests"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/api-tests/README.md",
+            "pt-BR": "modules/m05/api-tests/README.pt-BR.md",
+            "es": "modules/m05/api-tests/README.es.md"
+          }
+        },
+        {
+          "id": "m05.contract-between-layers",
+          "moduleId": "M05",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Contracts Between Layers",
+            "pt-BR": "Contratos entre camadas",
+            "es": "Contratos entre capas"
+          },
+          "objectives": {
+            "en": [
+              "Run one set of tests against a fake and the real implementation"
+            ],
+            "pt-BR": [
+              "Executar um mesmo conjunto de testes contra um fake e a implementação real"
+            ],
+            "es": [
+              "Ejecutar un mismo conjunto de pruebas contra un fake y la implementación real"
+            ]
+          },
+          "prerequisites": [
+            "m05.api-tests"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/contract-between-layers/README.md",
+            "pt-BR": "modules/m05/contract-between-layers/README.pt-BR.md",
+            "es": "modules/m05/contract-between-layers/README.es.md"
+          }
+        },
+        {
+          "id": "m05.reliable-integration",
+          "moduleId": "M05",
+          "order": 8,
+          "type": "lesson",
+          "titles": {
+            "en": "Fast and Reliable Integration Tests",
+            "pt-BR": "Testes de integração rápidos e confiáveis",
+            "es": "Pruebas de integración rápidas y fiables"
+          },
+          "objectives": {
+            "en": [
+              "Separate slow tests and remove dependence on network, clock and shared state"
+            ],
+            "pt-BR": [
+              "Separar testes lentos e eliminar a dependência de rede, relógio e estado compartilhado"
+            ],
+            "es": [
+              "Separar pruebas lentas y eliminar la dependencia de red, reloj y estado compartido"
+            ]
+          },
+          "prerequisites": [
+            "m05.contract-between-layers"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m05/reliable-integration/README.md",
+            "pt-BR": "modules/m05/reliable-integration/README.pt-BR.md",
+            "es": "modules/m05/reliable-integration/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "order": 7,
+      "titles": {
+        "en": "Debugging & Regression",
+        "pt-BR": "Debugging e regressão",
+        "es": "Depuración y regresión"
+      },
+      "prerequisites": [
+        "M05"
+      ],
+      "entries": [
+        {
+          "id": "m06.reading-tracebacks",
+          "moduleId": "M06",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Reading a Traceback",
+            "pt-BR": "Ler um traceback",
+            "es": "Leer un traceback"
+          },
+          "objectives": {
+            "en": [
+              "Locate the origin of a failure in a traceback with several calls and causes"
+            ],
+            "pt-BR": [
+              "Localizar a origem de uma falha em um traceback com várias chamadas e causas"
+            ],
+            "es": [
+              "Localizar el origen de un fallo en un traceback con varias llamadas y causas"
+            ]
+          },
+          "prerequisites": [
+            "m05.reliable-integration"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/reading-tracebacks/README.md",
+            "pt-BR": "modules/m06/reading-tracebacks/README.pt-BR.md",
+            "es": "modules/m06/reading-tracebacks/README.es.md"
+          }
+        },
+        {
+          "id": "m06.debugging-with-pdb",
+          "moduleId": "M06",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Debugging with pdb",
+            "pt-BR": "Depurar com pdb",
+            "es": "Depurar con pdb"
+          },
+          "objectives": {
+            "en": [
+              "Stop at a failure, inspect values and step through the code with pdb"
+            ],
+            "pt-BR": [
+              "Parar em uma falha, inspecionar valores e avançar pelo código com o pdb"
+            ],
+            "es": [
+              "Detenerse en un fallo, inspeccionar valores y avanzar por el código con pdb"
+            ]
+          },
+          "prerequisites": [
+            "m06.reading-tracebacks"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/debugging-with-pdb/README.md",
+            "pt-BR": "modules/m06/debugging-with-pdb/README.pt-BR.md",
+            "es": "modules/m06/debugging-with-pdb/README.es.md"
+          }
+        },
+        {
+          "id": "m06.logs-and-captured-output",
+          "moduleId": "M06",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Logs and Captured Output",
+            "pt-BR": "Logs e saída capturada",
+            "es": "Logs y salida capturada"
+          },
+          "objectives": {
+            "en": [
+              "Use captured output and logs as evidence, and test the log records that matter"
+            ],
+            "pt-BR": [
+              "Usar saída capturada e logs como evidência, e testar os registros de log importantes"
+            ],
+            "es": [
+              "Usar salida capturada y logs como evidencia, y probar los registros de log importantes"
+            ]
+          },
+          "prerequisites": [
+            "m06.debugging-with-pdb"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/logs-and-captured-output/README.md",
+            "pt-BR": "modules/m06/logs-and-captured-output/README.pt-BR.md",
+            "es": "modules/m06/logs-and-captured-output/README.es.md"
+          }
+        },
+        {
+          "id": "m06.reproducing-a-defect",
+          "moduleId": "M06",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Reproducing a Defect",
+            "pt-BR": "Reproduzir um defeito",
+            "es": "Reproducir un defecto"
+          },
+          "objectives": {
+            "en": [
+              "Turn a bug report into steps that fail every time"
+            ],
+            "pt-BR": [
+              "Transformar um relato de defeito em passos que falham sempre"
+            ],
+            "es": [
+              "Convertir un informe de defecto en pasos que fallan siempre"
+            ]
+          },
+          "prerequisites": [
+            "m06.logs-and-captured-output"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/reproducing-a-defect/README.md",
+            "pt-BR": "modules/m06/reproducing-a-defect/README.pt-BR.md",
+            "es": "modules/m06/reproducing-a-defect/README.es.md"
+          }
+        },
+        {
+          "id": "m06.reducing-the-case",
+          "moduleId": "M06",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Reducing the Failing Case",
+            "pt-BR": "Reduzir o caso que falha",
+            "es": "Reducir el caso que falla"
+          },
+          "objectives": {
+            "en": [
+              "Remove what is irrelevant until only the cause of the failure remains"
+            ],
+            "pt-BR": [
+              "Remover o que é irrelevante até sobrar só a causa da falha"
+            ],
+            "es": [
+              "Eliminar lo irrelevante hasta que quede solo la causa del fallo"
+            ]
+          },
+          "prerequisites": [
+            "m06.reproducing-a-defect"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/reducing-the-case/README.md",
+            "pt-BR": "modules/m06/reducing-the-case/README.pt-BR.md",
+            "es": "modules/m06/reducing-the-case/README.es.md"
+          }
+        },
+        {
+          "id": "m06.regression-tests",
+          "moduleId": "M06",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Regression Tests",
+            "pt-BR": "Testes de regressão",
+            "es": "Pruebas de regresión"
+          },
+          "objectives": {
+            "en": [
+              "Write a test that fails before the fix and passes after it"
+            ],
+            "pt-BR": [
+              "Escrever um teste que falha antes da correção e passa depois dela"
+            ],
+            "es": [
+              "Escribir una prueba que falla antes de la corrección y pasa después"
+            ]
+          },
+          "prerequisites": [
+            "m06.reducing-the-case"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/regression-tests/README.md",
+            "pt-BR": "modules/m06/regression-tests/README.pt-BR.md",
+            "es": "modules/m06/regression-tests/README.es.md"
+          }
+        },
+        {
+          "id": "m06.bisecting-history",
+          "moduleId": "M06",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Finding the Commit with git bisect",
+            "pt-BR": "Encontrar o commit com git bisect",
+            "es": "Encontrar el commit con git bisect"
+          },
+          "objectives": {
+            "en": [
+              "Use a test as the check of git bisect to find the commit that broke a rule"
+            ],
+            "pt-BR": [
+              "Usar um teste como verificação do git bisect para achar o commit que quebrou uma regra"
+            ],
+            "es": [
+              "Usar una prueba como verificación de git bisect para hallar el commit que rompió una regla"
+            ]
+          },
+          "prerequisites": [
+            "m06.regression-tests"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m06/bisecting-history/README.md",
+            "pt-BR": "modules/m06/bisecting-history/README.pt-BR.md",
+            "es": "modules/m06/bisecting-history/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "order": 8,
+      "titles": {
+        "en": "Coverage & Suite Quality",
+        "pt-BR": "Cobertura e qualidade da suíte",
+        "es": "Cobertura y calidad de la suite"
+      },
+      "prerequisites": [
+        "M06"
+      ],
+      "entries": [
+        {
+          "id": "m07.line-and-branch-coverage",
+          "moduleId": "M07",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "Line and Branch Coverage",
+            "pt-BR": "Cobertura de linhas e desvios",
+            "es": "Cobertura de líneas y ramas"
+          },
+          "objectives": {
+            "en": [
+              "Measure line and branch coverage and read the missing parts"
+            ],
+            "pt-BR": [
+              "Medir a cobertura de linhas e desvios e ler as partes que faltam"
+            ],
+            "es": [
+              "Medir la cobertura de líneas y ramas y leer las partes que faltan"
+            ]
+          },
+          "prerequisites": [
+            "m06.bisecting-history"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/line-and-branch-coverage/README.md",
+            "pt-BR": "modules/m07/line-and-branch-coverage/README.pt-BR.md",
+            "es": "modules/m07/line-and-branch-coverage/README.es.md"
+          }
+        },
+        {
+          "id": "m07.what-coverage-misses",
+          "moduleId": "M07",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "What Coverage Does Not Prove",
+            "pt-BR": "O que a cobertura não prova",
+            "es": "Lo que la cobertura no demuestra"
+          },
+          "objectives": {
+            "en": [
+              "Show a defect that survives a suite with full coverage"
+            ],
+            "pt-BR": [
+              "Mostrar um defeito que sobrevive a uma suíte com cobertura total"
+            ],
+            "es": [
+              "Mostrar un defecto que sobrevive a una suite con cobertura total"
+            ]
+          },
+          "prerequisites": [
+            "m07.line-and-branch-coverage"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/what-coverage-misses/README.md",
+            "pt-BR": "modules/m07/what-coverage-misses/README.pt-BR.md",
+            "es": "modules/m07/what-coverage-misses/README.es.md"
+          }
+        },
+        {
+          "id": "m07.planted-defects",
+          "moduleId": "M07",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Checking a Suite with Planted Defects",
+            "pt-BR": "Avaliar a suíte com defeitos plantados",
+            "es": "Evaluar la suite con defectos plantados"
+          },
+          "objectives": {
+            "en": [
+              "Plant small defects in a copy of the code and strengthen the tests that miss them"
+            ],
+            "pt-BR": [
+              "Plantar defeitos pequenos em uma cópia do código e reforçar os testes que não os percebem"
+            ],
+            "es": [
+              "Plantar defectos pequeños en una copia del código y reforzar las pruebas que no los detectan"
+            ]
+          },
+          "prerequisites": [
+            "m07.what-coverage-misses"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/planted-defects/README.md",
+            "pt-BR": "modules/m07/planted-defects/README.pt-BR.md",
+            "es": "modules/m07/planted-defects/README.es.md"
+          }
+        },
+        {
+          "id": "m07.flaky-tests",
+          "moduleId": "M07",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "Flaky Tests",
+            "pt-BR": "Testes instáveis",
+            "es": "Pruebas inestables"
+          },
+          "objectives": {
+            "en": [
+              "Identify the cause of an intermittent failure instead of rerunning until it passes"
+            ],
+            "pt-BR": [
+              "Identificar a causa de uma falha intermitente em vez de repetir até passar"
+            ],
+            "es": [
+              "Identificar la causa de un fallo intermitente en lugar de repetir hasta que pase"
+            ]
+          },
+          "prerequisites": [
+            "m07.planted-defects"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/flaky-tests/README.md",
+            "pt-BR": "modules/m07/flaky-tests/README.pt-BR.md",
+            "es": "modules/m07/flaky-tests/README.es.md"
+          }
+        },
+        {
+          "id": "m07.order-dependence",
+          "moduleId": "M07",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Order-Dependent Tests",
+            "pt-BR": "Testes que dependem da ordem",
+            "es": "Pruebas que dependen del orden"
+          },
+          "objectives": {
+            "en": [
+              "Expose a hidden dependency by changing the order and running a test alone"
+            ],
+            "pt-BR": [
+              "Revelar uma dependência escondida mudando a ordem e executando um teste sozinho"
+            ],
+            "es": [
+              "Revelar una dependencia oculta cambiando el orden y ejecutando una prueba sola"
+            ]
+          },
+          "prerequisites": [
+            "m07.flaky-tests"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/order-dependence/README.md",
+            "pt-BR": "modules/m07/order-dependence/README.pt-BR.md",
+            "es": "modules/m07/order-dependence/README.es.md"
+          }
+        },
+        {
+          "id": "m07.slow-suites",
+          "moduleId": "M07",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "Slow Suites",
+            "pt-BR": "Suítes lentas",
+            "es": "Suites lentas"
+          },
+          "objectives": {
+            "en": [
+              "Measure the slowest tests and reduce time without losing protection"
+            ],
+            "pt-BR": [
+              "Medir os testes mais lentos e reduzir o tempo sem perder proteção"
+            ],
+            "es": [
+              "Medir las pruebas más lentas y reducir el tiempo sin perder protección"
+            ]
+          },
+          "prerequisites": [
+            "m07.order-dependence"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/slow-suites/README.md",
+            "pt-BR": "modules/m07/slow-suites/README.pt-BR.md",
+            "es": "modules/m07/slow-suites/README.es.md"
+          }
+        },
+        {
+          "id": "m07.suite-health",
+          "moduleId": "M07",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Judging the Health of a Suite",
+            "pt-BR": "Avaliar a saúde de uma suíte",
+            "es": "Evaluar la salud de una suite"
+          },
+          "objectives": {
+            "en": [
+              "Judge a suite by the defects it catches, its cost and the trust it earns"
+            ],
+            "pt-BR": [
+              "Avaliar uma suíte pelos defeitos que encontra, pelo custo e pela confiança que transmite"
+            ],
+            "es": [
+              "Evaluar una suite por los defectos que detecta, su coste y la confianza que genera"
+            ]
+          },
+          "prerequisites": [
+            "m07.slow-suites"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m07/suite-health/README.md",
+            "pt-BR": "modules/m07/suite-health/README.pt-BR.md",
+            "es": "modules/m07/suite-health/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "order": 9,
+      "titles": {
+        "en": "TDD, Maintenance & Strategy",
+        "pt-BR": "TDD, manutenção e estratégia",
+        "es": "TDD, mantenimiento y estrategia"
+      },
+      "prerequisites": [
+        "M07"
+      ],
+      "entries": [
+        {
+          "id": "m08.tdd-cycle",
+          "moduleId": "M08",
+          "order": 1,
+          "type": "lesson",
+          "titles": {
+            "en": "The TDD Cycle",
+            "pt-BR": "O ciclo do TDD",
+            "es": "El ciclo de TDD"
+          },
+          "objectives": {
+            "en": [
+              "Build a rule in small red, green and refactor steps"
+            ],
+            "pt-BR": [
+              "Construir uma regra em passos pequenos de vermelho, verde e refatoração"
+            ],
+            "es": [
+              "Construir una regla en pasos pequeños de rojo, verde y refactorización"
+            ]
+          },
+          "prerequisites": [
+            "m07.suite-health"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/tdd-cycle/README.md",
+            "pt-BR": "modules/m08/tdd-cycle/README.pt-BR.md",
+            "es": "modules/m08/tdd-cycle/README.es.md"
+          }
+        },
+        {
+          "id": "m08.refactoring-with-tests",
+          "moduleId": "M08",
+          "order": 2,
+          "type": "lesson",
+          "titles": {
+            "en": "Refactoring with Tests",
+            "pt-BR": "Refatorar com testes",
+            "es": "Refactorizar con pruebas"
+          },
+          "objectives": {
+            "en": [
+              "Change the structure of code while its tests stay unchanged and green"
+            ],
+            "pt-BR": [
+              "Mudar a estrutura do código com os testes inalterados e passando"
+            ],
+            "es": [
+              "Cambiar la estructura del código con las pruebas intactas y en verde"
+            ]
+          },
+          "prerequisites": [
+            "m08.tdd-cycle"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/refactoring-with-tests/README.md",
+            "pt-BR": "modules/m08/refactoring-with-tests/README.pt-BR.md",
+            "es": "modules/m08/refactoring-with-tests/README.es.md"
+          }
+        },
+        {
+          "id": "m08.legacy-code",
+          "moduleId": "M08",
+          "order": 3,
+          "type": "lesson",
+          "titles": {
+            "en": "Testing Legacy Code",
+            "pt-BR": "Testar código legado",
+            "es": "Probar código heredado"
+          },
+          "objectives": {
+            "en": [
+              "Record current behavior with characterization tests before changing untested code"
+            ],
+            "pt-BR": [
+              "Registrar o comportamento atual com testes de caracterização antes de mudar código sem testes"
+            ],
+            "es": [
+              "Registrar el comportamiento actual con pruebas de caracterización antes de cambiar código sin pruebas"
+            ]
+          },
+          "prerequisites": [
+            "m08.refactoring-with-tests"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/legacy-code/README.md",
+            "pt-BR": "modules/m08/legacy-code/README.pt-BR.md",
+            "es": "modules/m08/legacy-code/README.es.md"
+          }
+        },
+        {
+          "id": "m08.risk-based-strategy",
+          "moduleId": "M08",
+          "order": 4,
+          "type": "lesson",
+          "titles": {
+            "en": "A Risk-Based Test Strategy",
+            "pt-BR": "Uma estratégia de testes por risco",
+            "es": "Una estrategia de pruebas por riesgo"
+          },
+          "objectives": {
+            "en": [
+              "Decide what to test first by the impact and the likelihood of failure"
+            ],
+            "pt-BR": [
+              "Decidir o que testar primeiro pelo impacto e pela probabilidade de falha"
+            ],
+            "es": [
+              "Decidir qué probar primero por el impacto y la probabilidad de fallo"
+            ]
+          },
+          "prerequisites": [
+            "m08.legacy-code"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/risk-based-strategy/README.md",
+            "pt-BR": "modules/m08/risk-based-strategy/README.pt-BR.md",
+            "es": "modules/m08/risk-based-strategy/README.es.md"
+          }
+        },
+        {
+          "id": "m08.reviewing-tests",
+          "moduleId": "M08",
+          "order": 5,
+          "type": "lesson",
+          "titles": {
+            "en": "Reviewing Tests",
+            "pt-BR": "Revisar testes",
+            "es": "Revisar pruebas"
+          },
+          "objectives": {
+            "en": [
+              "Review tests for clarity, relevance and the ability to fail"
+            ],
+            "pt-BR": [
+              "Revisar testes quanto à clareza, à relevância e à capacidade de falhar"
+            ],
+            "es": [
+              "Revisar pruebas según su claridad, su relevancia y su capacidad de fallar"
+            ]
+          },
+          "prerequisites": [
+            "m08.risk-based-strategy"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/reviewing-tests/README.md",
+            "pt-BR": "modules/m08/reviewing-tests/README.pt-BR.md",
+            "es": "modules/m08/reviewing-tests/README.es.md"
+          }
+        },
+        {
+          "id": "m08.suite-in-ci",
+          "moduleId": "M08",
+          "order": 6,
+          "type": "lesson",
+          "titles": {
+            "en": "The Suite in CI",
+            "pt-BR": "A suíte no CI",
+            "es": "La suite en CI"
+          },
+          "objectives": {
+            "en": [
+              "Read how a suite runs in CI and reproduce a CI failure locally"
+            ],
+            "pt-BR": [
+              "Entender como uma suíte roda no CI e reproduzir localmente uma falha do CI"
+            ],
+            "es": [
+              "Entender cómo se ejecuta una suite en CI y reproducir localmente un fallo de CI"
+            ]
+          },
+          "prerequisites": [
+            "m08.reviewing-tests"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/suite-in-ci/README.md",
+            "pt-BR": "modules/m08/suite-in-ci/README.pt-BR.md",
+            "es": "modules/m08/suite-in-ci/README.es.md"
+          }
+        },
+        {
+          "id": "m08.test-maintenance",
+          "moduleId": "M08",
+          "order": 7,
+          "type": "lesson",
+          "titles": {
+            "en": "Maintaining and Removing Tests",
+            "pt-BR": "Manter e remover testes",
+            "es": "Mantener y eliminar pruebas"
+          },
+          "objectives": {
+            "en": [
+              "Decide when to update, merge or delete a test and explain the decision"
+            ],
+            "pt-BR": [
+              "Decidir quando atualizar, unir ou excluir um teste e explicar a decisão"
+            ],
+            "es": [
+              "Decidir cuándo actualizar, unir o eliminar una prueba y explicar la decisión"
+            ]
+          },
+          "prerequisites": [
+            "m08.suite-in-ci"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "modules/m08/test-maintenance/README.md",
+            "pt-BR": "modules/m08/test-maintenance/README.pt-BR.md",
+            "es": "modules/m08/test-maintenance/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "order": 10,
+      "titles": {
+        "en": "Practical Projects",
+        "pt-BR": "Projetos práticos",
+        "es": "Proyectos prácticos"
+      },
+      "prerequisites": [
+        "M08"
+      ],
+      "entries": [
+        {
+          "id": "m09.stock-rules-suite",
+          "moduleId": "M09",
+          "order": 1,
+          "type": "project",
+          "titles": {
+            "en": "Stock Rules Suite",
+            "pt-BR": "Stock Rules Suite",
+            "es": "Stock Rules Suite"
+          },
+          "objectives": {
+            "en": [
+              "Write the test suite for the stock rules and catch every planted defect"
+            ],
+            "pt-BR": [
+              "Escrever a suíte de testes das regras de estoque e encontrar todos os defeitos plantados"
+            ],
+            "es": [
+              "Escribir la suite de pruebas de las reglas de inventario y detectar todos los defectos plantados"
+            ]
+          },
+          "prerequisites": [
+            "m02.boundary-values"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/stock-rules-suite/README.md",
+            "pt-BR": "projects/stock-rules-suite/README.pt-BR.md",
+            "es": "projects/stock-rules-suite/README.es.md"
+          }
+        },
+        {
+          "id": "m09.validation-negative-cases",
+          "moduleId": "M09",
+          "order": 2,
+          "type": "project",
+          "titles": {
+            "en": "Validation & Negative Cases",
+            "pt-BR": "Validation & Negative Cases",
+            "es": "Validation & Negative Cases"
+          },
+          "objectives": {
+            "en": [
+              "Cover product validation with partitions, boundaries and negative cases"
+            ],
+            "pt-BR": [
+              "Cobrir a validação de produtos com partições, limites e casos negativos"
+            ],
+            "es": [
+              "Cubrir la validación de productos con particiones, límites y casos negativos"
+            ]
+          },
+          "prerequisites": [
+            "m02.negative-cases"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/validation-negative-cases/README.md",
+            "pt-BR": "projects/validation-negative-cases/README.pt-BR.md",
+            "es": "projects/validation-negative-cases/README.es.md"
+          }
+        },
+        {
+          "id": "m09.tested-csv-importer",
+          "moduleId": "M09",
+          "order": 3,
+          "type": "project",
+          "titles": {
+            "en": "Tested CSV Importer",
+            "pt-BR": "Tested CSV Importer",
+            "es": "Tested CSV Importer"
+          },
+          "objectives": {
+            "en": [
+              "Test and complete a CSV importer that reports each rejected line"
+            ],
+            "pt-BR": [
+              "Testar e completar um importador de CSV que informa cada linha recusada"
+            ],
+            "es": [
+              "Probar y completar un importador de CSV que informa cada línea rechazada"
+            ]
+          },
+          "prerequisites": [
+            "m03.tmp-path",
+            "m05.files-and-csv"
+          ],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/tested-csv-importer/README.md",
+            "pt-BR": "projects/tested-csv-importer/README.pt-BR.md",
+            "es": "projects/tested-csv-importer/README.es.md"
+          }
+        },
+        {
+          "id": "m09.isolated-sqlite-persistence",
+          "moduleId": "M09",
+          "order": 4,
+          "type": "project",
+          "titles": {
+            "en": "Isolated SQLite Persistence",
+            "pt-BR": "Isolated SQLite Persistence",
+            "es": "Isolated SQLite Persistence"
+          },
+          "objectives": {
+            "en": [
+              "Test the SQLite storage with an isolated database, constraints and rollback"
+            ],
+            "pt-BR": [
+              "Testar a persistência em SQLite com banco isolado, restrições e rollback"
+            ],
+            "es": [
+              "Probar la persistencia en SQLite con una base aislada, restricciones y rollback"
+            ]
+          },
+          "prerequisites": [
+            "m05.transactions-and-constraints"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/isolated-sqlite-persistence/README.md",
+            "pt-BR": "projects/isolated-sqlite-persistence/README.pt-BR.md",
+            "es": "projects/isolated-sqlite-persistence/README.es.md"
+          }
+        },
+        {
+          "id": "m09.restock-alerts-doubles",
+          "moduleId": "M09",
+          "order": 5,
+          "type": "project",
+          "titles": {
+            "en": "Restock Alerts with Test Doubles",
+            "pt-BR": "Restock Alerts with Test Doubles",
+            "es": "Restock Alerts with Test Doubles"
+          },
+          "objectives": {
+            "en": [
+              "Test the restock alert service with doubles and without excessive mocking"
+            ],
+            "pt-BR": [
+              "Testar o serviço de avisos de reposição com dublês e sem excesso de mocks"
+            ],
+            "es": [
+              "Probar el servicio de avisos de reposición con dobles y sin exceso de mocks"
+            ]
+          },
+          "prerequisites": [
+            "m04.controlling-time"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/restock-alerts-doubles/README.md",
+            "pt-BR": "projects/restock-alerts-doubles/README.pt-BR.md",
+            "es": "projects/restock-alerts-doubles/README.es.md"
+          }
+        },
+        {
+          "id": "m09.defect-hunt-regression",
+          "moduleId": "M09",
+          "order": 6,
+          "type": "project",
+          "titles": {
+            "en": "Defect Hunt & Regression",
+            "pt-BR": "Defect Hunt & Regression",
+            "es": "Defect Hunt & Regression"
+          },
+          "objectives": {
+            "en": [
+              "Reproduce, reduce and fix reported defects, each with a regression test"
+            ],
+            "pt-BR": [
+              "Reproduzir, reduzir e corrigir defeitos relatados, cada um com um teste de regressão"
+            ],
+            "es": [
+              "Reproducir, reducir y corregir defectos informados, cada uno con una prueba de regresión"
+            ]
+          },
+          "prerequisites": [
+            "m06.regression-tests"
+          ],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/defect-hunt-regression/README.md",
+            "pt-BR": "projects/defect-hunt-regression/README.pt-BR.md",
+            "es": "projects/defect-hunt-regression/README.es.md"
+          }
+        },
+        {
+          "id": "m09.flaky-suite-rescue",
+          "moduleId": "M09",
+          "order": 7,
+          "type": "project",
+          "titles": {
+            "en": "Flaky Suite Rescue",
+            "pt-BR": "Flaky Suite Rescue",
+            "es": "Flaky Suite Rescue"
+          },
+          "objectives": {
+            "en": [
+              "Make an unstable suite repeatable in any order and explain each cause"
+            ],
+            "pt-BR": [
+              "Tornar uma suíte instável repetível em qualquer ordem e explicar cada causa"
+            ],
+            "es": [
+              "Hacer repetible en cualquier orden una suite inestable y explicar cada causa"
+            ]
+          },
+          "prerequisites": [
+            "m07.order-dependence"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/flaky-suite-rescue/README.md",
+            "pt-BR": "projects/flaky-suite-rescue/README.pt-BR.md",
+            "es": "projects/flaky-suite-rescue/README.es.md"
+          }
+        },
+        {
+          "id": "m09.risk-based-suite-review",
+          "moduleId": "M09",
+          "order": 8,
+          "type": "project",
+          "titles": {
+            "en": "Risk-Based Suite Review",
+            "pt-BR": "Risk-Based Suite Review",
+            "es": "Risk-Based Suite Review"
+          },
+          "objectives": {
+            "en": [
+              "Review a suite and defend a test strategy based on risk and cost"
+            ],
+            "pt-BR": [
+              "Revisar uma suíte e defender uma estratégia de testes baseada em risco e custo"
+            ],
+            "es": [
+              "Revisar una suite y defender una estrategia de pruebas basada en riesgo y coste"
+            ]
+          },
+          "prerequisites": [
+            "m08.risk-based-strategy"
+          ],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "projects/risk-based-suite-review/README.md",
+            "pt-BR": "projects/risk-based-suite-review/README.pt-BR.md",
+            "es": "projects/risk-based-suite-review/README.es.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "order": 11,
+      "titles": {
+        "en": "Testing Reference",
+        "pt-BR": "Referência de testes",
+        "es": "Referencia de pruebas"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m10.command-line-options",
+          "moduleId": "M10",
+          "order": 1,
+          "type": "reference-category",
+          "titles": {
+            "en": "Command-Line Options",
+            "pt-BR": "Opções de linha de comando",
+            "es": "Opciones de línea de comandos"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Command-Line Options category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Opções de linha de comando por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Opciones de línea de comandos por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/command-line-options/README.md",
+            "pt-BR": "reference/command-line-options/README.pt-BR.md",
+            "es": "reference/command-line-options/README.es.md"
+          },
+          "targetEntries": 10
+        },
+        {
+          "id": "m10.configuration-options",
+          "moduleId": "M10",
+          "order": 2,
+          "type": "reference-category",
+          "titles": {
+            "en": "Configuration Options",
+            "pt-BR": "Opções de configuração",
+            "es": "Opciones de configuración"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Configuration Options category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Opções de configuração por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Opciones de configuración por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/configuration-options/README.md",
+            "pt-BR": "reference/configuration-options/README.pt-BR.md",
+            "es": "reference/configuration-options/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m10.assertions-and-exceptions",
+          "moduleId": "M10",
+          "order": 3,
+          "type": "reference-category",
+          "titles": {
+            "en": "Assertions and Exceptions",
+            "pt-BR": "Asserções e exceções",
+            "es": "Aserciones y excepciones"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Assertions and Exceptions category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Asserções e exceções por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Aserciones y excepciones por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/assertions-and-exceptions/README.md",
+            "pt-BR": "reference/assertions-and-exceptions/README.pt-BR.md",
+            "es": "reference/assertions-and-exceptions/README.es.md"
+          },
+          "targetEntries": 9
+        },
+        {
+          "id": "m10.built-in-markers",
+          "moduleId": "M10",
+          "order": 4,
+          "type": "reference-category",
+          "titles": {
+            "en": "Built-in Markers",
+            "pt-BR": "Marcadores nativos",
+            "es": "Marcadores integrados"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Built-in Markers category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Marcadores nativos por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Marcadores integrados por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/built-in-markers/README.md",
+            "pt-BR": "reference/built-in-markers/README.pt-BR.md",
+            "es": "reference/built-in-markers/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m10.parametrization-options",
+          "moduleId": "M10",
+          "order": 5,
+          "type": "reference-category",
+          "titles": {
+            "en": "Parametrization Options",
+            "pt-BR": "Opções de parametrização",
+            "es": "Opciones de parametrización"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Parametrization Options category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Opções de parametrização por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Opciones de parametrización por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/parametrization-options/README.md",
+            "pt-BR": "reference/parametrization-options/README.pt-BR.md",
+            "es": "reference/parametrization-options/README.es.md"
+          },
+          "targetEntries": 7
+        },
+        {
+          "id": "m10.fixture-options",
+          "moduleId": "M10",
+          "order": 6,
+          "type": "reference-category",
+          "titles": {
+            "en": "Fixture Options",
+            "pt-BR": "Opções de fixtures",
+            "es": "Opciones de fixtures"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Fixture Options category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Opções de fixtures por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Opciones de fixtures por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/fixture-options/README.md",
+            "pt-BR": "reference/fixture-options/README.pt-BR.md",
+            "es": "reference/fixture-options/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m10.built-in-fixtures",
+          "moduleId": "M10",
+          "order": 7,
+          "type": "reference-category",
+          "titles": {
+            "en": "Built-in Fixtures",
+            "pt-BR": "Fixtures nativas",
+            "es": "Fixtures integradas"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Built-in Fixtures category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Fixtures nativas por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Fixtures integradas por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/built-in-fixtures/README.md",
+            "pt-BR": "reference/built-in-fixtures/README.pt-BR.md",
+            "es": "reference/built-in-fixtures/README.es.md"
+          },
+          "targetEntries": 10
+        },
+        {
+          "id": "m10.mock-objects-and-checks",
+          "moduleId": "M10",
+          "order": 8,
+          "type": "reference-category",
+          "titles": {
+            "en": "Mock Objects and Checks",
+            "pt-BR": "Objetos mock e verificações",
+            "es": "Objetos mock y verificaciones"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Mock Objects and Checks category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Objetos mock e verificações por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Objetos mock y verificaciones por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/mock-objects-and-checks/README.md",
+            "pt-BR": "reference/mock-objects-and-checks/README.pt-BR.md",
+            "es": "reference/mock-objects-and-checks/README.es.md"
+          },
+          "targetEntries": 10
+        },
+        {
+          "id": "m10.patching-tools",
+          "moduleId": "M10",
+          "order": 9,
+          "type": "reference-category",
+          "titles": {
+            "en": "Patching Tools",
+            "pt-BR": "Ferramentas de patch",
+            "es": "Herramientas de patch"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Patching Tools category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Ferramentas de patch por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Herramientas de patch por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/patching-tools/README.md",
+            "pt-BR": "reference/patching-tools/README.pt-BR.md",
+            "es": "reference/patching-tools/README.es.md"
+          },
+          "targetEntries": 7
+        },
+        {
+          "id": "m10.integration-patterns",
+          "moduleId": "M10",
+          "order": 10,
+          "type": "reference-category",
+          "titles": {
+            "en": "Integration Patterns",
+            "pt-BR": "Padrões de integração",
+            "es": "Patrones de integración"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Integration Patterns category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Padrões de integração por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Patrones de integración por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/integration-patterns/README.md",
+            "pt-BR": "reference/integration-patterns/README.pt-BR.md",
+            "es": "reference/integration-patterns/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m10.debugging-tools",
+          "moduleId": "M10",
+          "order": 11,
+          "type": "reference-category",
+          "titles": {
+            "en": "Debugging Tools",
+            "pt-BR": "Ferramentas de debugging",
+            "es": "Herramientas de depuración"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Debugging Tools category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Ferramentas de debugging por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Herramientas de depuración por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/debugging-tools/README.md",
+            "pt-BR": "reference/debugging-tools/README.pt-BR.md",
+            "es": "reference/debugging-tools/README.es.md"
+          },
+          "targetEntries": 8
+        },
+        {
+          "id": "m10.coverage-options",
+          "moduleId": "M10",
+          "order": 12,
+          "type": "reference-category",
+          "titles": {
+            "en": "Coverage Options",
+            "pt-BR": "Opções de cobertura",
+            "es": "Opciones de cobertura"
+          },
+          "objectives": {
+            "en": [
+              "Look up the entries of the Coverage Options category by purpose, signature, example and the lesson that teaches it"
+            ],
+            "pt-BR": [
+              "Consultar as entradas da categoria Opções de cobertura por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+            ],
+            "es": [
+              "Consultar las entradas de la categoría Opciones de cobertura por finalidad, firma, ejemplo y la lección que enseña el tema"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "reference/coverage-options/README.md",
+            "pt-BR": "reference/coverage-options/README.pt-BR.md",
+            "es": "reference/coverage-options/README.es.md"
+          },
+          "targetEntries": 7
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "order": 12,
+      "titles": {
+        "en": "Practice & Technical Interviews",
+        "pt-BR": "Prática e entrevistas técnicas",
+        "es": "Práctica y entrevistas técnicas"
+      },
+      "prerequisites": [],
+      "entries": [
+        {
+          "id": "m11.quiz-junior",
+          "moduleId": "M11",
+          "order": 1,
+          "type": "assessment",
+          "titles": {
+            "en": "Junior Quiz",
+            "pt-BR": "Quiz Junior",
+            "es": "Quiz Junior"
+          },
+          "objectives": {
+            "en": [
+              "Check Junior-level software testing knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de testes de software de nível Junior com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de pruebas de software de nivel Junior con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/junior/README.md",
+            "pt-BR": "quizzes/junior/README.pt-BR.md",
+            "es": "quizzes/junior/README.es.md"
+          }
+        },
+        {
+          "id": "m11.quiz-mid",
+          "moduleId": "M11",
+          "order": 2,
+          "type": "assessment",
+          "titles": {
+            "en": "Mid-level Quiz",
+            "pt-BR": "Quiz Mid-level",
+            "es": "Quiz Mid-level"
+          },
+          "objectives": {
+            "en": [
+              "Check Mid-level-level software testing knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de testes de software de nível Mid-level com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de pruebas de software de nivel Mid-level con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/mid/README.md",
+            "pt-BR": "quizzes/mid/README.pt-BR.md",
+            "es": "quizzes/mid/README.es.md"
+          }
+        },
+        {
+          "id": "m11.quiz-senior",
+          "moduleId": "M11",
+          "order": 3,
+          "type": "assessment",
+          "titles": {
+            "en": "Senior Quiz",
+            "pt-BR": "Quiz Senior",
+            "es": "Quiz Senior"
+          },
+          "objectives": {
+            "en": [
+              "Check Senior-level software testing knowledge with 12 deterministic questions"
+            ],
+            "pt-BR": [
+              "Conferir conhecimentos de testes de software de nível Senior com 12 questões determinísticas"
+            ],
+            "es": [
+              "Comprobar conocimientos de pruebas de software de nivel Senior con 12 preguntas deterministas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "quizzes/senior/README.md",
+            "pt-BR": "quizzes/senior/README.pt-BR.md",
+            "es": "quizzes/senior/README.es.md"
+          }
+        },
+        {
+          "id": "m11.challenges",
+          "moduleId": "M11",
+          "order": 4,
+          "type": "assessment",
+          "titles": {
+            "en": "Challenges",
+            "pt-BR": "Desafios",
+            "es": "Desafíos"
+          },
+          "objectives": {
+            "en": [
+              "Solve 12 practical challenges checked by fixed tests and planted defects"
+            ],
+            "pt-BR": [
+              "Resolver 12 desafios práticos conferidos por testes fixos e defeitos plantados"
+            ],
+            "es": [
+              "Resolver 12 desafíos prácticos comprobados con pruebas fijas y defectos plantados"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "challenges/README.md",
+            "pt-BR": "challenges/README.pt-BR.md",
+            "es": "challenges/README.es.md"
+          }
+        },
+        {
+          "id": "m11.technical-questions",
+          "moduleId": "M11",
+          "order": 5,
+          "type": "assessment",
+          "titles": {
+            "en": "Technical Interview Questions",
+            "pt-BR": "Perguntas de entrevista técnica",
+            "es": "Preguntas de entrevista técnica"
+          },
+          "objectives": {
+            "en": [
+              "Prepare answers to 24 technical interview questions with model answers and rubrics"
+            ],
+            "pt-BR": [
+              "Preparar respostas para 24 perguntas de entrevista técnica com respostas-modelo e rubricas"
+            ],
+            "es": [
+              "Preparar respuestas para 24 preguntas de entrevista técnica con respuestas modelo y rúbricas"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "mixed",
+          "recommendedSeniority": "all",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/questions/README.md",
+            "pt-BR": "interviews/questions/README.pt-BR.md",
+            "es": "interviews/questions/README.es.md"
+          }
+        },
+        {
+          "id": "m11.mock-junior",
+          "moduleId": "M11",
+          "order": 6,
+          "type": "assessment",
+          "titles": {
+            "en": "Junior Mock Interview",
+            "pt-BR": "Simulado de entrevista Junior",
+            "es": "Simulacro de entrevista Junior"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 30-minute Junior mock interview and self-assess with its model answers and rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Junior de 30 minutos e se autoavaliar com as respostas-modelo e a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Junior de 30 minutos y autoevaluarse con sus respuestas modelo y su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "foundational",
+          "recommendedSeniority": "junior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/junior/README.md",
+            "pt-BR": "interviews/mocks/junior/README.pt-BR.md",
+            "es": "interviews/mocks/junior/README.es.md"
+          }
+        },
+        {
+          "id": "m11.mock-mid",
+          "moduleId": "M11",
+          "order": 7,
+          "type": "assessment",
+          "titles": {
+            "en": "Mid-level Mock Interview",
+            "pt-BR": "Simulado de entrevista Mid-level",
+            "es": "Simulacro de entrevista Mid-level"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 45-minute Mid-level mock interview and self-assess with its model answers and rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Mid-level de 45 minutos e se autoavaliar com as respostas-modelo e a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Mid-level de 45 minutos y autoevaluarse con sus respuestas modelo y su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "intermediate",
+          "recommendedSeniority": "mid-level",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/mid/README.md",
+            "pt-BR": "interviews/mocks/mid/README.pt-BR.md",
+            "es": "interviews/mocks/mid/README.es.md"
+          }
+        },
+        {
+          "id": "m11.mock-senior",
+          "moduleId": "M11",
+          "order": 8,
+          "type": "assessment",
+          "titles": {
+            "en": "Senior Mock Interview",
+            "pt-BR": "Simulado de entrevista Senior",
+            "es": "Simulacro de entrevista Senior"
+          },
+          "objectives": {
+            "en": [
+              "Complete a 60-minute Senior mock interview and self-assess with its model answers and rubric"
+            ],
+            "pt-BR": [
+              "Fazer um simulado de entrevista Senior de 60 minutos e se autoavaliar com as respostas-modelo e a rubrica"
+            ],
+            "es": [
+              "Completar un simulacro de entrevista Senior de 60 minutos y autoevaluarse con sus respuestas modelo y su rúbrica"
+            ]
+          },
+          "prerequisites": [],
+          "difficulty": "advanced",
+          "recommendedSeniority": "senior",
+          "status": "planned",
+          "localizedPaths": {
+            "en": "interviews/mocks/senior/README.md",
+            "pt-BR": "interviews/mocks/senior/README.pt-BR.md",
+            "es": "interviews/mocks/senior/README.es.md"
+          }
+        }
+      ]
+    }
+  ]
+}

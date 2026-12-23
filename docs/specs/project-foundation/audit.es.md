@@ -1,0 +1,15 @@
+# Auditoría
+
+[English](audit.md) · [Português](audit.pt-BR.md) · [Español](audit.es.md)
+
+## Sprint 1
+
+Verificado localmente el 23/12/2026 con Python 3.12.3 en Linux:
+
+- El validador de la fundación, el validador del currículo y las pruebas unitarias pasan, solo con la biblioteca estándar.
+- La suite de Stockroom pasa con pytest 9.2.0 y pytest-cov 7.1.0 del lock con hashes, en el orden del archivo y en el orden inverso, con cobertura total de ramas.
+- El smoke señala un defecto plantado en las reglas, una prueba que depende del orden, una prueba omitida y un recuento incorrecto.
+
+Repositorio verificado por lectura el mismo día: público, MIT, `main` en `b372891`, solo squash, eliminación automática de ramas fusionadas, secret scanning y push protection activados. El ruleset `main protection` (30372933) está activo y sin bypass; exige PR, conversaciones resueltas e historial lineal, y bloquea la eliminación y el force push.
+
+Este registro no verifica: Windows, los checks obligatorios ni Codex Review. Su evidencia queda en el PR.
