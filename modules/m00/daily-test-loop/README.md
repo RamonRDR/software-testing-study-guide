@@ -8,7 +8,7 @@ Use a short loop of running, reading and fixing while changing code
 
 ## Prerequisites
 
-[Test Files and Project Layout](../test-layout/README.md), with the environment active, the terminal in the `stockroom` folder and no pending changes in `git status`.
+[Test Files and Project Layout](../test-layout/README.md), with the environment active, the terminal in the `stockroom` folder and no changes of yours in `stockroom/rules.py`.
 
 ## Concepts
 
@@ -96,10 +96,10 @@ Go through the loop with a real change. In `stockroom/rules.py`, inside `remove`
 python -m pytest -q -x --tb=short
 python -m pytest -q --lf
 python -m pytest -q
-git diff
+git diff stockroom/rules.py
 ```
 
-After the first command, read the failure and say in one sentence which rule was broken. Undo the change and repeat the other commands. At the end, `git diff` must show nothing. Compare with the [answer](../answers/README.md#the-daily-test-loop).
+After the first command, read the failure and say in one sentence which rule was broken. Undo the change and repeat the other commands. At the end, `git diff stockroom/rules.py` must show nothing. Compare with the [answer](../answers/README.md#the-daily-test-loop).
 
 ## Summary
 

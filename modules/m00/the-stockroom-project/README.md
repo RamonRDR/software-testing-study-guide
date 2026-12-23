@@ -18,10 +18,10 @@ Stockroom keeps products. The whole project is one file, `stockroom/rules.py`, w
 
 | Rule | Where | When the rule is broken |
 |---|---|---|
-| The SKU looks like `ABC-123`, and the name is not empty | `Product` | `ValueError` |
+| The SKU looks like `ABC-123`, and the name is not empty | `Product` | `TypeError` or `ValueError` |
 | Quantity and reorder point are whole numbers, zero or more | `Product` | `TypeError` or `ValueError` |
 | Receiving adds units, at least one | `receive` | `TypeError` or `ValueError` |
-| Removing takes units, never more than the stock | `remove` | `InsufficientStock` |
+| Removing takes units, at least one and never more than the stock | `remove` | `InsufficientStock`, or the same errors as `receive` |
 | At or below the reorder point, the product needs restock | `needs_restock` | Not applicable: it answers yes or no |
 
 These functions are pure: the result depends only on the arguments, and nothing outside changes. `receive` and `remove` return a new product and leave the original as it was. Code like this is the easiest to test, so the guide starts here.

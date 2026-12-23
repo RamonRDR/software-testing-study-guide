@@ -8,7 +8,7 @@ Usar un ciclo corto de ejecutar, leer y corregir mientras cambias el código
 
 ## Prerrequisitos
 
-[Archivos de prueba y estructura del proyecto](../test-layout/README.es.md), con el entorno activo, la terminal en la carpeta `stockroom` y ningún cambio pendiente en `git status`.
+[Archivos de prueba y estructura del proyecto](../test-layout/README.es.md), con el entorno activo, la terminal en la carpeta `stockroom` y ningún cambio tuyo en `stockroom/rules.py`.
 
 ## Conceptos
 
@@ -96,10 +96,10 @@ Recorre el ciclo con un cambio real. En `stockroom/rules.py`, dentro de `remove`
 python -m pytest -q -x --tb=short
 python -m pytest -q --lf
 python -m pytest -q
-git diff
+git diff stockroom/rules.py
 ```
 
-Después del primer comando, lee el fallo y di en una frase qué regla se rompió. Deshaz el cambio y repite los otros comandos. Al final, `git diff` no debe mostrar nada. Compara con la [respuesta](../answers/README.es.md#el-ciclo-diario-de-pruebas).
+Después del primer comando, lee el fallo y di en una frase qué regla se rompió. Deshaz el cambio y repite los otros comandos. Al final, `git diff stockroom/rules.py` no debe mostrar nada. Compara con la [respuesta](../answers/README.es.md#el-ciclo-diario-de-pruebas).
 
 ## Resumen
 

@@ -72,6 +72,12 @@ class PracticeCheckTests(unittest.TestCase):
         weak = self.suite(GOOD.replace(", 3)", ", 1)").replace("== 7", "== 9"))
         self.assertEqual(checker.check(weak, names), (1, dict(zip(names, (True, False)))))
 
+    def test_accents_survive_in_the_output(self):
+        text = GOOD.replace("test_remove", "test_retirar_não_soma")
+        process, _ = checker.run_suite(PROJECT, self.suite(text),
+                                       CATALOG["defects"]["remove-adds-units"])
+        self.assertIn("test_retirar_não_soma", process.stdout)
+
     def test_suite_must_pass_on_the_correct_code(self):
         self.assert_not_checked(GOOD.replace("== 7", "== 8"), "must pass on the correct code")
 

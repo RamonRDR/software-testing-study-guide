@@ -157,7 +157,7 @@ FAILED suite/test_rules.py::test_remove_can_empty_the_stock - stockroom.rules...
 1 failed, 27 passed in 0.05s
 ```
 
-Com `-x`, o pytest para ali e não executa o resto. Depois que você desfaz a mudança, `--lf` executa só esse teste, e ele passa. Em seguida a suíte completa passa com 28 testes, e `git diff` não mostra nada.
+Com `-x`, o pytest para ali e não executa o resto. Depois que você desfaz a mudança, `--lf` executa só esse teste, e ele passa. Em seguida a suíte completa passa com 28 testes, e `git diff stockroom/rules.py` não mostra nada. As respostas que você escreveu nas pastas `start` são outras mudanças, e você pode mantê-las.
 
 Uma boa resposta diz a regra em palavras. "A linha 22 falhou" diz onde, não o que quebrou.
 

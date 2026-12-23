@@ -18,10 +18,10 @@ O Stockroom guarda produtos. O projeto todo é um arquivo, `stockroom/rules.py`,
 
 | Regra | Onde | Quando a regra é quebrada |
 |---|---|---|
-| O SKU tem o formato `ABC-123`, e o nome não é vazio | `Product` | `ValueError` |
+| O SKU tem o formato `ABC-123`, e o nome não é vazio | `Product` | `TypeError` ou `ValueError` |
 | Quantidade e ponto de reposição são números inteiros, zero ou mais | `Product` | `TypeError` ou `ValueError` |
 | Receber soma unidades, pelo menos uma | `receive` | `TypeError` ou `ValueError` |
-| Retirar tira unidades, nunca mais do que o estoque | `remove` | `InsufficientStock` |
+| Retirar tira unidades, pelo menos uma e nunca mais do que o estoque | `remove` | `InsufficientStock`, ou os mesmos erros de `receive` |
 | No ponto de reposição ou abaixo dele, o produto precisa de reposição | `needs_restock` | Não se aplica: a função responde sim ou não |
 
 Essas funções são puras: o resultado depende só dos argumentos, e nada muda fora delas. `receive` e `remove` devolvem um produto novo e deixam o original como estava. Código assim é o mais fácil de testar, por isso o guia começa aqui.

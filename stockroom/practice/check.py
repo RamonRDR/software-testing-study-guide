@@ -43,7 +43,8 @@ def plant(source, defect):
 def run_suite(project, suite, defect=None, options=("-q",)):
     """Run the suite in a temporary copy. Return the process and its outcomes."""
     environment = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST_")}
-    environment.update(PYTHONDONTWRITEBYTECODE="1", PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
+    environment.update(PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1",
+                       PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
     with tempfile.TemporaryDirectory() as folder:
         copy = Path(folder) / "copy"
         ignore = shutil.ignore_patterns("__pycache__", ".pytest_cache")
@@ -135,4 +136,6 @@ def main(arguments=None):
 
 
 if __name__ == "__main__":
+    # A redirected Windows output may not accept every character of a test.
+    sys.stdout.reconfigure(errors="replace")
     raise SystemExit(main())

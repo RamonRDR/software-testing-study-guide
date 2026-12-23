@@ -52,7 +52,7 @@ With the correct rule, both tests pass. You will run this command after you prep
 ```text
 $ python -m pytest -q practice/m00/why-test/example
 ..                                                                       [100%]
-2 passed in 0.02s
+2 passed in 0.01s
 ```
 
 Two passing tests say that the rule holds for 3 and for 4 units. They say nothing about 5 units: a rule that always asks for restock would also pass here.

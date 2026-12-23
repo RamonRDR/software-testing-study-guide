@@ -40,8 +40,11 @@ class LessonTests(unittest.TestCase):
         self.project = Path(folder.name) / "stockroom"
         shutil.copytree(ROOT / "stockroom", self.project,
                         ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+        # With CI or BUILD_NUMBER set, pytest prints a longer summary than a
+        # learner sees in a terminal.
         self.environment = {k: v for k, v in os.environ.items()
-                            if not k.startswith(("PYTEST_", "COV_", "COVERAGE_"))}
+                            if k not in ("CI", "BUILD_NUMBER")
+                            and not k.startswith(("PYTEST_", "COV_", "COVERAGE_"))}
         self.environment.update(COLUMNS="80", PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
 
     def run_python(self, *arguments):

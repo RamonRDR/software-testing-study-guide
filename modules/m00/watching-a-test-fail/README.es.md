@@ -86,7 +86,7 @@ E    +      where Product(sku='CAB-001', name='USB cable', quantity=10, reorder_
 =========================== short test summary info ============================
 FAILED suite/test_rules.py::test_remove_takes_units - AssertionError: assert ...
 FAILED suite/test_rules.py::test_remove_can_empty_the_stock - AssertionError:...
-2 failed, 26 passed in 0.04s
+2 failed, 26 passed in 0.05s
 ```
 
 Dos pruebas notaron el defecto. En la primera, el valor esperado, 7, es correcto, y el código devolvió 9. El mensaje es parecido en los dos casos. pytest muestra que los dos lados son distintos; decidir cuál está mal es tu trabajo, y quien decide es la regla.
@@ -97,7 +97,7 @@ Cambiar el valor esperado hasta que la prueba pase, sin preguntar qué lado est�
 
 ## Seguridad
 
-Si rompes el código a mano, hazlo en un repositorio sin otros cambios y deshazlo con `git restore stockroom/rules.py`. Ese comando descarta todos los cambios de ese archivo. El verificador evita el riesgo, porque solo rompe una copia.
+Si rompes el código a mano, comprueba que `stockroom/rules.py` no tiene otros cambios y deshazlo con `git restore stockroom/rules.py`. Ese comando descarta todos los cambios de ese archivo. El verificador evita el riesgo, porque solo rompe una copia.
 
 ## Actividad guiada
 

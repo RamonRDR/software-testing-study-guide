@@ -52,7 +52,7 @@ Con la regla correcta, las dos pruebas pasan. Ejecutarás este comando después 
 ```text
 $ python -m pytest -q practice/m00/why-test/example
 ..                                                                       [100%]
-2 passed in 0.02s
+2 passed in 0.01s
 ```
 
 Dos pruebas que pasan dicen que la regla se cumple para 3 y para 4 unidades. No dicen nada sobre 5 unidades: una regla que siempre pidiera reposición también pasaría aquí.

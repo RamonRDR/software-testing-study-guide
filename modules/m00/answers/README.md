@@ -157,7 +157,7 @@ FAILED suite/test_rules.py::test_remove_can_empty_the_stock - stockroom.rules...
 1 failed, 27 passed in 0.05s
 ```
 
-With `-x`, pytest stops right there and does not run the rest. After you undo the change, `--lf` runs only that test, and it passes. The complete suite then passes with 28 tests, and `git diff` shows nothing.
+With `-x`, pytest stops right there and does not run the rest. After you undo the change, `--lf` runs only that test, and it passes. The complete suite then passes with 28 tests, and `git diff stockroom/rules.py` shows nothing. The answers you wrote in the `start` folders are other changes, and you can keep them.
 
 A good answer names the rule in words. "Line 22 failed" says where, not what was broken.
 
