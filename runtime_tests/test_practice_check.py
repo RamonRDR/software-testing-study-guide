@@ -77,6 +77,13 @@ class PracticeCheckTests(unittest.TestCase):
             checker.check(self.suite(text), [], any_order=True)
         self.assertEqual(checker.check(self.suite(GOOD), [], any_order=True), (1, {}))
 
+    def test_skip_in_the_reverse_order_is_reported(self):
+        text = ("import pytest\n\nSEEN = []\n\n\ndef test_a():\n    SEEN.append(1)\n\n\n"
+                "def test_b():\n    if not SEEN:\n        pytest.skip('run test_a first')\n")
+        self.assertEqual(checker.check(self.suite(text), []), (2, {}))
+        with self.assertRaisesRegex(checker.CheckError, "in reverse order"):
+            checker.check(self.suite(text), [], any_order=True)
+
     def test_repeated_names_are_refused(self):
         with tempfile.TemporaryDirectory() as folder:
             for name in ("m00", "m01"):

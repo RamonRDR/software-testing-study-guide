@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "stockroom"
 TIMEOUT = 120
 # Update on purpose, together with the suite.
-EXPECTED_TESTS = 66
+EXPECTED_TESTS = 68
 ENVIRONMENT = {"PYTHONDONTWRITEBYTECODE": "1", "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"}
 
 

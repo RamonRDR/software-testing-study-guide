@@ -112,13 +112,13 @@ def baseline(project, suite):
     return len(outcomes)
 
 
-def require_any_order(project, suite):
-    """Require a suite that also passes from the last test to the first."""
+def require_any_order(project, suite, count):
+    """Require that all the tests also pass from the last test to the first."""
     listing, _ = run_suite(project, suite, options=("--collect-only", "-q"))
     nodes = [line for line in listing.stdout.splitlines() if "::" in line]
-    process, _ = run_suite(project, suite, nodes=nodes[::-1])
-    if process.returncode != 0:
-        raise CheckError("the suite fails when the tests run in reverse order\n\n"
+    process, outcomes = run_suite(project, suite, nodes=nodes[::-1])
+    if process.returncode != 0 or outcomes != ["passed"] * count:
+        raise CheckError("some tests fail or are skipped in reverse order\n\n"
                          + process.stdout + process.stderr)
 
 
@@ -127,7 +127,7 @@ def check(suite, names, project=PROJECT, catalog=None, any_order=False):
     defects = (catalog or load_catalog(project))["defects"]
     count = baseline(project, suite)
     if any_order:
-        require_any_order(project, suite)
+        require_any_order(project, suite, count)
     caught = {}
     with ThreadPoolExecutor(WORKERS) as pool:
         runs = list(pool.map(lambda name: run_suite(project, suite, defects[name]), names))

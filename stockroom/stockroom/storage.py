@@ -17,6 +17,8 @@ def load(path):
     """Return the stock saved in path."""
     try:
         items = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(items, list):
+            raise ValueError("the file must contain a list of products")
         return Stock(Product(**item) for item in items)
     except (ValueError, TypeError) as error:
         raise ValueError(f"{path.name} is not a valid stock file") from error

@@ -26,7 +26,7 @@ def test_save_replaces_the_file(tmp_path):
 
 
 @pytest.mark.parametrize("text", [
-    "", "not json", "3", '[{"sku": "CAB-001"}]',
+    "", "not json", "3", "{}", '""', '[{"sku": "CAB-001"}]',
     '[{"sku": "CAB-001", "name": "USB cable", "quantity": -1, "reorder_point": 4}]'])
 def test_invalid_file(tmp_path, text):
     path = tmp_path / "stock.json"

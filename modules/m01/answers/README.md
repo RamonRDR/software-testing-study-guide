@@ -123,7 +123,7 @@ tests/test_rules.py::test_restock_at_or_below_the_reorder_point[4-True]
 tests/test_rules.py::test_restock_at_or_below_the_reorder_point[5-False]
 tests/test_stock.py::test_to_restock_lists_only_low_products
 
-4/66 tests collected (62 deselected) in 0.04s
+4/68 tests collected (64 deselected) in 0.04s
 ```
 
 `-k stock` also searches the name of the file. `test_unknown_product` is in `test_stock.py`, so it is chosen, together with every other test in that file. If you want only names of functions, look at the list first and choose a more precise piece.
