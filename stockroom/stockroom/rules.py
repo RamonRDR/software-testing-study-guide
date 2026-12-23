@@ -17,12 +17,19 @@ class Product:
     reorder_point: int
 
     def __post_init__(self):
-        if not isinstance(self.sku, str) or not SKU_PATTERN.fullmatch(self.sku):
+        _require_text("sku", self.sku)
+        _require_text("name", self.name)
+        if not SKU_PATTERN.fullmatch(self.sku):
             raise ValueError("sku must look like ABC-123")
-        if not isinstance(self.name, str) or not self.name.strip():
+        if not self.name.strip():
             raise ValueError("name must not be empty")
         _require_whole_number("quantity", self.quantity, minimum=0)
         _require_whole_number("reorder_point", self.reorder_point, minimum=0)
+
+
+def _require_text(field, value):
+    if not isinstance(value, str):
+        raise TypeError(f"{field} must be text")
 
 
 def _require_whole_number(field, value, minimum):

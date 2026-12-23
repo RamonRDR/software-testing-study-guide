@@ -58,13 +58,19 @@ def test_restock_at_or_below_the_reorder_point(quantity, expected):
     assert needs_restock(make_product(quantity=quantity, reorder_point=4)) is expected
 
 
-@pytest.mark.parametrize("sku", ["", "cab-001", "CAB001", "CAB-0011", "CAB-001\n", None])
+@pytest.mark.parametrize("field", ["sku", "name"])
+def test_text_fields_must_be_text(field):
+    with pytest.raises(TypeError, match=f"{field} must be text"):
+        make_product(**{field: None})
+
+
+@pytest.mark.parametrize("sku", ["", "cab-001", "CAB001", "CAB-0011", "CAB-001\n"])
 def test_sku_must_match_the_format(sku):
     with pytest.raises(ValueError, match="sku must look like ABC-123"):
         make_product(sku=sku)
 
 
-@pytest.mark.parametrize("name", ["", "   ", None])
+@pytest.mark.parametrize("name", ["", "   "])
 def test_name_must_not_be_empty(name):
     with pytest.raises(ValueError, match="name must not be empty"):
         make_product(name=name)
