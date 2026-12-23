@@ -40,7 +40,7 @@ São metas de estudo, sem promessa de cargo ou certificação.
 | M10 | Referência de testes | 12 |
 | M11 | Prática e entrevistas técnicas | 8 |
 
-Total: 96 entradas planejadas (68 aulas, 8 projetos, 12 categorias de referência, 8 capítulos de avaliação). Nenhuma foi publicada ainda.
+Total: 96 entradas planejadas (68 aulas, 8 projetos, 12 categorias de referência, 8 capítulos de avaliação). O M00 está publicado (7 aulas).
 
 ## Projetos
 

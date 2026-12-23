@@ -13,3 +13,14 @@ Checked locally on 2026-12-23 with Python 3.12.3 on Linux:
 Repository read back on the same day: public, MIT, `main` at `b372891`, squash only, automatic deletion of merged branches, secret scanning and push protection on. The ruleset `main protection` (30372933) is active, without bypass; it requires a PR, resolved conversations and linear history, and blocks deletion and force push.
 
 Not verified by this record: Windows, the required checks and Codex Review. Their evidence belongs to the PR.
+
+## Sprint 2
+
+Checked locally on 2026-12-23 with Python 3.12.3 on Linux:
+
+- Every console and Python session of M00 was run, and the output matches the text, ignoring run times.
+- The solutions catch all the planted defects of their exercises, and the project's own suite catches the six in the catalog.
+- The three starts behave as documented: two have no collected tests, and one misses both defects.
+- The daily loop activity was done by hand: the predicted test failed, passed after the change was undone, and no change was left.
+
+Not verified by this record: the PowerShell commands of the environment lesson, Windows and Codex Review. The last two belong to the PR. The planted defects show what a suite detects, not that it is complete.

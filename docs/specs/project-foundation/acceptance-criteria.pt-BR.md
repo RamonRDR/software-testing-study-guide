@@ -2,7 +2,9 @@
 
 [English](acceptance-criteria.md) · [Português](acceptance-criteria.pt-BR.md) · [Español](acceptance-criteria.es.md)
 
-Sprint 1. Um item marcado tem evidência no repositório; os outros dependem do GitHub.
+## Sprint 1
+
+Um item marcado tem evidência no repositório ou no PR; os outros dependem do GitHub.
 
 - [x] AC-01.01 · Repositório público, licença MIT e configurações aprovadas, conferidos por leitura
 - [x] AC-01.02 · Documentos de fundação e dez ADRs em três idiomas
@@ -11,7 +13,18 @@ Sprint 1. Um item marcado tem evidência no repositório; os outros dependem do 
 - [x] AC-01.05 · Mapa de sobreposição conferido com os guias publicados
 - [x] AC-01.06 · Stockroom 0.1.0 passa em duas ordens, sem testes pulados e com cobertura total de desvios
 - [x] AC-01.07 · Toda dependência tem versão exata e hashes
-- [ ] AC-01.08 · CI aprovado no Ubuntu e no Windows, com logs lidos
-- [ ] AC-01.09 · Quatro checks obrigatórios em modo estrito, conferidos por leitura
-- [ ] AC-01.10 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-01.11 · Squash autorizado e conferência da main depois do merge
+- [x] AC-01.08 · CI aprovado no Ubuntu e no Windows, com logs lidos
+- [x] AC-01.09 · Quatro checks obrigatórios em modo estrito, conferidos por leitura
+- [x] AC-01.10 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-01.11 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 2
+
+- [x] AC-02.01 · M00 publicado com sete aulas em três idiomas, com código e resultados iguais
+- [x] AC-02.02 · Toda atividade tem resposta, com link na aula, em três idiomas
+- [x] AC-02.03 · Os comandos e as sessões de Python mostrados nas aulas dão a saída mostrada
+- [x] AC-02.04 · O verificador aceita cada solução, encontra todo defeito plantado e acusa cada start incompleto
+- [x] AC-02.05 · O verificador recusa suítes que falham no código correto, estão vazias, pulam testes ou quebram
+- [ ] AC-02.06 · CI passa no Ubuntu e no Windows, com logs lidos
+- [ ] AC-02.07 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-02.08 · Squash autorizado e conferência da main depois do merge

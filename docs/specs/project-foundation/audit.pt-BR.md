@@ -13,3 +13,14 @@ Conferido localmente em 23/12/2026 com Python 3.12.3 no Linux:
 Repositório conferido por leitura no mesmo dia: público, MIT, `main` em `b372891`, só squash, exclusão automática de branches mescladas, secret scanning e push protection ligados. O ruleset `main protection` (30372933) está ativo e sem bypass; exige PR, conversas resolvidas e histórico linear, e bloqueia exclusão e force push.
 
 Este registro não verifica: Windows, os checks obrigatórios e o Codex Review. A evidência deles fica no PR.
+
+## Sprint 2
+
+Conferido localmente em 23/12/2026 com Python 3.12.3 no Linux:
+
+- Todos os comandos e sessões de Python do M00 foram executados, e a saída é igual à do texto, sem considerar os tempos.
+- As soluções encontram todos os defeitos plantados dos seus exercícios, e a suíte do próprio projeto encontra os seis do catálogo.
+- Os três starts se comportam como documentado: dois não têm testes coletados, e um não encontra nenhum dos dois defeitos.
+- A atividade do ciclo diário foi feita à mão: o teste previsto falhou, passou depois que a mudança foi desfeita, e nenhuma mudança sobrou.
+
+Este registro não verifica: os comandos de PowerShell da aula de ambiente, o Windows e o Codex Review. Os dois últimos ficam no PR. Os defeitos plantados mostram o que uma suíte detecta, não que ela está completa.
