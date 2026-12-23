@@ -1,7 +1,7 @@
 {
   "schemaVersion": "0.1.0",
   "guideId": "software-testing-study-guide",
-  "status": "planned",
+  "status": "in-progress",
   "locales": [
     "en",
     "pt-BR",
@@ -83,7 +83,7 @@
           "prerequisites": [],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/why-test/README.md",
             "pt-BR": "modules/m00/why-test/README.pt-BR.md",
@@ -116,7 +116,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/python-environment/README.md",
             "pt-BR": "modules/m00/python-environment/README.pt-BR.md",
@@ -149,7 +149,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/the-stockroom-project/README.md",
             "pt-BR": "modules/m00/the-stockroom-project/README.pt-BR.md",
@@ -182,7 +182,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/first-test/README.md",
             "pt-BR": "modules/m00/first-test/README.pt-BR.md",
@@ -215,7 +215,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/watching-a-test-fail/README.md",
             "pt-BR": "modules/m00/watching-a-test-fail/README.pt-BR.md",
@@ -248,7 +248,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/test-layout/README.md",
             "pt-BR": "modules/m00/test-layout/README.pt-BR.md",
@@ -281,7 +281,7 @@
           ],
           "difficulty": "foundational",
           "recommendedSeniority": "junior",
-          "status": "planned",
+          "status": "published",
           "localizedPaths": {
             "en": "modules/m00/daily-test-loop/README.md",
             "pt-BR": "modules/m00/daily-test-loop/README.pt-BR.md",

@@ -18,6 +18,8 @@ ADR_SLUGS = (
     "integration-contract", "runtime-boundaries", "repository-governance",
     "platform-compatibility",
 )
+# One answers file per published module.
+ANSWERS = ["modules/m00/answers/README"]
 LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\(([^)\s]+)\)")
 # Narrow heuristics, not an exhaustive secret scanner.
 SECRET = re.compile(
@@ -34,7 +36,7 @@ def required_groups():
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/specs/project-foundation/contracts/README"] + [
         "docs/adr/" + str(i).zfill(4) + "-" + n
-         for i, n in enumerate(ADR_SLUGS, 1)]:
+         for i, n in enumerate(ADR_SLUGS, 1)] + ANSWERS:
         yield [base + ".md"] + [base + s + ".md" for s in LOCALES]
 
 REGULAR_MODES = {"100644", "100755"}
@@ -42,6 +44,8 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   ".github/pull_request_template.md", ".github/workflows/quality.yml",
                   "scripts/testing_smoke.py", "requirements/runtime.in",
                   "requirements/runtime.txt", "scripts/validate_curriculum.py",
+                  "scripts/lesson_code.py", "stockroom/practice/check.py",
+                  "stockroom/practice/defects.json",
                   "stockroom/pyproject.toml", "stockroom/stockroom/rules.py",
                   "stockroom/tests/test_rules.py", "curriculum/manifest.json",
                   "schemas/curriculum-manifest.schema.json")

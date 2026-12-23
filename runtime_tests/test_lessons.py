@@ -1,0 +1,81 @@
+"""Run the commands and the Python sessions shown in the published lessons."""
+import doctest
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.lesson_code import answers_path, blocks, consoles
+from scripts.validate_curriculum import MANIFEST, parse_json
+
+ROOT = Path(__file__).resolve().parents[1]
+TIME = re.compile(r"in \d+\.\d+s")
+
+
+def normalized(output):
+    """Ignore run time and the Windows path separator."""
+    return TIME.sub("in 0.00s", output.replace("\r\n", "\n").replace("\\", "/")).strip("\n")
+
+
+def documents():
+    """Published lessons and answers, in English: the code is the same in all languages."""
+    manifest = parse_json((ROOT / MANIFEST).read_text(encoding="utf-8"))
+    for module in manifest["modules"]:
+        published = [e for e in module["entries"]
+                     if e["type"] == "lesson" and e["status"] == "published"]
+        yield from (e["localizedPaths"]["en"] for e in published)
+        if published:
+            yield answers_path(module["id"], "en")
+
+
+class LessonTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.project = Path(folder.name) / "stockroom"
+        shutil.copytree(ROOT / "stockroom", self.project,
+                        ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+        self.environment = {k: v for k, v in os.environ.items()
+                            if not k.startswith(("PYTEST_", "COV_", "COVERAGE_"))}
+        self.environment.update(COLUMNS="80", PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1")
+
+    def run_python(self, *arguments):
+        return subprocess.run([sys.executable, *arguments], cwd=self.project,
+                              env=self.environment, capture_output=True, text=True,
+                              encoding="utf-8", timeout=120)
+
+    def test_consoles_show_the_real_output(self):
+        total = 0
+        for path in documents():
+            for command, output in consoles((ROOT / path).read_text(encoding="utf-8")):
+                total += 1
+                with self.subTest(path=path, command=command):
+                    result = self.run_python(*shlex.split(command)[1:])
+                    self.assertEqual(normalized(result.stdout + result.stderr), normalized(output))
+        self.assertGreater(total, 0)
+
+    def test_python_sessions_show_the_real_output(self):
+        total = 0
+        sys.path.insert(0, str(ROOT / "stockroom"))
+        self.addCleanup(sys.path.remove, str(ROOT / "stockroom"))
+        for path in documents():
+            code = "\n".join(code for language, code in blocks((ROOT / path).read_text(encoding="utf-8"))
+                             if language == "pycon")
+            if code:
+                total += 1
+                test = doctest.DocTestParser().get_doctest(code, {}, path, path, 0)
+                report = []
+                results = doctest.DocTestRunner(verbose=False).run(test, out=report.append)
+                with self.subTest(path=path):
+                    self.assertGreater(results.attempted, 0)
+                    self.assertEqual(results.failed, 0, "".join(report))
+        self.assertGreater(total, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
