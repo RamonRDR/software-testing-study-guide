@@ -15,11 +15,14 @@ from scripts.validate_curriculum import MANIFEST, parse_json
 
 ROOT = Path(__file__).resolve().parents[1]
 TIME = re.compile(r"in \d+\.\d+s")
+# pytest draws its rules one column shorter on Windows.
+RULE = re.compile(r"([=_!])\1{2,}")
 
 
 def normalized(output):
-    """Ignore run time and the Windows path separator."""
-    return TIME.sub("in 0.00s", output.replace("\r\n", "\n").replace("\\", "/")).strip("\n")
+    """Ignore run time, the width of the rules and the Windows path separator."""
+    output = output.replace("\r\n", "\n").replace("\\", "/")
+    return RULE.sub(r"\1\1\1", TIME.sub("in 0.00s", output)).strip("\n")
 
 
 def documents():
