@@ -95,6 +95,20 @@ class PracticeCheckTests(unittest.TestCase):
         text = GOOD + "\nassert remove(Product('CAB-001', 'USB cable', 10, 4), 3).quantity == 7\n"
         self.assert_not_checked(text, "could not run with remove-adds-units")
 
+    def test_fixture_error_is_not_a_catch(self):
+        fixture = GOOD + (
+            "\n\n@pytest.fixture\ndef empty():\n"
+            "    return remove(Product('CAB-001', 'USB cable', 10, 4), 10)\n\n\n"
+            "def test_nothing(empty):\n    pass\n")
+        name = "remove-rejects-last-unit"
+        with self.assertRaisesRegex(checker.CheckError, "only a fixture failed with " + name):
+            checker.check(self.suite(fixture), [name])
+        # A test that also fails is a catch, whatever happens to the fixture.
+        real = fixture + (
+            "\n\ndef test_empty_the_stock():\n"
+            "    assert remove(Product('CAB-001', 'USB cable', 10, 4), 10).quantity == 0\n")
+        self.assertEqual(checker.check(self.suite(real), [name]), (3, {name: True}))
+
     def test_changed_rules_are_reported(self):
         with self.assertRaisesRegex(checker.CheckError, "Restore that file"):
             checker.plant("nothing here", CATALOG["defects"]["restock-always"])

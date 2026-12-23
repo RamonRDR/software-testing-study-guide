@@ -68,7 +68,8 @@ def run_suite(project, suite, defect=None, options=("-q",)):
             for case in ElementTree.parse(report).getroot().iter("testcase"):
                 kinds = {child.tag for child in case}
                 outcomes.append("skipped" if "skipped" in kinds else
-                                "failed" if kinds & {"failure", "error"} else "passed")
+                                "failed" if "failure" in kinds else
+                                "error" if "error" in kinds else "passed")
         return process, outcomes
 
 
@@ -95,6 +96,9 @@ def check(suite, names, project=PROJECT, catalog=None):
         # Only a test that ran and failed counts, not a suite that broke.
         if process.returncode not in (0, 1) or len(outcomes) != count:
             raise CheckError(f"the suite could not run with {name}\n\n"
+                             + process.stdout + process.stderr)
+        if "error" in outcomes and "failed" not in outcomes:
+            raise CheckError(f"only a fixture failed with {name}. A test must fail\n\n"
                              + process.stdout + process.stderr)
         caught[name] = "failed" in outcomes
     return count, caught
