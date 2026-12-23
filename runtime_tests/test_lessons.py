@@ -18,11 +18,14 @@ ROOT = Path(__file__).resolve().parents[1]
 TIME = re.compile(r"in \d+\.\d+s")
 # pytest draws its rules one column shorter on Windows.
 RULE = re.compile(r"([=_!])\1{2,}")
+# Newer 3.12 patch releases underline more expressions in a traceback.
+CARETS = re.compile(r"^ *\^+ *\n", re.MULTILINE)
 
 
 def normalized(output):
-    """Ignore run time, the width of the rules and the Windows path separator."""
+    """Ignore run time, rule width, underlined code and the Windows path separator."""
     output = output.replace("\r\n", "\n").replace("\\", "/")
+    output = CARETS.sub("", output)
     return RULE.sub(r"\1\1\1", TIME.sub("in 0.00s", output)).strip("\n")
 
 

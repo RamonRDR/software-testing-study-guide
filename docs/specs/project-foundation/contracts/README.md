@@ -36,7 +36,7 @@ M00 sets the format for the lessons of the other modules. The [validator](../../
 - Code blocks are the same in the three languages.
 - A block that starts with `# practice/...`, `# tests/...` or `# pyproject.toml` is an exact copy of that file in the `stockroom` folder.
 - A block that starts with `# from` and a path shows a passage of that file.
-- A text block that starts with `$ python` shows a command and its real output, and a `pycon` block is a real Python session. CI runs both.
+- A text block that starts with `$ python` shows a command and its real output, and a `pycon` block is a real Python session. CI runs both. The comparison ignores run times, the width of the rules and the lines that only underline code with `^`, because they change with the system and the Python 3.12 patch release.
 - The commands are run in the `stockroom` folder.
 - The answers of a module are in `modules/mNN/answers`, with one heading per lesson.
 

@@ -30,6 +30,7 @@ Not verified by this record: the PowerShell commands of the environment lesson, 
 Checked locally on 2026-12-23 with Python 3.12.3 on Linux:
 
 - Every console and Python session of M00 to M03 was run, and the output matches the text, ignoring run times.
+- The consoles were also run with Python 3.12.13, which underlines more code in a traceback than 3.12.3. The lesson test ignores those lines.
 - The solutions catch all the planted defects of their exercises, and the project's own suite catches the 32 in the catalogs.
 - That last check found a gap in the suite: no test noticed accents saved as codes. A test was added.
 - The three modules were written separately and then read together in English. The translations were read by sample.

@@ -30,6 +30,7 @@ Este registro não verifica: os comandos de PowerShell da aula de ambiente, o Wi
 Conferido localmente em 23/12/2026 com Python 3.12.3 no Linux:
 
 - Todos os comandos e sessões de Python do M00 ao M03 foram executados, e a saída é igual à do texto, sem considerar os tempos.
+- Os comandos também foram executados com o Python 3.12.13, que sublinha mais código em um traceback do que o 3.12.3. O teste das aulas ignora essas linhas.
 - As soluções encontram todos os defeitos plantados dos seus exercícios, e a suíte do próprio projeto encontra os 32 dos catálogos.
 - Essa última conferência achou uma lacuna na suíte: nenhum teste percebia acentos gravados como códigos. Um teste foi acrescentado.
 - Os três módulos foram escritos separadamente e depois lidos em conjunto em inglês. As traduções foram lidas por amostra.

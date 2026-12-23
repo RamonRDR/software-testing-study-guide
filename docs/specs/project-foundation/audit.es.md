@@ -30,6 +30,7 @@ Este registro no verifica: los comandos de PowerShell de la lección de entorno,
 Verificado localmente el 23/12/2026 con Python 3.12.3 en Linux:
 
 - Todos los comandos y sesiones de Python de M00 a M03 se ejecutaron, y la salida coincide con el texto, sin contar los tiempos.
+- Los comandos también se ejecutaron con Python 3.12.13, que subraya más código en un traceback que 3.12.3. La prueba de las lecciones ignora esas líneas.
 - Las soluciones encuentran todos los defectos plantados de sus ejercicios, y la suite del propio proyecto encuentra los 32 de los catálogos.
 - Esa última comprobación encontró un hueco en la suite: ninguna prueba notaba los acentos guardados como códigos. Se añadió una prueba.
 - Los tres módulos se escribieron por separado y después se leyeron en conjunto en inglés. Las traducciones se leyeron por muestra.

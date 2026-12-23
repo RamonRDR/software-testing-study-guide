@@ -36,7 +36,7 @@ M00 define el formato de las lecciones de los demás módulos. El [validador](..
 - Los bloques de código son iguales en los tres idiomas.
 - Un bloque que empieza con `# practice/...`, `# tests/...` o `# pyproject.toml` es copia exacta de ese archivo en la carpeta `stockroom`.
 - Un bloque que empieza con `# from` y una ruta muestra un fragmento de ese archivo.
-- Un bloque de texto que empieza con `$ python` muestra un comando y su salida real, y un bloque `pycon` es una sesión real de Python. CI ejecuta los dos.
+- Un bloque de texto que empieza con `$ python` muestra un comando y su salida real, y un bloque `pycon` es una sesión real de Python. CI ejecuta los dos. La comparación ignora los tiempos, el ancho de las líneas de separación y las líneas que solo subrayan código con `^`, porque cambian con el sistema y con la versión de corrección de Python 3.12.
 - Los comandos se ejecutan en la carpeta `stockroom`.
 - Las respuestas de un módulo están en `modules/mNN/answers`, con un título por lección.
 
