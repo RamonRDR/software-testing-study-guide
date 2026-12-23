@@ -1,0 +1,17 @@
+# Acceptance criteria
+
+[English](acceptance-criteria.md) · [Português](acceptance-criteria.pt-BR.md) · [Español](acceptance-criteria.es.md)
+
+Sprint 1. A checked item has evidence in the repository; the others depend on GitHub.
+
+- [x] AC-01.01 · Public repository, MIT license and approved settings, read back
+- [x] AC-01.02 · Foundation documents and ten ADRs in three languages
+- [x] AC-01.03 · Manifest with 12 modules and 96 planned entries, stable IDs, objectives and prerequisites
+- [x] AC-01.04 · Schema and validator reject every negative fixture
+- [x] AC-01.05 · Overlap map reviewed against the published guides
+- [x] AC-01.06 · Stockroom 0.1.0 passes in two orders, without skips and with full branch coverage
+- [x] AC-01.07 · Every dependency has an exact version and hashes
+- [ ] AC-01.08 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-01.09 · Four required checks in strict mode, read back
+- [ ] AC-01.10 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-01.11 · Authorized squash and check of main after the merge

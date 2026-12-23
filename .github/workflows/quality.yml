@@ -1,0 +1,78 @@
+name: Repository Quality
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Every run uses Ubuntu and Windows only (ADR-0010).
+jobs:
+  quality:
+    name: Repository Quality (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Tool versions
+        run: |
+          git --version
+          python --version
+      - name: Foundation, locale links, dependency lock and heuristic secret checks
+        run: python scripts/validate.py
+      - name: Curriculum contract (standard library only)
+        run: python -m scripts.validate_curriculum
+      - name: Unit tests (standard library only)
+        run: python -m unittest discover -s tests -v
+
+  testing-smoke:
+    name: Testing Smoke (${{ matrix.os }})
+    # Runs only after Repository Quality passes.
+    needs: quality
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Create an isolated virtual environment
+        run: python -m venv .venv
+      - name: Install the hashed lock (wheels only)
+        shell: bash
+        run: |
+          if [ -x .venv/Scripts/python.exe ]; then PY=.venv/Scripts/python.exe; else PY=.venv/bin/python; fi
+          "$PY" -m pip install --disable-pip-version-check --no-input --require-hashes --only-binary :all: -r requirements/runtime.txt
+          "$PY" -m pip list
+          echo "PY=$PY" >> "$GITHUB_ENV"
+      - name: Runtime smoke unit tests
+        shell: bash
+        run: '"$PY" -m unittest discover -s runtime_tests -v'
+      - name: Stockroom suite in two orders with branch coverage
+        shell: bash
+        run: '"$PY" -m scripts.testing_smoke'
