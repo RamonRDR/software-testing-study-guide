@@ -1,0 +1,929 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    {
+      "id": "question-junior-01",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m00.why-test"
+      ],
+      "question": {
+        "en": "When is an automated test not worth writing?",
+        "pt-BR": "Quando não vale a pena escrever um teste automatizado?",
+        "es": "¿Cuándo no vale la pena escribir una prueba automatizada?"
+      },
+      "answer": {
+        "en": "I ask what would happen if the code broke, and how often somebody will run it. A test costs time to write, to read and to change. It is worth that when the code stays, changes, or can be wrong without anybody noticing. For example, the rule that a product needs restock at its reorder point deserves a test: one wrong sign would hide a product, and nobody would see it. A script that I run once to rename ten files does not need one, because I look at the ten names afterwards. I would also not test that Python can add two numbers, because that is not our code. If I decide not to write a test, I say how I checked the result, so that the decision is visible.",
+        "pt-BR": "Pergunto o que aconteceria se o código quebrasse e com que frequência alguém vai executá-lo. Um teste custa tempo para escrever, ler e mudar. Ele vale a pena quando o código fica, muda ou pode errar sem que ninguém perceba. Por exemplo, a regra de que um produto precisa de reposição no ponto de reposição merece um teste: um sinal errado esconderia um produto, e ninguém veria. Um script que executo uma vez para renomear dez arquivos não precisa, porque olho os dez nomes depois. Também não testaria se o Python sabe somar dois números, porque esse código não é nosso. Quando decido não escrever um teste, digo como conferi o resultado, para que a decisão fique visível.",
+        "es": "Pregunto qué pasaría si el código se rompiera y con qué frecuencia lo ejecutará alguien. Una prueba cuesta tiempo para escribirla, leerla y cambiarla. Vale la pena cuando el código se queda, cambia o puede fallar sin que nadie lo note. Por ejemplo, la regla de que un producto necesita reposición en su punto de reposición merece una prueba: un signo equivocado ocultaría un producto, y nadie lo vería. Un script que ejecuto una vez para renombrar diez archivos no la necesita, porque miro los diez nombres después. Tampoco probaría que Python sabe sumar dos números, porque ese código no es nuestro. Cuando decido no escribir una prueba, digo cómo comprobé el resultado, para que la decisión sea visible."
+      },
+      "rubric": {
+        "en": [
+          "Names a cost of tests as well as their benefit",
+          "Decides by the consequence of a defect and by who would notice it",
+          "Gives one example that deserves a test and one that does not",
+          "Says how to check the result when there is no test"
+        ],
+        "pt-BR": [
+          "Cita um custo dos testes, além do benefício",
+          "Decide pela consequência de um defeito e por quem o perceberia",
+          "Dá um exemplo que merece um teste e um que não merece",
+          "Diz como conferir o resultado quando não há teste"
+        ],
+        "es": [
+          "Cita un coste de las pruebas, además del beneficio",
+          "Decide por la consecuencia de un defecto y por quién lo notaría",
+          "Da un ejemplo que merece una prueba y uno que no",
+          "Dice cómo comprobar el resultado cuando no hay prueba"
+        ]
+      }
+    },
+    {
+      "id": "question-junior-02",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m01.arrange-act-assert",
+        "m01.test-names"
+      ],
+      "question": {
+        "en": "What makes a test easy to understand when it fails?",
+        "pt-BR": "O que faz um teste ser fácil de entender quando ele falha?",
+        "es": "¿Qué hace que una prueba sea fácil de entender cuando falla?"
+      },
+      "answer": {
+        "en": "When a test fails, I read the name first, then the message, and the code last. So the name should say the situation and the expected result, such as `test_product_at_the_reorder_point_needs_restock`. The name `test_restock_2` would force me to open the file. Inside, I separate three parts with blank lines: prepare the data, do one action, check the result. With one action for each test, a failure points to one rule. In the `assert`, I compare the real value with the expected one, so that pytest shows both. `assert product.quantity == 7` tells me that I got 6, but `assert ok` tells me only that something was false. I also keep in the test the numbers that explain the result, and leave the others out.",
+        "pt-BR": "Quando um teste falha, leio primeiro o nome, depois a mensagem e, por último, o código. Por isso o nome deve dizer a situação e o resultado esperado, como `test_product_at_the_reorder_point_needs_restock`. O nome `test_restock_2` me obrigaria a abrir o arquivo. Dentro dele, separo três partes com linhas em branco: preparar os dados, fazer uma ação, conferir o resultado. Com uma ação por teste, uma falha aponta para uma regra. No `assert`, comparo o valor real com o esperado, para que o pytest mostre os dois. `assert product.quantity == 7` me conta que recebi 6, mas `assert ok` só me conta que algo era falso. Também deixo no teste os números que explicam o resultado, e tiro os outros.",
+        "es": "Cuando una prueba falla, leo primero el nombre, después el mensaje y, por último, el código. Por eso el nombre debe decir la situación y el resultado esperado, como `test_product_at_the_reorder_point_needs_restock`. El nombre `test_restock_2` me obligaría a abrir el archivo. Dentro, separo tres partes con líneas en blanco: preparar los datos, hacer una acción, comprobar el resultado. Con una acción por prueba, un fallo señala una regla. En el `assert`, comparo el valor real con el esperado, para que pytest muestre los dos. `assert product.quantity == 7` me cuenta que recibí 6, pero `assert ok` solo me cuenta que algo era falso. También dejo en la prueba los números que explican el resultado, y quito los demás."
+      },
+      "rubric": {
+        "en": [
+          "Wants a name with the situation and the expected result",
+          "Separates preparation, action and check, with one action",
+          "Explains why the comparison belongs in the `assert`",
+          "Compares a good example with a poor one"
+        ],
+        "pt-BR": [
+          "Quer um nome com a situação e o resultado esperado",
+          "Separa preparação, ação e verificação, com uma só ação",
+          "Explica por que a comparação deve estar no `assert`",
+          "Compara um exemplo bom com um ruim"
+        ],
+        "es": [
+          "Quiere un nombre con la situación y el resultado esperado",
+          "Separa preparación, acción y comprobación, con una sola acción",
+          "Explica por qué la comparación debe estar en el `assert`",
+          "Compara un ejemplo bueno con uno malo"
+        ]
+      }
+    },
+    {
+      "id": "question-junior-03",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m01.comparing-values"
+      ],
+      "question": {
+        "en": "How do you choose between an exact, an approximate and an unordered comparison in a test?",
+        "pt-BR": "Como você escolhe entre uma comparação exata, uma aproximada e uma sem ordem em um teste?",
+        "es": "¿Cómo eliges entre una comparación exacta, una aproximada y una sin orden en una prueba?"
+      },
+      "answer": {
+        "en": "I start from what the rule promises. Most of the time the answer is exact, and `==` is right: 10 units minus 3 are 7, not almost 7. For a number with a fraction, a correct calculation may differ in the last digits, because the computer stores an approximation. There I use `pytest.approx`, for example when 10 units at 3 for each day last `pytest.approx(3.3333333)` days. For a collection, I ask whether the order is part of the rule. The list of products comes in SKU order, so I compare lists. If nobody promised an order, I sort both sides before I compare. I avoid a comparison that is looser than the rule. Checking only the length of a list would pass with the wrong products, and nobody would look at it again.",
+        "pt-BR": "Começo pelo que a regra promete. Quase sempre a resposta é exata, e `==` está certo: 10 unidades menos 3 são 7, e não quase 7. Em um número com fração, um cálculo correto pode variar nos últimos dígitos, porque o computador guarda uma aproximação. Aí uso `pytest.approx`, por exemplo quando 10 unidades, a 3 por dia, duram `pytest.approx(3.3333333)` dias. Em uma coleção, pergunto se a ordem faz parte da regra. A lista de produtos vem em ordem de SKU, então comparo listas. Se ninguém prometeu uma ordem, ordeno os dois lados antes de comparar. Evito uma comparação mais frouxa do que a regra. Conferir só o tamanho de uma lista passaria com os produtos errados, e ninguém olharia de novo.",
+        "es": "Empiezo por lo que promete la regla. Casi siempre la respuesta es exacta, y `==` es correcto: 10 unidades menos 3 son 7, y no casi 7. En un número con fracción, un cálculo correcto puede variar en los últimos dígitos, porque la computadora guarda una aproximación. Ahí uso `pytest.approx`, por ejemplo cuando 10 unidades, a 3 por día, duran `pytest.approx(3.3333333)` días. En una colección, pregunto si el orden forma parte de la regla. La lista de productos viene en orden de SKU, así que comparo listas. Si nadie prometió un orden, ordeno los dos lados antes de comparar. Evito una comparación más floja que la regla. Comprobar solo la longitud de una lista pasaría con los productos equivocados, y nadie volvería a mirar."
+      },
+      "rubric": {
+        "en": [
+          "Decides by what the rule promises, not by what makes the test pass",
+          "Explains why numbers with a fraction need a tolerance",
+          "Asks whether the order of a collection is part of the rule",
+          "Warns about a comparison that is too loose, with an example"
+        ],
+        "pt-BR": [
+          "Decide pelo que a regra promete, e não pelo que faz o teste passar",
+          "Explica por que números com fração precisam de tolerância",
+          "Pergunta se a ordem de uma coleção faz parte da regra",
+          "Alerta para uma comparação frouxa demais, com um exemplo"
+        ],
+        "es": [
+          "Decide por lo que promete la regla, y no por lo que hace pasar la prueba",
+          "Explica por qué los números con fracción necesitan una tolerancia",
+          "Pregunta si el orden de una colección forma parte de la regla",
+          "Advierte de una comparación demasiado floja, con un ejemplo"
+        ]
+      }
+    },
+    {
+      "id": "question-junior-04",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m02.from-rule-to-cases",
+        "m02.equivalence-partitions",
+        "m02.boundary-values"
+      ],
+      "question": {
+        "en": "The rule is: \"Orders of 20 units or more have free delivery.\" How do you choose the test cases?",
+        "pt-BR": "A regra é: \"Pedidos de 20 unidades ou mais têm entrega grátis.\" Como você escolhe os casos de teste?",
+        "es": "La regla es: \"Los pedidos de 20 unidades o más tienen envío gratis.\" ¿Cómo eliges los casos de prueba?"
+      },
+      "answer": {
+        "en": "First I split the inputs into groups that must behave alike: orders that pay, orders with free delivery, and amounts that make no sense, such as 0. One case from each group is a start. Then I look at the boundaries, because that is where people write `>` instead of `>=`. So I test 19, which pays, and 20, which does not. With whole numbers, these two neighbors show an error in either direction. At the other boundary I test 1, the smallest order, and 0, which must be refused. The rule does not say what happens with 0, so I ask the person who decides, instead of running the code and copying its answer. I would not add 25, 30 and 40, because they repeat the same group and would find the same defects as 20.",
+        "pt-BR": "Primeiro divido as entradas em grupos que devem se comportar igual: pedidos que pagam, pedidos com entrega grátis e quantidades sem sentido, como 0. Um caso de cada grupo é um começo. Depois olho os limites, porque é ali que as pessoas escrevem `>` em vez de `>=`. Então testo 19, que paga, e 20, que não paga. Com números inteiros, esses dois vizinhos mostram um erro em qualquer direção. No outro limite, testo 1, o menor pedido, e 0, que deve ser recusado. A regra não diz o que acontece com 0, então pergunto a quem decide, em vez de executar o código e copiar a resposta dele. Eu não acrescentaria 25, 30 e 40, porque repetem o mesmo grupo e encontrariam os mesmos defeitos que 20.",
+        "es": "Primero divido las entradas en grupos que deben comportarse igual: pedidos que pagan, pedidos con envío gratis y cantidades sin sentido, como 0. Un caso de cada grupo es un comienzo. Después miro los límites, porque es ahí donde la gente escribe `>` en lugar de `>=`. Entonces pruebo 19, que paga, y 20, que no paga. Con números enteros, esos dos vecinos muestran un error en cualquier dirección. En el otro límite, pruebo 1, el pedido más pequeño, y 0, que debe rechazarse. La regla no dice qué pasa con 0, así que pregunto a quien decide, en lugar de ejecutar el código y copiar su respuesta. No añadiría 25, 30 y 40, porque repiten el mismo grupo y detectarían los mismos defectos que 20."
+      },
+      "rubric": {
+        "en": [
+          "Names the groups, including the amounts that are not valid",
+          "Tests 19 and 20 and says which mistake they find",
+          "Notices that the rule does not cover 0 and asks who decides",
+          "Leaves out repeated cases and says why"
+        ],
+        "pt-BR": [
+          "Cita os grupos, inclusive o das quantidades inválidas",
+          "Testa 19 e 20 e diz qual engano eles encontram",
+          "Percebe que a regra não cobre 0 e pergunta a quem decide",
+          "Deixa de fora casos repetidos e diz por quê"
+        ],
+        "es": [
+          "Nombra los grupos, incluido el de las cantidades no válidas",
+          "Prueba 19 y 20 y dice qué error detectan",
+          "Nota que la regla no cubre 0 y pregunta a quien decide",
+          "Deja fuera casos repetidos y dice por qué"
+        ]
+      }
+    },
+    {
+      "id": "question-junior-05",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m02.parametrization"
+      ],
+      "question": {
+        "en": "When do you use a parametrized test, and when do you write separate tests?",
+        "pt-BR": "Quando você usa um teste parametrizado e quando escreve testes separados?",
+        "es": "¿Cuándo usas una prueba parametrizada y cuándo escribes pruebas separadas?"
+      },
+      "answer": {
+        "en": "I parametrize when the steps are the same and only the values change. For example, amounts of 0 and -1 must both be refused with the same error, so one function with two cases is enough. Each case runs alone and has its own ID, so a failure tells me which value broke. A loop inside one test would stop at the first failure and hide the others. I write separate tests when the steps or the reason are different. Taking units and refusing an order are two rules, and each one deserves a name. A warning sign is an `if` inside the parametrized test, such as \"if it should fail, use `pytest.raises`\". Then there are two tests in one function, and the reader must work out which path each case takes. I would split it.",
+        "pt-BR": "Parametrizo quando os passos são os mesmos e só os valores mudam. Por exemplo, as quantidades 0 e -1 devem ser recusadas com o mesmo erro, então uma função com dois casos basta. Cada caso é executado sozinho e tem seu próprio ID, então uma falha me diz qual valor quebrou. Um laço dentro de um teste pararia na primeira falha e esconderia as outras. Escrevo testes separados quando os passos ou o motivo são diferentes. Retirar unidades e recusar um pedido são duas regras, e cada uma merece um nome. Um sinal de alerta é um `if` dentro do teste parametrizado, como \"se deve falhar, use `pytest.raises`\". Aí há dois testes em uma função, e quem lê precisa descobrir que caminho cada caso segue. Eu dividiria.",
+        "es": "Parametrizo cuando los pasos son los mismos y solo cambian los valores. Por ejemplo, las cantidades 0 y -1 deben rechazarse con el mismo error, así que basta una función con dos casos. Cada caso se ejecuta solo y tiene su propio ID, así que un fallo me dice qué valor se rompió. Un bucle dentro de una prueba se detendría en el primer fallo y ocultaría los demás. Escribo pruebas separadas cuando los pasos o el motivo son distintos. Retirar unidades y rechazar un pedido son dos reglas, y cada una merece un nombre. Una señal de alerta es un `if` dentro de la prueba parametrizada, como \"si debe fallar, usa `pytest.raises`\". Entonces hay dos pruebas en una función, y quien lee debe averiguar qué camino sigue cada caso. Yo la dividiría."
+      },
+      "rubric": {
+        "en": [
+          "Parametrizes when only the values change",
+          "Explains the advantage over a loop: each case runs and reports alone",
+          "Separates tests for different rules",
+          "Recognizes logic inside the test as a warning"
+        ],
+        "pt-BR": [
+          "Parametriza quando só os valores mudam",
+          "Explica a vantagem sobre um laço: cada caso roda e relata sozinho",
+          "Separa os testes de regras diferentes",
+          "Reconhece lógica dentro do teste como um alerta"
+        ],
+        "es": [
+          "Parametriza cuando solo cambian los valores",
+          "Explica la ventaja sobre un bucle: cada caso se ejecuta e informa solo",
+          "Separa las pruebas de reglas distintas",
+          "Reconoce la lógica dentro de la prueba como una alerta"
+        ]
+      }
+    },
+    {
+      "id": "question-junior-06",
+      "seniority": "junior",
+      "difficulty": "hard",
+      "lessons": [
+        "m02.invariants-and-properties"
+      ],
+      "question": {
+        "en": "What is a property in testing, and what does it add to tests with fixed examples?",
+        "pt-BR": "O que é uma propriedade em testes, e o que ela acrescenta aos testes com exemplos fixos?",
+        "es": "¿Qué es una propiedad en las pruebas, y qué añade a las pruebas con ejemplos fijos?"
+      },
+      "answer": {
+        "en": "A property is something that is true for every valid input, and not only for one example. In an inventory, receiving some units and then removing the same units gives back the same product. I do not need to write the expected quantity for each case, so a loop can try hundreds of starting quantities and amounts, including some that I would not have chosen. That is what a property adds: many inputs at a low cost. It has limits. If `receive` and `remove` both did nothing, this property would still hold, so I also keep a few examples with exact results, such as 10 plus 5 gives 15. When a property fails, the message must show the input, or I cannot repeat the failure. And I do not copy the formula of the code into the test, because both would share the same mistake.",
+        "pt-BR": "Uma propriedade é algo que é verdade para toda entrada válida, e não só para um exemplo. Em um estoque, receber algumas unidades e depois retirar as mesmas devolve o mesmo produto. Não preciso escrever a quantidade esperada de cada caso, então um laço pode experimentar centenas de quantidades iniciais e de retiradas, inclusive algumas que eu não teria escolhido. É isso que ela acrescenta: muitas entradas a um custo baixo. Ela tem limites. Se `receive` e `remove` não fizessem nada, essa propriedade ainda valeria, então também mantenho alguns exemplos com resultado exato, como 10 mais 5 dá 15. Quando uma propriedade falha, a mensagem precisa mostrar a entrada, ou não consigo repetir a falha. E não copio a fórmula do código para o teste, porque os dois teriam o mesmo engano.",
+        "es": "Una propiedad es algo que es verdad para toda entrada válida, y no solo para un ejemplo. En un inventario, recibir unas unidades y después retirar las mismas devuelve el mismo producto. No necesito escribir la cantidad esperada de cada caso, así que un bucle puede probar cientos de cantidades iniciales y de retiradas, incluso algunas que yo no habría elegido. Eso es lo que añade: muchas entradas a un coste bajo. Tiene límites. Si `receive` y `remove` no hicieran nada, esa propiedad seguiría siendo cierta, así que también conservo algunos ejemplos con resultado exacto, como 10 más 5 da 15. Cuando una propiedad falla, el mensaje debe mostrar la entrada, o no puedo repetir el fallo. Y no copio la fórmula del código en la prueba, porque los dos tendrían el mismo error."
+      },
+      "rubric": {
+        "en": [
+          "Defines a property as true for every valid input",
+          "Gives a concrete property of a real rule",
+          "Names a defect that the property would not find, or keeps exact examples too",
+          "Says that the failing input must be visible"
+        ],
+        "pt-BR": [
+          "Define propriedade como algo verdadeiro para toda entrada válida",
+          "Dá uma propriedade concreta de uma regra real",
+          "Cita um defeito que a propriedade não encontraria, ou mantém exemplos exatos",
+          "Diz que a entrada que falhou precisa estar visível"
+        ],
+        "es": [
+          "Define una propiedad como algo cierto para toda entrada válida",
+          "Da una propiedad concreta de una regla real",
+          "Cita un defecto que la propiedad no detectaría, o conserva ejemplos exactos",
+          "Dice que la entrada que falló debe quedar visible"
+        ]
+      }
+    },
+    {
+      "id": "question-junior-07",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m03.first-fixture",
+        "m03.data-factories"
+      ],
+      "question": {
+        "en": "When do you prepare test data with a fixture, and when with a plain function?",
+        "pt-BR": "Quando você prepara os dados de teste com uma fixture e quando com uma função comum?",
+        "es": "¿Cuándo preparas los datos de prueba con una fixture y cuándo con una función común?"
+      },
+      "answer": {
+        "en": "I use a fixture when several tests need the same starting point, or when something must be cleaned up at the end, such as a database connection. The test asks for it by name, and pytest gives each test a new one. I use a plain function, a data factory, when each test needs a small variation. For example, `make_product(quantity=4, reorder_point=4)` has defaults for the SKU and the name, and shows only the two numbers that explain the result. With a fixed fixture, those numbers would be in another place, and the reader would have to look for them. If the result depends on a value, I write it in the test, even when it is equal to the default. The two work together: a fixture can open the connection, and the factory can create the products of each test.",
+        "pt-BR": "Uso uma fixture quando vários testes precisam do mesmo ponto de partida, ou quando algo precisa de limpeza no fim, como uma conexão com o banco. O teste a pede pelo nome, e o pytest dá uma nova a cada teste. Uso uma função comum, uma fábrica de dados, quando cada teste precisa de uma pequena variação. Por exemplo, `make_product(quantity=4, reorder_point=4)` tem valores padrão para o SKU e o nome, e mostra só os dois números que explicam o resultado. Com uma fixture fixa, esses números estariam em outro lugar, e quem lê teria de procurá-los. Se o resultado depende de um valor, escrevo esse valor no teste, mesmo quando ele é igual ao padrão. As duas trabalham juntas: uma fixture pode abrir a conexão, e a fábrica pode criar os produtos de cada teste.",
+        "es": "Uso una fixture cuando varias pruebas necesitan el mismo punto de partida, o cuando algo necesita limpieza al final, como una conexión con la base. La prueba la pide por su nombre, y pytest da una nueva a cada prueba. Uso una función común, una fábrica de datos, cuando cada prueba necesita una pequeña variación. Por ejemplo, `make_product(quantity=4, reorder_point=4)` tiene valores por defecto para el SKU y el nombre, y muestra solo los dos números que explican el resultado. Con una fixture fija, esos números estarían en otro lugar, y quien lee tendría que buscarlos. Si el resultado depende de un valor, lo escribo en la prueba, aunque sea igual al valor por defecto. Las dos trabajan juntas: una fixture puede abrir la conexión, y la fábrica puede crear los productos de cada prueba."
+      },
+      "rubric": {
+        "en": [
+          "Uses a fixture for a shared starting point or for cleanup",
+          "Uses a function when each test needs a variation",
+          "Keeps in the test the values that explain the result",
+          "Gives an example of each one"
+        ],
+        "pt-BR": [
+          "Usa uma fixture para um ponto de partida comum ou para a limpeza",
+          "Usa uma função quando cada teste precisa de uma variação",
+          "Mantém no teste os valores que explicam o resultado",
+          "Dá um exemplo de cada uma"
+        ],
+        "es": [
+          "Usa una fixture para un punto de partida común o para la limpieza",
+          "Usa una función cuando cada prueba necesita una variación",
+          "Mantiene en la prueba los valores que explican el resultado",
+          "Da un ejemplo de cada una"
+        ]
+      }
+    },
+    {
+      "id": "question-junior-08",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m03.tmp-path"
+      ],
+      "question": {
+        "en": "How do you test a function that writes a file?",
+        "pt-BR": "Como você testa uma função que grava um arquivo?",
+        "es": "¿Cómo pruebas una función que escribe un archivo?"
+      },
+      "answer": {
+        "en": "I never let the test write to a fixed place, because it could replace a real file and leave data for the next run. With the fixture `tmp_path`, pytest gives each test a new, empty folder. For this to work, the function must accept the path as an argument. If it does not, I would change that first. Then I check what the user needs. For a function `save(stock, path)`, I save a stock, load the file again and compare the products. I use a name with an accent, because the encoding is a common mistake. That test can hide a problem if `save` and `load` have the same mistake, so another test reads the text of the file and looks for that name. I also save twice to the same path, to check that the second file replaces the first.",
+        "pt-BR": "Nunca deixo o teste gravar em um lugar fixo, porque ele poderia trocar um arquivo real e deixar dados para a próxima execução. Com a fixture `tmp_path`, o pytest dá a cada teste uma pasta nova e vazia. Para isso, a função precisa aceitar o caminho como argumento. Se não aceita, eu mudaria isso primeiro. Depois confiro o que o usuário precisa. Em uma função `save(stock, path)`, salvo um estoque, carrego o arquivo de novo e comparo os produtos. Uso um nome com acento, porque a codificação é um engano comum. Esse teste pode esconder um problema se `save` e `load` tiverem o mesmo engano, então outro teste lê o texto do arquivo e procura aquele nome. Também salvo duas vezes no mesmo caminho, para conferir que o segundo arquivo substitui o primeiro.",
+        "es": "Nunca dejo que la prueba escriba en un lugar fijo, porque podría reemplazar un archivo real y dejar datos para la siguiente ejecución. Con la fixture `tmp_path`, pytest da a cada prueba una carpeta nueva y vacía. Para eso, la función debe aceptar la ruta como argumento. Si no la acepta, cambiaría eso primero. Después compruebo lo que necesita el usuario. En una función `save(stock, path)`, guardo un inventario, cargo el archivo otra vez y comparo los productos. Uso un nombre con acento, porque la codificación es un error común. Esa prueba puede ocultar un problema si `save` y `load` tienen el mismo error, así que otra prueba lee el texto del archivo y busca ese nombre. También guardo dos veces en la misma ruta, para comprobar que el segundo archivo reemplaza al primero."
+      },
+      "rubric": {
+        "en": [
+          "Uses a new folder for each test and says what a fixed place would cause",
+          "Asks for a path that can be passed in",
+          "Checks the content, and not only that the file exists",
+          "Names a case that is easy to forget, such as accents or a second save"
+        ],
+        "pt-BR": [
+          "Usa uma pasta nova por teste e diz o que um lugar fixo causaria",
+          "Pede um caminho que possa ser passado",
+          "Confere o conteúdo, e não só que o arquivo existe",
+          "Cita um caso fácil de esquecer, como acentos ou um segundo salvamento"
+        ],
+        "es": [
+          "Usa una carpeta nueva por prueba y dice qué causaría un lugar fijo",
+          "Pide una ruta que se pueda pasar",
+          "Comprueba el contenido, y no solo que el archivo existe",
+          "Cita un caso fácil de olvidar, como los acentos o guardar dos veces"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-01",
+      "seniority": "mid-level",
+      "difficulty": "easy",
+      "lessons": [
+        "m04.dependencies-as-parameters"
+      ],
+      "question": {
+        "en": "What is dependency injection, and how does it help tests? Does it have a cost?",
+        "pt-BR": "O que é injeção de dependência, e como ela ajuda os testes? Ela tem um custo?",
+        "es": "¿Qué es la inyección de dependencias, y cómo ayuda a las pruebas? ¿Tiene un coste?"
+      },
+      "answer": {
+        "en": "It means that a function receives what it needs instead of looking for it. In Python this can be a simple parameter. For example, `notify(stock, send, history, today)` receives the function that sends the message and the date. A test passes a function that appends to a list and a fixed date, and needs no mail server and no patch. In the program, a short function reads the settings and passes the real ones. That separates the decision, which has many cases, from the communication, which has few. The cost is a longer list of parameters and one more function to read. So I inject what is slow, changes by itself or has an effect outside, such as mail, clock and network. I would not inject the rule that compares two numbers: a test can use the real one.",
+        "pt-BR": "É quando uma função recebe o que precisa em vez de procurar. Em Python, isso pode ser um simples parâmetro. Por exemplo, `notify(stock, send, history, today)` recebe a função que envia a mensagem e a data. Um teste passa uma função que guarda em uma lista e uma data fixa, e não precisa de servidor de e-mail nem de patch. No programa, uma função curta lê as configurações e passa as reais. Isso separa a decisão, que tem muitos casos, da comunicação, que tem poucos. O custo é uma lista maior de parâmetros e mais uma função para ler. Por isso injeto o que é lento, muda sozinho ou tem efeito externo, como e-mail, relógio e rede. Eu não injetaria a regra que compara dois números: o teste pode usar a real.",
+        "es": "Es cuando una función recibe lo que necesita en lugar de buscarlo. En Python, puede ser un simple parámetro. Por ejemplo, `notify(stock, send, history, today)` recibe la función que envía el mensaje y la fecha. Una prueba pasa una función que guarda en una lista y una fecha fija, y no necesita servidor de correo ni patch. En el programa, una función corta lee la configuración y pasa las reales. Eso separa la decisión, que tiene muchos casos, de la comunicación, que tiene pocos. El coste es una lista de parámetros más larga y una función más que leer. Por eso inyecto lo que es lento, cambia solo o tiene un efecto externo, como el correo, el reloj y la red. No inyectaría la regla que compara dos números: la prueba puede usar la real."
+      },
+      "rubric": {
+        "en": [
+          "Explains it as receiving instead of looking for, without needing a library",
+          "Shows with an example what the test passes in",
+          "Names a cost",
+          "Chooses what to inject by a criterion"
+        ],
+        "pt-BR": [
+          "Explica como receber em vez de procurar, sem precisar de biblioteca",
+          "Mostra com um exemplo o que o teste passa",
+          "Cita um custo",
+          "Escolhe o que injetar por um critério"
+        ],
+        "es": [
+          "La explica como recibir en lugar de buscar, sin necesitar una biblioteca",
+          "Muestra con un ejemplo qué pasa la prueba",
+          "Cita un coste",
+          "Elige qué inyectar con un criterio"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-02",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m04.hand-written-fakes",
+        "m04.mock-objects"
+      ],
+      "question": {
+        "en": "When do you prefer a fake written by hand to a mock?",
+        "pt-BR": "Quando você prefere um fake escrito à mão a um mock?",
+        "es": "¿Cuándo prefieres un fake escrito a mano a un mock?"
+      },
+      "answer": {
+        "en": "I prefer a fake when the test needs memory: what one call stores, another call must find. The rule \"one alert a day for each product\" is a good example. The test calls `notify` twice on the same day and expects one message, and then once on the next day and expects another. A fake history with a set of pairs, product and day, does this in a few lines, and the test checks results. With a mock, I would have to program each answer, and the test would repeat what I believe about the code. I prefer a mock when the call itself is the contract, for example that the message went out exactly once with this subject, or to cause an error with `side_effect`. The risk of a fake is that it becomes different from the real one, so I run the same contract tests on both.",
+        "pt-BR": "Prefiro um fake quando o teste precisa de memória: o que uma chamada guarda, outra precisa encontrar. A regra \"um alerta por dia para cada produto\" é um bom exemplo. O teste chama `notify` duas vezes no mesmo dia e espera uma mensagem, e depois uma vez no dia seguinte e espera outra. Um histórico fake, com um conjunto de pares de produto e dia, faz isso em poucas linhas, e o teste confere resultados. Com um mock, eu teria de programar cada resposta, e o teste repetiria o que eu acredito sobre o código. Prefiro um mock quando a própria chamada é o contrato, por exemplo que a mensagem saiu exatamente uma vez com este assunto, ou para causar um erro com `side_effect`. O risco de um fake é ficar diferente do real, então executo os mesmos testes de contrato nos dois.",
+        "es": "Prefiero un fake cuando la prueba necesita memoria: lo que una llamada guarda, otra debe encontrarlo. La regla \"una alerta al día para cada producto\" es un buen ejemplo. La prueba llama a `notify` dos veces el mismo día y espera un mensaje, y después una vez al día siguiente y espera otro. Un historial fake, con un conjunto de pares de producto y día, hace esto en pocas líneas, y la prueba comprueba resultados. Con un mock, tendría que programar cada respuesta, y la prueba repetiría lo que yo creo sobre el código. Prefiero un mock cuando la propia llamada es el contrato, por ejemplo que el mensaje salió exactamente una vez con este asunto, o para causar un error con `side_effect`. El riesgo de un fake es volverse distinto del real, así que ejecuto las mismas pruebas de contrato en los dos."
+      },
+      "rubric": {
+        "en": [
+          "Chooses a fake when calls depend on each other",
+          "Gives a case in which a mock is the better choice",
+          "Explains how a mock can repeat the implementation",
+          "Names the risk of the fake and a protection against it"
+        ],
+        "pt-BR": [
+          "Escolhe um fake quando as chamadas dependem umas das outras",
+          "Dá um caso em que um mock é a melhor escolha",
+          "Explica como um mock pode repetir a implementação",
+          "Cita o risco do fake e uma proteção contra ele"
+        ],
+        "es": [
+          "Elige un fake cuando las llamadas dependen unas de otras",
+          "Da un caso en que un mock es la mejor elección",
+          "Explica cómo un mock puede repetir la implementación",
+          "Cita el riesgo del fake y una protección contra él"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-03",
+      "seniority": "mid-level",
+      "difficulty": "hard",
+      "lessons": [
+        "m04.too-many-mocks"
+      ],
+      "question": {
+        "en": "Somebody reorganized a module without changing what it does, and 40 tests failed. What does this tell you, and what do you do?",
+        "pt-BR": "Alguém reorganizou um módulo sem mudar o que ele faz, e 40 testes falharam. O que isso diz a você, e o que você faz?",
+        "es": "Alguien reorganizó un módulo sin cambiar lo que hace, y fallaron 40 pruebas. ¿Qué te dice esto, y qué haces?"
+      },
+      "answer": {
+        "en": "It suggests that the tests know how the code works, and not only what it promises. First I check the claim, because the change may have broken something: I compare some visible results before and after. If they are the same, I read a few failures. Usually they say things like \"expected call to `_load`\", which is a private step. I would not repair 40 mocks one by one, because the next change would break them again. I would write a few tests around the behavior, such as \"after this order, the stock has 7 units\", with the real rules and doubles only at the border: mail, network, clock. Then I plant some defects, see that the new tests catch them, and delete the old ones. I would do it in a separate change from the reorganization, so that each one is easy to review.",
+        "pt-BR": "Isso sugere que os testes conhecem como o código funciona, e não só o que ele promete. Primeiro confiro a afirmação, porque a mudança pode ter quebrado algo: comparo alguns resultados visíveis de antes e depois. Se forem iguais, leio algumas falhas. Em geral, elas dizem coisas como \"esperava uma chamada a `_load`\", que é um passo interno. Eu não consertaria 40 mocks um por um, porque a próxima mudança os quebraria de novo. Escreveria poucos testes em torno do comportamento, como \"depois deste pedido, o estoque tem 7 unidades\", com as regras reais e dublês só na fronteira: e-mail, rede, relógio. Depois planto alguns defeitos, vejo que os testes novos os encontram e excluo os antigos. Faria isso em uma mudança separada da reorganização, para que cada uma seja fácil de revisar.",
+        "es": "Sugiere que las pruebas conocen cómo funciona el código, y no solo lo que promete. Primero compruebo la afirmación, porque el cambio puede haber roto algo: comparo algunos resultados visibles de antes y después. Si son iguales, leo algunos fallos. En general dicen cosas como \"se esperaba una llamada a `_load`\", que es un paso interno. No arreglaría 40 mocks uno por uno, porque el próximo cambio los rompería otra vez. Escribiría pocas pruebas en torno al comportamiento, como \"después de este pedido, quedan 7 unidades\", con las reglas reales y dobles solo en la frontera: correo, red, reloj. Después planto algunos defectos, veo que las pruebas nuevas los detectan y elimino las antiguas. Lo haría en un cambio separado de la reorganización, para que cada uno sea fácil de revisar."
+      },
+      "rubric": {
+        "en": [
+          "Checks first that the behavior really did not change",
+          "Identifies tests that are tied to the implementation",
+          "Proposes tests of visible behavior, with doubles only at the border",
+          "Has a way to show that no protection is lost"
+        ],
+        "pt-BR": [
+          "Confere primeiro se o comportamento realmente não mudou",
+          "Identifica testes presos à implementação",
+          "Propõe testes do comportamento visível, com dublês só na fronteira",
+          "Tem um modo de mostrar que nenhuma proteção se perde"
+        ],
+        "es": [
+          "Comprueba primero que el comportamiento de verdad no cambió",
+          "Identifica pruebas atadas a la implementación",
+          "Propone pruebas del comportamiento visible, con dobles solo en la frontera",
+          "Tiene una forma de mostrar que no se pierde protección"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-04",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m05.contract-between-layers"
+      ],
+      "question": {
+        "en": "Your fast tests use a fake database. How do you know that the fake behaves like the real one?",
+        "pt-BR": "Seus testes rápidos usam um banco de dados fake. Como você sabe que o fake se comporta como o real?",
+        "es": "Tus pruebas rápidas usan una base de datos fake. ¿Cómo sabes que el fake se comporta como la real?"
+      },
+      "answer": {
+        "en": "I do not trust it: I check it with contract tests. A contract is what the rest of the code expects from the storage: which methods exist, what they return and which errors they raise. I write those tests once and run them on both, with a parametrized fixture that creates the fake or the real SQLite storage. For example, adding the same SKU twice must raise `ValueError`, and an unknown SKU must raise `UnknownProduct`. If the fake accepted the repeated SKU, a defect would pass in all the fast tests and appear only for the user. The contract covers only what I wrote in it. So when a defect escapes because of a difference, I add that case to the contract. Things that only the database has, such as saving to a file and constraints, need their own integration tests.",
+        "pt-BR": "Eu não confio: verifico com testes de contrato. Um contrato é o que o resto do código espera do armazenamento: quais métodos existem, o que devolvem e quais erros geram. Escrevo esses testes uma vez e os executo nos dois, com uma fixture parametrizada que cria o fake ou o armazenamento real em SQLite. Por exemplo, acrescentar o mesmo SKU duas vezes deve gerar `ValueError`, e um SKU desconhecido deve gerar `UnknownProduct`. Se o fake aceitasse o SKU repetido, um defeito passaria em todos os testes rápidos e só apareceria para o usuário. O contrato só cobre o que escrevi nele. Por isso, quando um defeito escapa por causa de uma diferença, acrescento esse caso ao contrato. O que só o banco tem, como salvar em um arquivo e as restrições, precisa dos seus próprios testes de integração.",
+        "es": "No me fío: lo compruebo con pruebas de contrato. Un contrato es lo que el resto del código espera del almacenamiento: qué métodos existen, qué devuelven y qué errores generan. Escribo esas pruebas una vez y las ejecuto en los dos, con una fixture parametrizada que crea el fake o el almacenamiento real en SQLite. Por ejemplo, añadir el mismo SKU dos veces debe generar `ValueError`, y un SKU desconocido debe generar `UnknownProduct`. Si el fake aceptara el SKU repetido, un defecto pasaría en todas las pruebas rápidas y solo le aparecería al usuario. El contrato solo cubre lo que escribí en él. Por eso, cuando un defecto se escapa por una diferencia, añado ese caso al contrato. Lo que solo tiene la base, como guardar en un archivo y las restricciones, necesita sus propias pruebas de integración."
+      },
+      "rubric": {
+        "en": [
+          "Describes one set of tests that runs on both implementations",
+          "Includes errors in the contract, and not only good results",
+          "Gives a concrete difference and its consequence",
+          "Says what the contract does not cover"
+        ],
+        "pt-BR": [
+          "Descreve um conjunto de testes que roda nas duas implementações",
+          "Inclui os erros no contrato, e não só os bons resultados",
+          "Dá uma diferença concreta e a consequência dela",
+          "Diz o que o contrato não cobre"
+        ],
+        "es": [
+          "Describe un conjunto de pruebas que se ejecuta en las dos implementaciones",
+          "Incluye los errores en el contrato, y no solo los buenos resultados",
+          "Da una diferencia concreta y su consecuencia",
+          "Dice qué no cubre el contrato"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-05",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m05.choosing-the-level",
+        "m05.api-tests"
+      ],
+      "question": {
+        "en": "How do you divide the tests of a new feature between unit and integration tests?",
+        "pt-BR": "Como você divide os testes de uma funcionalidade nova entre unitários e de integração?",
+        "es": "¿Cómo repartes las pruebas de una función nueva entre unitarias y de integración?"
+      },
+      "answer": {
+        "en": "I write down what I am afraid of, and each fear shows its level. Suppose a new API route that removes units. The rule has many cases: 0 units, 1, the whole stock, one unit too many. They run in memory as unit tests, fast and with a failure that points to one line. The route itself has another risk: the translation. Does a refusal become 409 and an unknown product 404? One integration test for each answer is enough, without repeating all the amounts. A third risk is that the change is not saved, and there I use a real database file. So I end with many unit tests and a few integration tests, but the number is a result and not a target. If the rule were trivial and the queries difficult, I would have more integration tests than unit tests.",
+        "pt-BR": "Escrevo do que tenho medo, e cada medo mostra o seu nível. Imagine uma rota nova da API que retira unidades. A regra tem muitos casos: 0 unidades, 1, o estoque inteiro, uma unidade a mais. Eles são executados na memória como testes unitários, rápidos e com uma falha que aponta para uma linha. A rota tem outro risco: a tradução. Uma recusa vira 409 e um produto desconhecido vira 404? Um teste de integração para cada resposta basta, sem repetir todas as quantidades. Um terceiro risco é a mudança não ser salva, e aí uso um arquivo de banco real. Termino com muitos testes unitários e poucos de integração, mas o número é um resultado, e não uma meta. Se a regra fosse trivial e as consultas difíceis, eu teria mais testes de integração do que unitários.",
+        "es": "Escribo qué temo, y cada temor muestra su nivel. Imagina una ruta nueva de la API que retira unidades. La regla tiene muchos casos: 0 unidades, 1, todas las existencias, una unidad de más. Se ejecutan en memoria como pruebas unitarias, rápidas y con un fallo que señala una línea. La ruta tiene otro riesgo: la traducción. ¿Un rechazo se convierte en 409 y un producto desconocido en 404? Basta una prueba de integración para cada respuesta, sin repetir todas las cantidades. Un tercer riesgo es que el cambio no se guarde, y ahí uso un archivo de base real. Termino con muchas pruebas unitarias y pocas de integración, pero el número es un resultado, y no una meta. Si la regla fuera trivial y las consultas difíciles, tendría más pruebas de integración que unitarias."
+      },
+      "rubric": {
+        "en": [
+          "Starts from risks, not from a fixed proportion",
+          "Puts the many cases of the rule at the unit level",
+          "Names a risk that only an integration test can see",
+          "Avoids repeating the same cases at two levels"
+        ],
+        "pt-BR": [
+          "Parte dos riscos, e não de uma proporção fixa",
+          "Põe os muitos casos da regra no nível unitário",
+          "Cita um risco que só um teste de integração consegue ver",
+          "Evita repetir os mesmos casos em dois níveis"
+        ],
+        "es": [
+          "Parte de los riesgos, y no de una proporción fija",
+          "Pone los muchos casos de la regla en el nivel unitario",
+          "Cita un riesgo que solo una prueba de integración puede ver",
+          "Evita repetir los mismos casos en dos niveles"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-06",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m05.reliable-integration",
+        "m05.sqlite-isolation"
+      ],
+      "question": {
+        "en": "What makes an integration test reliable?",
+        "pt-BR": "O que torna um teste de integração confiável?",
+        "es": "¿Qué hace fiable una prueba de integración?"
+      },
+      "answer": {
+        "en": "It is reliable when only a change in the code can change its result. So I look for everything else that could do it. Shared data comes first: each test gets its own database in a temporary folder, with a few known rows, so the order does not matter. Then the clock: I pass a fixed date, because a test that asks for today twice can fail at midnight. Then the network: I replace the call to another computer with a function that I control. Connections must be closed at the end, also when the test fails, or Windows will not let the file be deleted. If a test is still slow, I mark it, so that I can leave it out while I program, but it runs before each delivery. To check all this, I run the tests in reverse order and one of them alone.",
+        "pt-BR": "Ele é confiável quando só uma mudança no código pode mudar o resultado. Então procuro tudo o mais que poderia fazer isso. Os dados compartilhados vêm primeiro: cada teste recebe o seu próprio banco em uma pasta temporária, com poucas linhas conhecidas, e a ordem deixa de importar. Depois o relógio: passo uma data fixa, porque um teste que pergunta a data de hoje duas vezes pode falhar à meia-noite. Depois a rede: troco a chamada a outro computador por uma função que controlo. As conexões precisam ser fechadas no fim, também quando o teste falha, ou o Windows não deixa apagar o arquivo. Se um teste ainda é lento, eu o marco, para deixá-lo de fora enquanto programo, mas ele roda antes de cada entrega. Para conferir tudo isso, executo os testes na ordem inversa e um deles sozinho.",
+        "es": "Es fiable cuando solo un cambio en el código puede cambiar su resultado. Entonces busco todo lo demás que podría hacerlo. Los datos compartidos van primero: cada prueba recibe su propia base en una carpeta temporal, con pocas filas conocidas, y el orden deja de importar. Después el reloj: paso una fecha fija, porque una prueba que pregunta la fecha de hoy dos veces puede fallar a medianoche. Después la red: cambio la llamada a otra computadora por una función que controlo. Las conexiones deben cerrarse al final, también cuando la prueba falla, o Windows no deja borrar el archivo. Si una prueba sigue siendo lenta, la marco, para dejarla fuera mientras programo, pero se ejecuta antes de cada entrega. Para comprobar todo esto, ejecuto las pruebas en orden inverso y una de ellas sola."
+      },
+      "rubric": {
+        "en": [
+          "Names at least two sources of variation: data, clock, network",
+          "Says how to control each one",
+          "Closes resources, also after a failure",
+          "Checks the independence by changing the order or running one alone"
+        ],
+        "pt-BR": [
+          "Cita pelo menos duas fontes de variação: dados, relógio, rede",
+          "Diz como controlar cada uma",
+          "Fecha os recursos, também depois de uma falha",
+          "Confere a independência mudando a ordem ou executando um sozinho"
+        ],
+        "es": [
+          "Cita al menos dos fuentes de variación: datos, reloj, red",
+          "Dice cómo controlar cada una",
+          "Cierra los recursos, también después de un fallo",
+          "Comprueba la independencia cambiando el orden o ejecutando una sola"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-07",
+      "seniority": "mid-level",
+      "difficulty": "hard",
+      "lessons": [
+        "m06.reproducing-a-defect",
+        "m06.reducing-the-case"
+      ],
+      "question": {
+        "en": "A user reports: \"Sometimes the stock is wrong after an import.\" What do you do before you change any code?",
+        "pt-BR": "Um usuário relata: \"Às vezes o estoque fica errado depois de uma importação.\" O que você faz antes de mudar qualquer código?",
+        "es": "Un usuario informa: \"A veces el inventario queda mal después de una importación.\" ¿Qué haces antes de cambiar código?"
+      },
+      "answer": {
+        "en": "I turn the report into steps that fail every time. I ask three things: what went in, with the exact file; what came out, with the number that was wrong; and what should have come out. \"Sometimes\" means that some input is missing from the report, so I compare a file that worked with one that did not. Perhaps only one of them has a repeated SKU, or came from another program. I also read the log of that day. Then I import the real file into a new database. When it fails, I reduce it: I remove half of the rows and run again, until two or three rows remain and each one is necessary. That small case becomes the regression test. If I cannot reproduce it, I say so and add a log record that would help next time. I do not guess a correction.",
+        "pt-BR": "Transformo o relato em passos que falham sempre. Pergunto três coisas: o que entrou, com o arquivo exato; o que saiu, com o número errado; e o que deveria ter saído. \"Às vezes\" significa que falta alguma entrada no relato, então comparo um arquivo que funcionou com um que não funcionou. Talvez só um deles tenha um SKU repetido ou tenha vindo de outro programa. Também leio o log daquele dia. Depois importo o arquivo real em um banco novo. Quando falha, eu o reduzo: tiro metade das linhas e executo de novo, até restarem duas ou três linhas, todas necessárias. Esse caso pequeno vira o teste de regressão. Se não consigo reproduzir, digo isso e acrescento um registro de log que ajudaria da próxima vez. Não adivinho uma correção.",
+        "es": "Convierto el informe en pasos que fallan siempre. Pregunto tres cosas: qué entró, con el archivo exacto; qué salió, con el número equivocado; y qué debería haber salido. \"A veces\" significa que falta alguna entrada en el informe, así que comparo un archivo que funcionó con uno que no. Quizá solo uno de ellos tiene un SKU repetido o vino de otro programa. También leo el log de ese día. Después importo el archivo real en una base nueva. Cuando falla, lo reduzco: quito la mitad de las filas y ejecuto otra vez, hasta que quedan dos o tres filas, todas necesarias. Ese caso pequeño se convierte en la prueba de regresión. Si no puedo reproducirlo, lo digo y añado un registro de log que ayudaría la próxima vez. No adivino una corrección."
+      },
+      "rubric": {
+        "en": [
+          "Asks for the exact input, the result and the expected result",
+          "Treats \"sometimes\" as a missing input and looks for the difference",
+          "Reduces the case until each part is necessary",
+          "Says what to do when the defect cannot be reproduced"
+        ],
+        "pt-BR": [
+          "Pede a entrada exata, o resultado e o resultado esperado",
+          "Trata o \"às vezes\" como uma entrada que falta e procura a diferença",
+          "Reduz o caso até que cada parte seja necessária",
+          "Diz o que fazer quando o defeito não se reproduz"
+        ],
+        "es": [
+          "Pide la entrada exacta, el resultado y el resultado esperado",
+          "Trata el \"a veces\" como una entrada que falta y busca la diferencia",
+          "Reduce el caso hasta que cada parte sea necesaria",
+          "Dice qué hacer cuando el defecto no se puede reproducir"
+        ]
+      }
+    },
+    {
+      "id": "question-mid-08",
+      "seniority": "mid-level",
+      "difficulty": "easy",
+      "lessons": [
+        "m06.logs-and-captured-output"
+      ],
+      "question": {
+        "en": "Should tests check log messages?",
+        "pt-BR": "Os testes devem conferir mensagens de log?",
+        "es": "¿Deben las pruebas comprobar los mensajes de log?"
+      },
+      "answer": {
+        "en": "Only some of them. Most records are notes for the person who investigates, and a test of their text would fail with each change of wording. I test a record when somebody depends on it, above all when it is the only sign of a problem. In our alert service, `notify` returns an empty list when there is nothing to send, and also when the mail server refuses the message. Only the log shows the difference, and the team watches it. So I test that a failed delivery writes a record of level `ERROR` with the SKU. I use `caplog`, and check the level and the important part, not the complete sentence. I also check that a normal day writes no error, because an alarm that always rings is ignored. If many tests need the log to know what happened, perhaps the function should return more information.",
+        "pt-BR": "Só algumas. A maioria dos registros são anotações para quem investiga, e um teste do texto deles falharia a cada mudança de redação. Testo um registro quando alguém depende dele, sobretudo quando é o único sinal de um problema. No nosso serviço de alertas, `notify` devolve uma lista vazia quando não há nada para enviar e também quando o servidor de e-mail recusa a mensagem. Só o log mostra a diferença, e a equipe o acompanha. Então testo que uma entrega que falhou escreve um registro de nível `ERROR` com o SKU. Uso `caplog` e confiro o nível e a parte importante, não a frase completa. Também confiro que um dia normal não escreve erro, porque um alarme que sempre toca é ignorado. Se muitos testes precisam do log para saber o que houve, talvez a função deva devolver mais informação.",
+        "es": "Solo algunos. La mayoría de los registros son notas para quien investiga, y una prueba de su texto fallaría con cada cambio de redacción. Pruebo un registro cuando alguien depende de él, sobre todo cuando es la única señal de un problema. En nuestro servicio de alertas, `notify` devuelve una lista vacía cuando no hay nada que enviar y también cuando el servidor de correo rechaza el mensaje. Solo el log muestra la diferencia, y el equipo lo vigila. Entonces pruebo que una entrega fallida escribe un registro de nivel `ERROR` con el SKU. Uso `caplog` y compruebo el nivel y la parte importante, no la frase completa. También compruebo que un día normal no escribe errores, porque una alarma que siempre suena se ignora. Si muchas pruebas necesitan el log para saber qué pasó, quizá la función debería devolver más información."
+      },
+      "rubric": {
+        "en": [
+          "Tests only the records on which somebody depends",
+          "Gives a case in which the log is the only sign",
+          "Checks the level and the important part, not the whole sentence",
+          "Names the cost of testing every message"
+        ],
+        "pt-BR": [
+          "Testa só os registros dos quais alguém depende",
+          "Dá um caso em que o log é o único sinal",
+          "Confere o nível e a parte importante, não a frase inteira",
+          "Cita o custo de testar todas as mensagens"
+        ],
+        "es": [
+          "Prueba solo los registros de los que alguien depende",
+          "Da un caso en que el log es la única señal",
+          "Comprueba el nivel y la parte importante, no la frase entera",
+          "Cita el coste de probar todos los mensajes"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-01",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m07.line-and-branch-coverage",
+        "m07.what-coverage-misses"
+      ],
+      "question": {
+        "en": "Your manager wants to block every change with less than 90% coverage. What do you answer?",
+        "pt-BR": "Quem gerencia a equipe quer bloquear toda mudança com menos de 90% de cobertura. O que você responde?",
+        "es": "Quien dirige el equipo quiere bloquear todo cambio con menos del 90% de cobertura. ¿Qué respondes?"
+      },
+      "answer": {
+        "en": "I would first ask which problem we want to solve, probably defects that reach the users. Coverage helps in one direction: a line that no test ran is certainly not protected. The opposite is not true. I can show it with a small example: a test that calls `days_left(cable, 5)` and checks nothing gives full coverage, and still passes if the result is wrong. With a fixed limit, people under pressure write exactly such tests. So I would propose something else. Show the coverage of the changed lines in each review, and ask for a reason when an important branch is missing. For the rules that cost money when they fail, plant some defects each month and see which survive. If the manager still wants a number, I would accept a rule that coverage does not fall, and review after three months whether fewer defects escaped.",
+        "pt-BR": "Primeiro perguntaria qual problema queremos resolver, provavelmente defeitos que chegam aos usuários. A cobertura ajuda em uma direção: uma linha que nenhum teste executou com certeza não está protegida. O contrário não vale. Posso mostrar com um exemplo pequeno: um teste que chama `days_left(cable, 5)` e não confere nada dá cobertura total e continua passando se o resultado estiver errado. Com um limite fixo, pessoas sob pressão escrevem exatamente testes assim. Então eu proporia outra coisa. Mostrar a cobertura das linhas mudadas em cada revisão e pedir um motivo quando falta um ramo importante. Nas regras que custam dinheiro quando falham, plantar alguns defeitos por mês e ver quais sobrevivem. Se ainda quiserem um número, eu aceitaria a regra de que a cobertura não cai, e avaliaria depois de três meses se menos defeitos escaparam.",
+        "es": "Primero preguntaría qué problema queremos resolver, probablemente defectos que llegan a los usuarios. La cobertura ayuda en una dirección: una línea que ninguna prueba ejecutó seguro que no está protegida. Lo contrario no es cierto. Puedo mostrarlo con un ejemplo pequeño: una prueba que llama a `days_left(cable, 5)` y no comprueba nada da cobertura total y sigue pasando si el resultado está mal. Con un límite fijo, la gente bajo presión escribe justo pruebas así. Entonces propondría otra cosa. Mostrar la cobertura de las líneas cambiadas en cada revisión y pedir un motivo cuando falta una rama importante. En las reglas que cuestan dinero cuando fallan, plantar algunos defectos al mes y ver cuáles sobreviven. Si aún quieren un número, aceptaría la regla de que la cobertura no baje, y evaluaría después de tres meses si se escaparon menos defectos."
+      },
+      "rubric": {
+        "en": [
+          "Asks about the aim behind the number",
+          "Explains what low and high coverage do and do not prove",
+          "Predicts how a fixed limit changes what people do",
+          "Offers an alternative that can be measured"
+        ],
+        "pt-BR": [
+          "Pergunta pelo objetivo por trás do número",
+          "Explica o que cobertura baixa e alta provam e não provam",
+          "Prevê como um limite fixo muda o que as pessoas fazem",
+          "Oferece uma alternativa que se possa medir"
+        ],
+        "es": [
+          "Pregunta por el objetivo detrás del número",
+          "Explica qué demuestran y qué no una cobertura baja y una alta",
+          "Prevé cómo un límite fijo cambia lo que hace la gente",
+          "Ofrece una alternativa que se pueda medir"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-02",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m07.flaky-tests"
+      ],
+      "question": {
+        "en": "In your new team, people run the CI again until it is green. How do you change this?",
+        "pt-BR": "Na sua equipe nova, as pessoas executam o CI de novo até ficar verde. Como você muda isso?",
+        "es": "En tu equipo nuevo, la gente ejecuta la CI otra vez hasta que queda en verde. ¿Cómo cambias esto?"
+      },
+      "answer": {
+        "en": "The habit exists because it works in the short term, so I would make the cost visible before I ask for discipline. For two weeks we write down each failure that disappeared with a new run: which test, which message. Usually a few tests cause most of them. I would take the worst one and find its cause together with the team: clock, chance, order of a set, shared state, short timeout. For example, if the message shows two dates, we pass a fixed date and look for a failure that repeats. Sometimes the cause is a real defect in the program, and that example convinces people more than any rule. A test that we cannot repair this week leaves the required run, with an owner and a date, so that red means something again. Then the agreement is simple: a new run is allowed, but only with a record of the cause or a task to find it.",
+        "pt-BR": "O hábito existe porque funciona no curto prazo, então eu mostraria o custo antes de pedir disciplina. Durante duas semanas, anotamos cada falha que sumiu com uma nova execução: qual teste, qual mensagem. Em geral, poucos testes causam a maioria. Eu pegaria o pior e procuraria a causa junto com a equipe: relógio, acaso, ordem de um conjunto, estado compartilhado, tempo limite curto. Por exemplo, se a mensagem mostra duas datas, passamos uma data fixa e buscamos uma falha que se repita. Às vezes a causa é um defeito real do programa, e esse exemplo convence mais do que qualquer regra. Um teste que não conseguimos consertar nesta semana sai da execução obrigatória, com responsável e data, para que o vermelho volte a significar algo. Aí o acordo é simples: executar de novo pode, mas só com o registro da causa ou uma tarefa para encontrá-la.",
+        "es": "El hábito existe porque funciona a corto plazo, así que mostraría el coste antes de pedir disciplina. Durante dos semanas, anotamos cada fallo que desapareció con otra ejecución: qué prueba, qué mensaje. En general, unas pocas pruebas causan la mayoría. Tomaría la peor y buscaría la causa junto con el equipo: reloj, azar, orden de un conjunto, estado compartido, tiempo límite corto. Por ejemplo, si el mensaje muestra dos fechas, pasamos una fecha fija y buscamos un fallo que se repita. A veces la causa es un defecto real del programa, y ese ejemplo convence más que cualquier regla. Una prueba que no podemos arreglar esta semana sale de la ejecución obligatoria, con responsable y fecha, para que el rojo vuelva a significar algo. Entonces el acuerdo es simple: ejecutar otra vez se permite, pero solo con el registro de la causa o una tarea para encontrarla."
+      },
+      "rubric": {
+        "en": [
+          "Collects evidence of which tests are unstable",
+          "Looks for the cause of each one, with an example of how to confirm it",
+          "Considers that the program itself may have the defect",
+          "Deals with the habit of the team, and not only with the tests"
+        ],
+        "pt-BR": [
+          "Reúne evidência de quais testes são instáveis",
+          "Procura a causa de cada um, com um exemplo de como confirmá-la",
+          "Considera que o defeito pode estar no próprio programa",
+          "Trata do hábito da equipe, e não só dos testes"
+        ],
+        "es": [
+          "Reúne evidencia de qué pruebas son inestables",
+          "Busca la causa de cada una, con un ejemplo de cómo confirmarla",
+          "Considera que el defecto puede estar en el propio programa",
+          "Trata el hábito del equipo, y no solo las pruebas"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-03",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m07.suite-health",
+        "m07.planted-defects"
+      ],
+      "question": {
+        "en": "You inherit a suite of 800 green tests. How do you find out whether it is good?",
+        "pt-BR": "Você herda uma suíte de 800 testes verdes. Como descobre se ela é boa?",
+        "es": "Heredas una suite de 800 pruebas en verde. ¿Cómo averiguas si es buena?"
+      },
+      "answer": {
+        "en": "The number 800 says little, so I ask three questions and answer each with something that I ran. First, what does it catch? I choose the five most important rules, plant one or two small defects in each, such as `<` in place of `<=`, and count the survivors. I also read the last ten defects that reached the users and ask why no test saw them. Second, what does it cost? I measure the slowest tests, and look at the last changes: if one rule changed and 30 tests had to change, that is a cost. Third, do people trust it? I run it in reverse order, and look at how often the CI failed without a defect. The result is not a grade. It is a short list of decisions, for example: strengthen the discount rules, join the repeated tests of the importer, and repair two unstable tests first.",
+        "pt-BR": "O número 800 diz pouco, então faço três perguntas e respondo a cada uma com algo que executei. Primeiro, o que ela encontra? Escolho as cinco regras mais importantes, planto um ou dois defeitos pequenos em cada uma, como `<` no lugar de `<=`, e conto os sobreviventes. Também leio os últimos dez defeitos que chegaram aos usuários e pergunto por que nenhum teste os viu. Segundo, quanto ela custa? Meço os testes mais lentos e olho as últimas mudanças: se uma regra mudou e 30 testes tiveram de mudar, isso é um custo. Terceiro, as pessoas confiam nela? Executo na ordem inversa e vejo quantas vezes o CI falhou sem defeito. O resultado não é uma nota. É uma lista curta de decisões, por exemplo: reforçar as regras de desconto, juntar os testes repetidos do importador e consertar primeiro dois testes instáveis.",
+        "es": "El número 800 dice poco, así que hago tres preguntas y respondo a cada una con algo que ejecuté. Primero, ¿qué detecta? Elijo las cinco reglas más importantes, planto uno o dos defectos pequeños en cada una, como `<` en lugar de `<=`, y cuento los supervivientes. También leo los últimos diez defectos que llegaron a los usuarios y pregunto por qué ninguna prueba los vio. Segundo, ¿cuánto cuesta? Mido las pruebas más lentas y miro los últimos cambios: si cambió una regla y tuvieron que cambiar 30 pruebas, eso es un coste. Tercero, ¿la gente se fía? La ejecuto en orden inverso y miro cuántas veces falló la CI sin un defecto. El resultado no es una nota. Es una lista corta de decisiones, por ejemplo: reforzar las reglas de descuento, juntar las pruebas repetidas del importador y arreglar primero dos pruebas inestables."
+      },
+      "rubric": {
+        "en": [
+          "Measures which defects the suite catches, planted or real",
+          "Looks at the cost in time and in maintenance",
+          "Looks at the trust: order, unstable tests, failures without a defect",
+          "Ends with decisions, and not with one number"
+        ],
+        "pt-BR": [
+          "Mede quais defeitos a suíte encontra, plantados ou reais",
+          "Olha o custo em tempo e em manutenção",
+          "Olha a confiança: ordem, testes instáveis, falhas sem defeito",
+          "Termina com decisões, e não com um só número"
+        ],
+        "es": [
+          "Mide qué defectos detecta la suite, plantados o reales",
+          "Mira el coste en tiempo y en mantenimiento",
+          "Mira la confianza: orden, pruebas inestables, fallos sin defecto",
+          "Termina con decisiones, y no con un solo número"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-04",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m08.legacy-code",
+        "m08.refactoring-with-tests"
+      ],
+      "question": {
+        "en": "You must change a function of 300 lines that has no tests, and nobody remembers why it works that way. How do you proceed?",
+        "pt-BR": "Você precisa mudar uma função de 300 linhas que não tem testes, e ninguém lembra por que ela funciona assim. Como você procede?",
+        "es": "Debes cambiar una función de 300 líneas que no tiene pruebas, y nadie recuerda por qué funciona así. ¿Cómo procedes?"
+      },
+      "answer": {
+        "en": "I do not begin by cleaning it. First I ask what exactly must change, so that I protect that part and not all 300 lines. Then I record what the function does today, with characterization tests: I call it with an input, compare with something absurd such as `\"?\"`, and copy the real answer to the test. I choose the inputs by reading each `if`, and branch coverage shows me the ways that are missing. If the function writes to a database or sends mail, I first look for the smallest change that lets me pass those in. Some answers will look wrong. I write them down and ask, but I do not correct them in the same step, because somebody may depend on them. With the tests green, I make small changes to the structure, run them after each one, and only then add the new behavior, in its own commit with its own test.",
+        "pt-BR": "Não começo limpando a função. Primeiro pergunto o que exatamente precisa mudar, para proteger essa parte e não as 300 linhas. Depois registro o que ela faz hoje, com testes de caracterização: chamo com uma entrada, comparo com algo absurdo, como `\"?\"`, e copio a resposta real para o teste. Escolho as entradas lendo cada `if`, e a cobertura de ramos me mostra os caminhos que faltam. Se a função grava em um banco ou envia e-mail, procuro antes a menor mudança que me deixe passar isso como parâmetro. Algumas respostas vão parecer erradas. Anoto e pergunto, mas não corrijo no mesmo passo, porque alguém pode depender delas. Com os testes verdes, faço mudanças pequenas na estrutura, executo-os depois de cada uma e só então acrescento o comportamento novo, em um commit próprio, com um teste próprio.",
+        "es": "No empiezo por limpiarla. Primero pregunto qué debe cambiar exactamente, para proteger esa parte y no las 300 líneas. Después registro lo que hace hoy, con pruebas de caracterización: la llamo con una entrada, comparo con algo absurdo, como `\"?\"`, y copio la respuesta real en la prueba. Elijo las entradas leyendo cada `if`, y la cobertura de ramas me muestra los caminos que faltan. Si la función escribe en una base o envía correo, busco antes el menor cambio que me permita pasar eso como parámetro. Algunas respuestas parecerán equivocadas. Las anoto y pregunto, pero no las corrijo en el mismo paso, porque alguien puede depender de ellas. Con las pruebas en verde, hago cambios pequeños en la estructura, las ejecuto después de cada uno y solo entonces añado el comportamiento nuevo, en su propio commit, con su propia prueba."
+      },
+      "rubric": {
+        "en": [
+          "Limits the protection to the part that will change",
+          "Records the current behavior before any change",
+          "Does not correct strange behavior silently",
+          "Separates the change of structure from the new behavior"
+        ],
+        "pt-BR": [
+          "Limita a proteção à parte que vai mudar",
+          "Registra o comportamento atual antes de qualquer mudança",
+          "Não corrige em silêncio um comportamento estranho",
+          "Separa a mudança de estrutura do comportamento novo"
+        ],
+        "es": [
+          "Limita la protección a la parte que cambiará",
+          "Registra el comportamiento actual antes de cualquier cambio",
+          "No corrige en silencio un comportamiento extraño",
+          "Separa el cambio de estructura del comportamiento nuevo"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-05",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m08.risk-based-strategy"
+      ],
+      "question": {
+        "en": "A product has no automated tests and goes live in two weeks. Where do you start?",
+        "pt-BR": "Um produto não tem testes automatizados e entra em uso em duas semanas. Por onde você começa?",
+        "es": "Un producto no tiene pruebas automatizadas y entra en uso en dos semanas. ¿Por dónde empiezas?"
+      },
+      "answer": {
+        "en": "I start with one hour with the people who know the product, and not with the code. Together we list what may go wrong, and give each line two values, high, medium or low: the impact, and the likelihood, with a fact behind it. For a shop, \"an order is charged twice\" has high impact, and the payment code changed last week. \"The help page has an old logo\" can wait. For the first five lines, I choose the cheapest test that would see the problem: a unit test for a calculation, an integration test for data that must be saved. I also want one test that goes through the most important path from start to end, and the suite running in CI from the first day. What we leave out is written down with a reason, so that the decision belongs to the team. I would not promise a coverage number in two weeks.",
+        "pt-BR": "Começo com uma hora com as pessoas que conhecem o produto, e não com o código. Juntos, listamos o que pode dar errado e damos a cada linha dois valores, alto, médio ou baixo: o impacto e a probabilidade, com um fato por trás. Em uma loja, \"um pedido é cobrado duas vezes\" tem impacto alto, e o código do pagamento mudou na semana passada. \"A página de ajuda tem um logotipo antigo\" pode esperar. Para as cinco primeiras linhas, escolho o teste mais barato que veria o problema: um unitário para um cálculo, um de integração para dados que precisam ser salvos. Também quero um teste que percorra o caminho mais importante do início ao fim, e a suíte no CI desde o primeiro dia. O que fica de fora é escrito com um motivo, para que a decisão seja da equipe. Eu não prometeria um número de cobertura em duas semanas.",
+        "es": "Empiezo con una hora con las personas que conocen el producto, y no con el código. Juntos hacemos una lista de lo que puede salir mal y damos a cada línea dos valores, alto, medio o bajo: el impacto y la probabilidad, con un hecho detrás. En una tienda, \"un pedido se cobra dos veces\" tiene un impacto alto, y el código del pago cambió la semana pasada. \"La página de ayuda tiene un logotipo antiguo\" puede esperar. Para las cinco primeras líneas, elijo la prueba más barata que vería el problema: una unitaria para un cálculo, una de integración para datos que deben guardarse. También quiero una prueba que recorra el camino más importante de principio a fin, y la suite en la CI desde el primer día. Lo que queda fuera se escribe con un motivo, para que la decisión sea del equipo. No prometería un número de cobertura en dos semanas."
+      },
+      "rubric": {
+        "en": [
+          "Orders the work by impact and likelihood, based on facts",
+          "Includes the people who know the business",
+          "Chooses the level of each test by its risk",
+          "Writes down what stays out, and why"
+        ],
+        "pt-BR": [
+          "Ordena o trabalho por impacto e probabilidade, com base em fatos",
+          "Inclui as pessoas que conhecem o negócio",
+          "Escolhe o nível de cada teste pelo risco",
+          "Escreve o que fica de fora, e por quê"
+        ],
+        "es": [
+          "Ordena el trabajo por impacto y probabilidad, con base en hechos",
+          "Incluye a las personas que conocen el negocio",
+          "Elige el nivel de cada prueba por su riesgo",
+          "Escribe lo que queda fuera, y por qué"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-06",
+      "seniority": "senior",
+      "difficulty": "easy",
+      "lessons": [
+        "m08.tdd-cycle"
+      ],
+      "question": {
+        "en": "Do you use test-driven development? When does it help, and when does it not?",
+        "pt-BR": "Você usa desenvolvimento guiado por testes? Quando ele ajuda e quando não ajuda?",
+        "es": "¿Usas el desarrollo guiado por pruebas? ¿Cuándo ayuda y cuándo no?"
+      },
+      "answer": {
+        "en": "I use it when I can state the next result before I write the code. A discount rule is ideal: 9 units give 0 percent, 10 give 5. I write one case, see it fail for the reason that I expect, write the simplest code, and clean up while the tests are green. It helps me in two ways. The red step proves that the test can fail, and small steps show me a missing case early, such as what happens at exactly 50 units. It also works well for a defect, because the test comes from the report. It helps less when I am exploring, for example with a library that I do not know. Then I try things in a small script, throw it away, and start again with a test. I do not demand it from everybody. What I ask is that each change arrives with a test that somebody saw fail.",
+        "pt-BR": "Uso quando consigo dizer o próximo resultado antes de escrever o código. Uma regra de desconto é ideal: 9 unidades dão 0 por cento, 10 dão 5. Escrevo um caso, vejo-o falhar pelo motivo que espero, escrevo o código mais simples e arrumo enquanto os testes estão verdes. Isso me ajuda de duas formas. O passo vermelho prova que o teste consegue falhar, e os passos pequenos mostram cedo um caso que falta, como o que acontece com exatamente 50 unidades. Também funciona bem para um defeito, porque o teste vem do relato. Ajuda menos quando estou explorando, por exemplo com uma biblioteca que não conheço. Aí experimento em um script pequeno, jogo fora e recomeço com um teste. Não exijo isso de todos. O que peço é que cada mudança chegue com um teste que alguém viu falhar.",
+        "es": "Lo uso cuando puedo decir el próximo resultado antes de escribir el código. Una regla de descuento es ideal: 9 unidades dan 0 por ciento, 10 dan 5. Escribo un caso, lo veo fallar por el motivo que espero, escribo el código más simple y ordeno mientras las pruebas están en verde. Me ayuda de dos formas. El paso rojo demuestra que la prueba puede fallar, y los pasos pequeños muestran pronto un caso que falta, como lo que ocurre con exactamente 50 unidades. También funciona bien para un defecto, porque la prueba viene del informe. Ayuda menos cuando estoy explorando, por ejemplo con una biblioteca que no conozco. Entonces experimento en un script pequeño, lo tiro y empiezo de nuevo con una prueba. No se lo exijo a todos. Lo que pido es que cada cambio llegue con una prueba que alguien vio fallar."
+      },
+      "rubric": {
+        "en": [
+          "Describes the three steps and the purpose of the red one",
+          "Gives a situation in which it helps",
+          "Gives a situation in which it helps less, and what to do then",
+          "Shows judgement instead of a fixed rule for everybody"
+        ],
+        "pt-BR": [
+          "Descreve os três passos e a finalidade do vermelho",
+          "Dá uma situação em que ele ajuda",
+          "Dá uma situação em que ele ajuda menos, e o que fazer então",
+          "Mostra critério, em vez de uma regra fixa para todos"
+        ],
+        "es": [
+          "Describe los tres pasos y la finalidad del rojo",
+          "Da una situación en que ayuda",
+          "Da una situación en que ayuda menos, y qué hacer entonces",
+          "Muestra criterio, en lugar de una regla fija para todos"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-07",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m08.suite-in-ci",
+        "m05.reliable-integration"
+      ],
+      "question": {
+        "en": "What do you run for each pull request, and what do you run less often?",
+        "pt-BR": "O que você executa em cada pull request e o que executa com menos frequência?",
+        "es": "¿Qué ejecutas en cada pull request y qué ejecutas con menos frecuencia?"
+      },
+      "answer": {
+        "en": "For each pull request I run what can say \"do not merge this\" quickly and reliably: the unit tests, the integration tests with a local database, and the systems that we support. I order them so that the fast ones come first, and I want an answer in about ten minutes, because people stop waiting after that. Everything in this run must be repeatable. A test that calls a service on the internet does not belong here, because its failure says nothing about the change. Less often, for example each night, I run what is slow or depends on others: planted defects made by a tool, the suite in reverse order, a real call to the supplier. For those runs somebody must read the result, or they are useless. If a nightly run finds a defect twice in the same area, I look for a faster test that can find it in the pull request.",
+        "pt-BR": "Em cada pull request executo o que pode dizer \"não junte isto\" com rapidez e confiança: os testes unitários, os de integração com um banco local e os sistemas que atendemos. Coloco os rápidos primeiro e quero uma resposta em cerca de dez minutos, porque depois disso as pessoas param de esperar. Tudo nessa execução precisa ser repetível. Um teste que chama um serviço na internet não cabe aqui, porque a falha dele não diz nada sobre a mudança. Com menos frequência, por exemplo a cada noite, executo o que é lento ou depende de outros: defeitos plantados por uma ferramenta, a suíte na ordem inversa, uma chamada real ao fornecedor. Alguém precisa ler o resultado dessas execuções, ou elas não servem para nada. Se uma execução noturna encontra dois defeitos na mesma área, procuro um teste mais rápido que os encontre no pull request.",
+        "es": "En cada pull request ejecuto lo que puede decir \"no unas esto\" con rapidez y fiabilidad: las pruebas unitarias, las de integración con una base local y los sistemas que atendemos. Pongo primero las rápidas y quiero una respuesta en unos diez minutos, porque después la gente deja de esperar. Todo en esa ejecución debe ser repetible. Una prueba que llama a un servicio en internet no cabe aquí, porque su fallo no dice nada sobre el cambio. Con menos frecuencia, por ejemplo cada noche, ejecuto lo que es lento o depende de otros: defectos plantados por una herramienta, la suite en orden inverso, una llamada real al proveedor. Alguien debe leer el resultado de esas ejecuciones, o no sirven para nada. Si una ejecución nocturna detecta dos defectos en la misma área, busco una prueba más rápida que los detecte en el pull request."
+      },
+      "rubric": {
+        "en": [
+          "Gives a criterion: fast, reliable and about the change",
+          "Keeps out of the required run what depends on other systems",
+          "Gives examples for the less frequent run and says who reads the result",
+          "Considers the time that people wait"
+        ],
+        "pt-BR": [
+          "Dá um critério: rápido, confiável e ligado à mudança",
+          "Deixa fora da execução obrigatória o que depende de outros sistemas",
+          "Dá exemplos para a execução menos frequente e diz quem lê o resultado",
+          "Considera o tempo que as pessoas esperam"
+        ],
+        "es": [
+          "Da un criterio: rápido, fiable y ligado al cambio",
+          "Deja fuera de la ejecución obligatoria lo que depende de otros sistemas",
+          "Da ejemplos para la ejecución menos frecuente y dice quién lee el resultado",
+          "Considera el tiempo que la gente espera"
+        ]
+      }
+    },
+    {
+      "id": "question-senior-08",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m08.test-maintenance"
+      ],
+      "question": {
+        "en": "When do you delete a test, and how do you defend that decision?",
+        "pt-BR": "Quando você exclui um teste, e como defende essa decisão?",
+        "es": "¿Cuándo eliminas una prueba, y cómo defiendes esa decisión?"
+      },
+      "answer": {
+        "en": "I delete a test in two cases: the rule that it checks no longer exists, or another test finds every defect that it finds. A red test is not a reason. If the rule changed on purpose, I update the test, and if I do not know why it fails, I investigate first. For example, a suite had one test that received 5 units and another that received 6. Both are the same kind of input, so I kept the clearer one. A test with 1 unit would stay, because it is a boundary. To defend the decision, I name the rule and the test that still protects it. I plant a few defects before and after, and show that the same ones are caught. This is evidence only for those defects, so I read the rule as well. The reason goes in the commit message, where the next person will look for it.",
+        "pt-BR": "Excluo um teste em dois casos: a regra que ele confere não existe mais, ou outro teste encontra todos os defeitos que ele encontra. Um teste vermelho não é motivo. Se a regra mudou de propósito, atualizo o teste, e se não sei por que ele falha, investigo primeiro. Por exemplo, uma suíte tinha um teste que recebia 5 unidades e outro que recebia 6. É o mesmo tipo de entrada, então fiquei com o mais claro. Um teste com 1 unidade ficaria, porque é um limite. Para defender a decisão, digo qual é a regra e qual teste ainda a protege. Planto alguns defeitos antes e depois e mostro que os mesmos são encontrados. Isso só é evidência para aqueles defeitos, então leio a regra também. O motivo vai na mensagem do commit, onde a próxima pessoa vai procurá-lo.",
+        "es": "Elimino una prueba en dos casos: la regla que comprueba ya no existe, u otra prueba detecta todos los defectos que ella detecta. Una prueba en rojo no es un motivo. Si la regla cambió a propósito, actualizo la prueba, y si no sé por qué falla, investigo primero. Por ejemplo, una suite tenía una prueba que recibía 5 unidades y otra que recibía 6. Es el mismo tipo de entrada, así que conservé la más clara. Una prueba con 1 unidad se quedaría, porque es un límite. Para defender la decisión, digo cuál es la regla y qué prueba todavía la protege. Planto algunos defectos antes y después y muestro que se detectan los mismos. Eso solo es evidencia para esos defectos, así que leo también la regla. El motivo va en el mensaje del commit, donde la próxima persona lo buscará."
+      },
+      "rubric": {
+        "en": [
+          "Names valid reasons: the rule is gone, or the protection is repeated",
+          "Refuses to delete a test only because it is red",
+          "Shows evidence that the protection remains, and its limit",
+          "Records the reason for the next person"
+        ],
+        "pt-BR": [
+          "Cita motivos válidos: a regra acabou ou a proteção é repetida",
+          "Recusa excluir um teste só porque está vermelho",
+          "Mostra evidência de que a proteção continua, e o limite dela",
+          "Registra o motivo para a próxima pessoa"
+        ],
+        "es": [
+          "Cita motivos válidos: la regla ya no existe o la protección se repite",
+          "Rechaza eliminar una prueba solo porque está en rojo",
+          "Muestra evidencia de que la protección sigue, y su límite",
+          "Registra el motivo para la próxima persona"
+        ]
+      }
+    }
+  ]
+}

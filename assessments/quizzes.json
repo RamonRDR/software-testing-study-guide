@@ -1,0 +1,1602 @@
+{
+  "schemaVersion": 1,
+  "quizzes": [
+    {
+      "id": "quiz-junior-01",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m00.why-test"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "Six tests check `remove`, and all of them pass. What does this result prove?",
+        "pt-BR": "Seis testes conferem `remove`, e todos passam. O que esse resultado prova?",
+        "es": "Seis pruebas comprueban `remove`, y todas pasan. ¿Qué demuestra ese resultado?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The function has no defect in the rules that its documentation describes",
+            "pt-BR": "A função não tem defeito nas regras que a documentação dela descreve",
+            "es": "La función no tiene defectos en las reglas que describe su documentación"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The function gives the expected result in the six cases that were run",
+            "pt-BR": "A função dá o resultado esperado nos seis casos que foram executados",
+            "es": "La función da el resultado esperado en los seis casos que se ejecutaron"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The tests ran every line of the function at least once",
+            "pt-BR": "Os testes executaram cada linha da função pelo menos uma vez",
+            "es": "Las pruebas ejecutaron cada línea de la función al menos una vez"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The next change to the function will not break these six cases",
+            "pt-BR": "A próxima mudança na função não vai quebrar esses seis casos",
+            "es": "El próximo cambio en la función no romperá esos seis casos"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "A test proves something only about the case that it runs. Other values may still show a defect, so six green tests do not prove that `remove` is free of defects. Nor do they say how much of the code ran, because the summary shows only which tests passed.",
+        "pt-BR": "Um teste só prova algo sobre o caso que ele executa. Outros valores ainda podem revelar um defeito, então seis testes verdes não provam que `remove` está livre de defeitos. Eles também não dizem quanto do código foi executado, porque o resumo mostra só quais testes passaram.",
+        "es": "Una prueba solo demuestra algo sobre el caso que ejecuta. Otros valores todavía pueden revelar un defecto, así que seis pruebas en verde no demuestran que `remove` esté libre de defectos. Tampoco dicen cuánto código se ejecutó, porque el resumen solo muestra qué pruebas pasaron."
+      }
+    },
+    {
+      "id": "quiz-junior-02",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m00.watching-a-test-fail",
+        "m01.assert-and-introspection"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "This test passes. Which sentence about it is true?",
+        "pt-BR": "Este teste passa. Qual frase sobre ele é verdadeira?",
+        "es": "Esta prueba pasa. ¿Qué frase sobre ella es verdadera?"
+      },
+      "code": "from stockroom.rules import Product, remove\n\n\ndef test_remove_takes_units():\n    cable = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\n    assert remove(cable, 3)",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It would fail if `remove` took 4 units instead of 3",
+            "pt-BR": "Ele falharia se `remove` retirasse 4 unidades em vez de 3",
+            "es": "Fallaría si `remove` retirara 4 unidades en lugar de 3"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It would fail if `remove` returned a product with 0 units",
+            "pt-BR": "Ele falharia se `remove` devolvesse um produto com 0 unidades",
+            "es": "Fallaría si `remove` devolviera un producto con 0 unidades"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It would show 6 and 7 in the report if one unit too many left",
+            "pt-BR": "Ele mostraria 6 e 7 no relatório se saísse uma unidade a mais",
+            "es": "Mostraría 6 y 7 en el informe si saliera una unidad de más"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It would still pass if `remove` returned the product unchanged",
+            "pt-BR": "Ele ainda passaria se `remove` devolvesse o produto sem mudança",
+            "es": "Seguiría pasando si `remove` devolviera el producto sin cambios"
+          }
+        }
+      ],
+      "answer": "d",
+      "explanation": {
+        "en": "`remove` returns a `Product`, and any `Product` counts as true in an `assert`. The test never looks at the quantity, so it also accepts 6 units, 0 units or no change at all. The expected value is missing: `assert remove(cable, 3).quantity == 7`.",
+        "pt-BR": "`remove` devolve um `Product`, e qualquer `Product` conta como verdadeiro em um `assert`. O teste nunca olha a quantidade, então também aceita 6 unidades, 0 unidades ou nenhuma mudança. Falta o valor esperado: `assert remove(cable, 3).quantity == 7`.",
+        "es": "`remove` devuelve un `Product`, y cualquier `Product` cuenta como verdadero en un `assert`. La prueba nunca mira la cantidad, así que también acepta 6 unidades, 0 unidades o ningún cambio. Falta el valor esperado: `assert remove(cable, 3).quantity == 7`."
+      },
+      "check": {
+        "code": "import re\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nCODE = \"\"\"from stockroom.rules import Product\n\n\ndef remove(product, amount):\n    return product  # The defect: nothing is taken.\n\n\ndef test_remove_takes_units():\n    cable = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\n    assert remove(cable, 3)\n\"\"\"\n\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder).resolve() / \"test_stock.py\"\n    path.write_text(CODE, encoding=\"utf-8\")\n    result = subprocess.run(\n        [sys.executable, \"-m\", \"pytest\", \"-q\", \"--tb=no\", \"-p\", \"no:cacheprovider\",\n         \"-c\", \"pyproject.toml\", \"--rootdir\", str(path.parent), str(path)],\n        capture_output=True, text=True, encoding=\"utf-8\")\nprint(result.returncode)",
+        "output": "0"
+      }
+    },
+    {
+      "id": "quiz-junior-03",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m00.the-stockroom-project"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "What does this code print?",
+        "pt-BR": "O que este código imprime?",
+        "es": "¿Qué imprime este código?"
+      },
+      "code": "from stockroom.rules import Product, receive, remove\n\ncable = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\nremove(cable, 3)\nreceive(cable, 5)\nprint(cable.quantity)",
+      "answer": "10",
+      "explanation": {
+        "en": "`remove` and `receive` are pure functions of the rules: they return a new product and never change the one they receive. Nobody kept the two results, so `cable` still has 10 units. The answer 12 would be right for a `Stock`, which changes in place.",
+        "pt-BR": "`remove` e `receive` são funções puras das regras: devolvem um produto novo e nunca mudam o que recebem. Ninguém guardou os dois resultados, então `cable` continua com 10 unidades. A resposta 12 estaria certa para um `Stock`, que muda no próprio lugar.",
+        "es": "`remove` y `receive` son funciones puras de las reglas: devuelven un producto nuevo y nunca cambian el que reciben. Nadie guardó los dos resultados, así que `cable` sigue con 10 unidades. La respuesta 12 sería correcta para un `Stock`, que cambia en su lugar."
+      },
+      "check": {
+        "code": "from stockroom.rules import Product, receive, remove\n\ncable = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\nremove(cable, 3)\nreceive(cable, 5)\nprint(cable.quantity)",
+        "output": "10"
+      }
+    },
+    {
+      "id": "quiz-junior-04",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m01.testing-exceptions"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "In Stockroom, a SKU looks like `ABC-123`. This test passes. Why?",
+        "pt-BR": "No Stockroom, um SKU tem a forma `ABC-123`. Este teste passa. Por quê?",
+        "es": "En Stockroom, un SKU tiene la forma `ABC-123`. Esta prueba pasa. ¿Por qué?"
+      },
+      "code": "import pytest\n\nfrom stockroom.rules import Product, remove\n\n\ndef test_zero_units_are_refused():\n    with pytest.raises(ValueError):\n        cable = Product(\"CAB-1\", \"USB cable\", quantity=10, reorder_point=4)\n        remove(cable, 0)",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Creating the product raises `ValueError`, and `remove` never runs",
+            "pt-BR": "Criar o produto gera `ValueError`, e `remove` nunca é executada",
+            "es": "Crear el producto genera `ValueError`, y `remove` nunca se ejecuta"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "`remove` refuses 0 units with `ValueError`, as the name says",
+            "pt-BR": "`remove` recusa 0 unidades com `ValueError`, como diz o nome",
+            "es": "`remove` rechaza 0 unidades con `ValueError`, como dice el nombre"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Both lines raise `ValueError`, and `pytest.raises` accepts the two",
+            "pt-BR": "As duas linhas geram `ValueError`, e `pytest.raises` aceita ambas",
+            "es": "Las dos líneas generan `ValueError`, y `pytest.raises` acepta ambas"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "`pytest.raises` without `match` passes with or without an error",
+            "pt-BR": "`pytest.raises` sem `match` passa com ou sem um erro",
+            "es": "`pytest.raises` sin `match` pasa con o sin un error"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The SKU `CAB-1` has only one digit, so creating the product raises `ValueError` and the block ends there. The rule of zero units is never checked, although the name of the test says that it is. Create the product before the `with`, keep only `remove` inside it, and add `match`.",
+        "pt-BR": "O SKU `CAB-1` tem só um dígito, então criar o produto gera `ValueError`, e o bloco termina ali. A regra de zero unidades nunca é conferida, embora o nome do teste diga que é. Crie o produto antes do `with`, deixe só `remove` dentro dele e acrescente `match`.",
+        "es": "El SKU `CAB-1` tiene un solo dígito, así que crear el producto genera `ValueError`, y el bloque termina ahí. La regla de cero unidades nunca se comprueba, aunque el nombre de la prueba diga que sí. Crea el producto antes del `with`, deja solo `remove` dentro y añade `match`."
+      },
+      "check": {
+        "code": "from stockroom.rules import Product, remove\n\ntry:\n    cable = Product(\"CAB-1\", \"USB cable\", quantity=10, reorder_point=4)\n    remove(cable, 0)\nexcept ValueError as error:\n    print(error)",
+        "output": "sku must look like ABC-123"
+      }
+    },
+    {
+      "id": "quiz-junior-05",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m01.selecting-tests"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "These four tests are in `test_stock.py`, the only test file. How many of them does `python -m pytest -k \"restock and not above\"` run?",
+        "pt-BR": "Estes quatro testes estão em `test_stock.py`, o único arquivo de testes. Quantos deles `python -m pytest -k \"restock and not above\"` executa?",
+        "es": "Estas cuatro pruebas están en `test_stock.py`, el único archivo de pruebas. ¿Cuántas ejecuta `python -m pytest -k \"restock and not above\"`?"
+      },
+      "code": "def test_restock_at_the_reorder_point():\n    pass\n\n\ndef test_no_restock_above_the_reorder_point():\n    pass\n\n\ndef test_list_shows_the_products_to_restock():\n    pass\n\n\ndef test_receive_adds_the_units():\n    pass",
+      "answer": "2",
+      "explanation": {
+        "en": "Three names contain `restock`, in any position: the first, the second and the third. The part `not above` removes the second. It is easy to forget the third, because there the word is at the end.",
+        "pt-BR": "Três nomes contêm `restock`, em qualquer posição: o primeiro, o segundo e o terceiro. A parte `not above` tira o segundo. É fácil esquecer o terceiro, porque nele a palavra está no fim.",
+        "es": "Tres nombres contienen `restock`, en cualquier posición: el primero, el segundo y el tercero. La parte `not above` quita el segundo. Es fácil olvidar el tercero, porque en él la palabra está al final."
+      },
+      "check": {
+        "code": "import re\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nCODE = \"\"\"def test_restock_at_the_reorder_point():\n    pass\n\n\ndef test_no_restock_above_the_reorder_point():\n    pass\n\n\ndef test_list_shows_the_products_to_restock():\n    pass\n\n\ndef test_receive_adds_the_units():\n    pass\n\"\"\"\n\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder).resolve() / \"test_stock.py\"\n    path.write_text(CODE, encoding=\"utf-8\")\n    result = subprocess.run(\n        [sys.executable, \"-m\", \"pytest\", \"-q\", \"--tb=no\", \"-p\", \"no:cacheprovider\",\n         \"-c\", \"pyproject.toml\", \"--rootdir\", str(path.parent),\n         \"-k\", \"restock and not above\", str(path)],\n        capture_output=True, text=True, encoding=\"utf-8\")\nprint(re.search(r\"(\\d+) passed\", result.stdout)[1])",
+        "output": "2"
+      }
+    },
+    {
+      "id": "quiz-junior-06",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m01.markers-skip-xfail",
+        "m01.reading-reports"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "Somebody corrected the defect of the `reason`, but left the marker. Stockroom sets `xfail_strict = true`. This is the only test of the run. What is the exit code?",
+        "pt-BR": "Alguém corrigiu o defeito citado em `reason`, mas deixou o marcador. O Stockroom define `xfail_strict = true`. Este é o único teste da execução. Qual é o código de saída?",
+        "es": "Alguien corrigió el defecto que cita `reason`, pero dejó el marcador. Stockroom define `xfail_strict = true`. Esta es la única prueba de la ejecución. ¿Cuál es el código de salida?"
+      },
+      "code": "import pytest\n\nfrom stockroom.rules import Product, remove\n\n\n@pytest.mark.xfail(reason=\"remove takes one unit too many\")\ndef test_remove_takes_the_units():\n    cable = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\n    assert remove(cable, 3).quantity == 7",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "0, because the only test of the run passes",
+            "pt-BR": "0, porque o único teste da execução passa",
+            "es": "0, porque la única prueba de la ejecución pasa"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0, because the marker only changes the letter in the report",
+            "pt-BR": "0, porque o marcador só muda a letra no relatório",
+            "es": "0, porque el marcador solo cambia la letra en el informe"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "1, because a pass that nobody expected counts as a failure",
+            "pt-BR": "1, porque um sucesso que ninguém esperava conta como falha",
+            "es": "1, porque un éxito que nadie esperaba cuenta como fallo"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "5, because a marked test is not run and none is left",
+            "pt-BR": "5, porque um teste marcado não é executado e não sobra nenhum",
+            "es": "5, porque una prueba marcada no se ejecuta y no queda ninguna"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "With `xfail_strict = true`, a test that was expected to fail and passes counts as a failure, and a failure gives exit code 1. This is useful: it reminds the team to remove the marker. Without the strict setting, the run would show `X` and end with 0.",
+        "pt-BR": "Com `xfail_strict = true`, um teste que deveria falhar e passa conta como falha, e uma falha dá código de saída 1. Isso é útil: lembra a equipe de remover o marcador. Sem essa configuração, a execução mostraria `X` e terminaria com 0.",
+        "es": "Con `xfail_strict = true`, una prueba que debía fallar y pasa cuenta como fallo, y un fallo da código de salida 1. Eso es útil: recuerda al equipo que debe quitar el marcador. Sin esa configuración, la ejecución mostraría `X` y terminaría con 0."
+      },
+      "check": {
+        "code": "import re\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nCODE = \"\"\"import pytest\n\nfrom stockroom.rules import Product, remove\n\n\n@pytest.mark.xfail(reason=\"remove takes one unit too many\")\ndef test_remove_takes_the_units():\n    cable = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\n    assert remove(cable, 3).quantity == 7\n\"\"\"\n\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder).resolve() / \"test_stock.py\"\n    path.write_text(CODE, encoding=\"utf-8\")\n    result = subprocess.run(\n        [sys.executable, \"-m\", \"pytest\", \"-q\", \"--tb=no\", \"-p\", \"no:cacheprovider\",\n         \"-c\", \"pyproject.toml\", \"--rootdir\", str(path.parent), str(path)],\n        capture_output=True, text=True, encoding=\"utf-8\")\nprint(result.returncode)",
+        "output": "1"
+      }
+    },
+    {
+      "id": "quiz-junior-07",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m01.reading-reports",
+        "m01.selecting-tests"
+      ],
+      "type": "boolean",
+      "prompt": {
+        "en": "A folder has only this test. Someone types `python -m pytest -k recieve`, with a spelling mistake. No test fails, so the exit code is 0.",
+        "pt-BR": "Uma pasta tem só este teste. Alguém digita `python -m pytest -k recieve`, com um erro de grafia. Nenhum teste falha, então o código de saída é 0.",
+        "es": "Una carpeta tiene solo esta prueba. Alguien escribe `python -m pytest -k recieve`, con una errata. Ninguna prueba falla, así que el código de salida es 0."
+      },
+      "code": "from stockroom.rules import Product, remove\n\n\ndef test_remove_takes_the_units():\n    cable = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\n    assert remove(cable, 3).quantity == 7",
+      "answer": false,
+      "explanation": {
+        "en": "No name contains `recieve`, so no test runs, and pytest ends with 5. The code 0 means that the tests that ran passed. The difference matters in an automatic system: with 0, a selection with a spelling mistake would look like a success.",
+        "pt-BR": "Nenhum nome contém `recieve`, então nenhum teste é executado, e o pytest termina com 5. O código 0 significa que os testes executados passaram. A diferença importa em um sistema automático: com 0, uma seleção com erro de grafia pareceria um sucesso.",
+        "es": "Ningún nombre contiene `recieve`, así que no se ejecuta ninguna prueba, y pytest termina con 5. El código 0 significa que las pruebas ejecutadas pasaron. La diferencia importa en un sistema automático: con 0, una selección con una errata parecería un éxito."
+      },
+      "check": {
+        "code": "import re\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nCODE = \"\"\"from stockroom.rules import Product, remove\n\n\ndef test_remove_takes_the_units():\n    cable = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\n    assert remove(cable, 3).quantity == 7\n\"\"\"\n\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder).resolve() / \"test_stock.py\"\n    path.write_text(CODE, encoding=\"utf-8\")\n    result = subprocess.run(\n        [sys.executable, \"-m\", \"pytest\", \"-q\", \"--tb=no\", \"-p\", \"no:cacheprovider\",\n         \"-c\", \"pyproject.toml\", \"--rootdir\", str(path.parent),\n         \"-k\", \"recieve\", str(path)],\n        capture_output=True, text=True, encoding=\"utf-8\")\nprint(result.returncode)",
+        "output": "5"
+      }
+    },
+    {
+      "id": "quiz-junior-08",
+      "seniority": "junior",
+      "difficulty": "hard",
+      "lessons": [
+        "m02.boundary-values"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "`boxes_to_order` returns the whole boxes that bring a product to at least `target` units. `missing` is the target minus the quantity, and the keyboard has 4 units. Which target shows the defect in the comment?",
+        "pt-BR": "`boxes_to_order` devolve as caixas inteiras que levam um produto a pelo menos `target` unidades. `missing` é a meta menos a quantidade, e o teclado tem 4 unidades. Qual meta revela o defeito do comentário?",
+        "es": "`boxes_to_order` devuelve las cajas enteras que llevan un producto a al menos `target` unidades. `missing` es la meta menos la cantidad, y el teclado tiene 4 unidades. ¿Qué meta revela el defecto del comentario?"
+      },
+      "code": "from stockroom.purchasing import boxes_to_order\nfrom stockroom.rules import Product\n\nKEYBOARD = Product(\"KEY-001\", \"Keyboard\", quantity=4, reorder_point=4)\n\n# In boxes_to_order, the correct last line:\n#     return (missing + box - 1) // box\n# The same line with a defect:\n#     return missing // box + 1\nboxes_to_order(KEYBOARD, target=..., box=5)",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "20",
+            "pt-BR": "20",
+            "es": "20"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "22",
+            "pt-BR": "22",
+            "es": "22"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "24",
+            "pt-BR": "24",
+            "es": "24"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "27",
+            "pt-BR": "27",
+            "es": "27"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "With target 24, exactly 20 units are missing. Four boxes are enough, and the defect asks for five. With the other targets the last box is not full, and both lines give the same number. The boundary is the point where the units fill the boxes exactly. A value beside it, such as 22, is not enough.",
+        "pt-BR": "Com a meta 24, faltam exatamente 20 unidades. Quatro caixas bastam, e o defeito pede cinco. Com as outras metas, a última caixa não fica cheia, e as duas linhas dão o mesmo número. O limite é o ponto em que as unidades enchem as caixas exatamente. Um valor ao lado, como 22, não basta.",
+        "es": "Con la meta 24, faltan exactamente 20 unidades. Bastan cuatro cajas, y el defecto pide cinco. Con las otras metas, la última caja no se llena, y las dos líneas dan el mismo número. El límite es el punto en que las unidades llenan las cajas exactamente. Un valor cercano, como 22, no basta."
+      },
+      "check": {
+        "code": "from stockroom.purchasing import boxes_to_order\nfrom stockroom.rules import Product\n\nKEYBOARD = Product(\"KEY-001\", \"Keyboard\", quantity=4, reorder_point=4)\n\nfor target in (20, 22, 24, 27):\n    defect = (target - KEYBOARD.quantity) // 5 + 1\n    if boxes_to_order(KEYBOARD, target=target, box=5) != defect:\n        print(target)",
+        "output": "24"
+      }
+    },
+    {
+      "id": "quiz-junior-09",
+      "seniority": "junior",
+      "difficulty": "easy",
+      "lessons": [
+        "m02.decision-tables"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "With enough stock, a paid order gives `ship` and an unpaid one gives `hold`. Without enough stock, the answer is `backorder` when waiting is allowed and `reject` when it is not. What does this code print?",
+        "pt-BR": "Com estoque suficiente, um pedido pago dá `ship` e um não pago dá `hold`. Sem estoque suficiente, a resposta é `backorder` quando a espera é permitida e `reject` quando não é. O que este código imprime?",
+        "es": "Con existencias suficientes, un pedido pagado da `ship` y uno sin pagar da `hold`. Sin existencias suficientes, la respuesta es `backorder` cuando se permite esperar y `reject` cuando no. ¿Qué imprime este código?"
+      },
+      "code": "from stockroom.orders import decide_order\nfrom stockroom.rules import Product\n\nmouse = Product(\"MOU-001\", \"Mouse\", quantity=5, reorder_point=2)\nprint(decide_order(mouse, 6, paid=True, backorder_allowed=False))",
+      "answer": "reject",
+      "explanation": {
+        "en": "The order asks for 6 units and there are 5. In the rows without enough stock, payment does not matter: only `backorder_allowed` decides, and here it is `False`. Reading `paid=True` first leads to `ship`, which needs enough stock.",
+        "pt-BR": "O pedido quer 6 unidades e há 5. Nas linhas sem estoque suficiente, o pagamento não importa: só `backorder_allowed` decide, e aqui é `False`. Ler `paid=True` primeiro leva a `ship`, que exige estoque suficiente.",
+        "es": "El pedido quiere 6 unidades y hay 5. En las filas sin existencias suficientes, el pago no importa: solo decide `backorder_allowed`, y aquí es `False`. Leer primero `paid=True` lleva a `ship`, que exige existencias suficientes."
+      },
+      "check": {
+        "code": "from stockroom.orders import decide_order\nfrom stockroom.rules import Product\n\nmouse = Product(\"MOU-001\", \"Mouse\", quantity=5, reorder_point=2)\nprint(decide_order(mouse, 6, paid=True, backorder_allowed=False))",
+        "output": "reject"
+      }
+    },
+    {
+      "id": "quiz-junior-10",
+      "seniority": "junior",
+      "difficulty": "hard",
+      "lessons": [
+        "m02.negative-cases"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "The order of the fields is SKU, name, quantity and reorder point. Which line, in the place of `...`, makes this test pass today and fail if someone deletes the check of blank names?",
+        "pt-BR": "A ordem dos campos é SKU, nome, quantidade e ponto de reposição. Qual linha, no lugar de `...`, faz este teste passar hoje e falhar se alguém apagar a verificação de nomes em branco?",
+        "es": "El orden de los campos es SKU, nombre, cantidad y punto de reposición. ¿Qué línea, en el lugar de `...`, hace que esta prueba pase hoy y falle si alguien borra la comprobación de nombres en blanco?"
+      },
+      "code": "import pytest\n\nfrom stockroom.rules import Product\n\n\ndef test_a_blank_name_is_refused():\n    with pytest.raises(ValueError):\n        ...  # One line that creates a product.",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "`Product(\"cab-001\", \"   \", 10, 4)`",
+            "pt-BR": "`Product(\"cab-001\", \"   \", 10, 4)`",
+            "es": "`Product(\"cab-001\", \"   \", 10, 4)`"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "`Product(\"CAB-001\", None, 10, 4)`",
+            "pt-BR": "`Product(\"CAB-001\", None, 10, 4)`",
+            "es": "`Product(\"CAB-001\", None, 10, 4)`"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "`Product(\"CAB-001\", \"   \", -1, 4)`",
+            "pt-BR": "`Product(\"CAB-001\", \"   \", -1, 4)`",
+            "es": "`Product(\"CAB-001\", \"   \", -1, 4)`"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "`Product(\"CAB-001\", \"   \", 10, 4)`",
+            "pt-BR": "`Product(\"CAB-001\", \"   \", 10, 4)`",
+            "es": "`Product(\"CAB-001\", \"   \", 10, 4)`"
+          }
+        }
+      ],
+      "answer": "d",
+      "explanation": {
+        "en": "Only the name may be invalid. In the lines with a lower-case SKU or with the quantity -1, another rule also raises `ValueError`, so the test stays green without the check of the name. `None` is not text, so it raises `TypeError`, and the test fails already today.",
+        "pt-BR": "Só o nome pode ser inválido. Nas linhas com SKU em minúsculas ou com a quantidade -1, outra regra também gera `ValueError`, então o teste continua verde sem a verificação do nome. `None` não é texto, por isso gera `TypeError`, e o teste já falha hoje.",
+        "es": "Solo el nombre puede ser inválido. En las líneas con el SKU en minúsculas o con la cantidad -1, otra regla también genera `ValueError`, así que la prueba sigue en verde sin la comprobación del nombre. `None` no es texto, por eso genera `TypeError`, y la prueba ya falla hoy."
+      },
+      "check": {
+        "code": "from pathlib import Path\n\nfrom stockroom.rules import Product\n\nsource = Path(\"stockroom/rules.py\").read_text(encoding=\"utf-8\")\nchanged = {\"__name__\": \"stockroom.rules\"}\nexec(source.replace(\"if not self.name.strip():\", \"if False:\"), changed)\n\n\ndef raises_value_error(product, fields):\n    try:\n        product(*fields)\n    except ValueError:\n        return True\n    except TypeError:\n        pass\n    return False\n\n\nfor letter, fields in {\n    \"a\": (\"cab-001\", \"   \", 10, 4),\n    \"b\": (\"CAB-001\", None, 10, 4),\n    \"c\": (\"CAB-001\", \"   \", -1, 4),\n    \"d\": (\"CAB-001\", \"   \", 10, 4),\n}.items():\n    today = raises_value_error(Product, fields)\n    if today and not raises_value_error(changed[\"Product\"], fields):\n        print(letter)",
+        "output": "d"
+      }
+    },
+    {
+      "id": "quiz-junior-11",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m03.fixture-scope",
+        "m03.isolation-and-order"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "What happens when pytest runs this file from top to bottom?",
+        "pt-BR": "O que acontece quando o pytest executa este arquivo de cima para baixo?",
+        "es": "¿Qué ocurre cuando pytest ejecuta este archivo de arriba abajo?"
+      },
+      "code": "import pytest\n\nfrom stockroom.rules import Product\nfrom stockroom.stock import Stock\n\n\n@pytest.fixture(scope=\"module\")\ndef stock():\n    return Stock([Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)])\n\n\ndef test_receive_adds_units(stock):\n    stock.receive(\"CAB-001\", 5)\n    assert stock.get(\"CAB-001\").quantity == 15\n\n\ndef test_remove_takes_units(stock):\n    stock.remove(\"CAB-001\", 3)\n    assert stock.get(\"CAB-001\").quantity == 7",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Both tests pass, because each one asks for the fixture by its name",
+            "pt-BR": "Os dois testes passam, porque cada um pede a fixture pelo nome",
+            "es": "Las dos pruebas pasan, porque cada una pide la fixture por su nombre"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The first test passes, and the second fails because it finds 12 units",
+            "pt-BR": "O primeiro teste passa, e o segundo falha porque encontra 12 unidades",
+            "es": "La primera prueba pasa, y la segunda falla porque encuentra 12 unidades"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Both tests pass, because pytest gives a copy of the value to each one",
+            "pt-BR": "Os dois testes passam, porque o pytest dá uma cópia do valor a cada um",
+            "es": "Las dos pruebas pasan, porque pytest da una copia del valor a cada una"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The second test has an error, because the shared value was changed",
+            "pt-BR": "O segundo teste tem um erro, porque o valor compartilhado foi mudado",
+            "es": "La segunda prueba tiene un error, porque se cambió el valor compartido"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "With `scope=\"module\"`, the two tests share one `Stock`, and a `Stock` changes in place. The first test leaves 15 units, so the second finds 12 where it expects 7. pytest does not notice that a shared value changed. With the default scope, each test gets a new stock, and both pass.",
+        "pt-BR": "Com `scope=\"module\"`, os dois testes dividem um `Stock`, e um `Stock` muda no próprio lugar. O primeiro teste deixa 15 unidades, então o segundo encontra 12 onde espera 7. O pytest não percebe que um valor compartilhado mudou. Com o escopo padrão, cada teste recebe um estoque novo, e os dois passam.",
+        "es": "Con `scope=\"module\"`, las dos pruebas comparten un `Stock`, y un `Stock` cambia en su lugar. La primera prueba deja 15 unidades, así que la segunda encuentra 12 donde espera 7. pytest no nota que un valor compartido cambió. Con el alcance por defecto, cada prueba recibe un inventario nuevo, y las dos pasan."
+      },
+      "check": {
+        "code": "import re\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nCODE = \"\"\"import pytest\n\nfrom stockroom.rules import Product\nfrom stockroom.stock import Stock\n\n\n@pytest.fixture(scope=\"module\")\ndef stock():\n    return Stock([Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)])\n\n\ndef test_receive_adds_units(stock):\n    stock.receive(\"CAB-001\", 5)\n    assert stock.get(\"CAB-001\").quantity == 15\n\n\ndef test_remove_takes_units(stock):\n    stock.remove(\"CAB-001\", 3)\n    assert stock.get(\"CAB-001\").quantity == 7\n\"\"\"\n\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder).resolve() / \"test_stock.py\"\n    path.write_text(CODE, encoding=\"utf-8\")\n    result = subprocess.run(\n        [sys.executable, \"-m\", \"pytest\", \"-q\", \"--tb=no\", \"-p\", \"no:cacheprovider\",\n         \"-c\", \"pyproject.toml\", \"--rootdir\", str(path.parent), str(path)],\n        capture_output=True, text=True, encoding=\"utf-8\")\nprint(\", \".join(re.findall(r\"\\d+ (?:failed|passed)\", result.stdout)))",
+        "output": "1 failed, 1 passed"
+      }
+    },
+    {
+      "id": "quiz-junior-12",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m03.setup-and-cleanup"
+      ],
+      "type": "boolean",
+      "prompt": {
+        "en": "The first test fails. The second test, which runs after it, passes.",
+        "pt-BR": "O primeiro teste falha. O segundo teste, executado depois dele, passa.",
+        "es": "La primera prueba falla. La segunda prueba, que se ejecuta después, pasa."
+      },
+      "code": "import pytest\n\nevents = []\n\n\n@pytest.fixture\ndef box():\n    events.append(\"open\")\n    yield \"box\"\n    events.append(\"close\")\n\n\ndef test_the_box_is_a_shelf(box):\n    assert box == \"shelf\"\n\n\ndef test_the_box_was_closed():\n    assert events == [\"open\", \"close\"]",
+      "answer": true,
+      "explanation": {
+        "en": "pytest runs the lines after `yield` when the test ends, whether it passed or failed. So the box is closed before the second test begins. The failure would have skipped the cleanup only if it were written as the last line of the first test. The shared list is here only to show the order. In a real suite it would make the tests depend on each other.",
+        "pt-BR": "O pytest executa as linhas depois do `yield` quando o teste termina, tenha ele passado ou falhado. Por isso a caixa é fechada antes de o segundo teste começar. A falha só pularia a limpeza se ela fosse a última linha do primeiro teste. A lista compartilhada está aqui só para mostrar a ordem. Em uma suíte real, ela faria um teste depender do outro.",
+        "es": "pytest ejecuta las líneas posteriores a `yield` cuando la prueba termina, haya pasado o fallado. Por eso la caja se cierra antes de que empiece la segunda prueba. El fallo solo se saltaría la limpieza si fuera la última línea de la primera prueba. La lista compartida está aquí solo para mostrar el orden. En una suite real, haría que una prueba dependiera de la otra."
+      },
+      "check": {
+        "code": "import re\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nCODE = \"\"\"import pytest\n\nevents = []\n\n\n@pytest.fixture\ndef box():\n    events.append(\"open\")\n    yield \"box\"\n    events.append(\"close\")\n\n\ndef test_the_box_is_a_shelf(box):\n    assert box == \"shelf\"\n\n\ndef test_the_box_was_closed():\n    assert events == [\"open\", \"close\"]\n\"\"\"\n\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder).resolve() / \"test_stock.py\"\n    path.write_text(CODE, encoding=\"utf-8\")\n    result = subprocess.run(\n        [sys.executable, \"-m\", \"pytest\", \"-q\", \"--tb=no\", \"-p\", \"no:cacheprovider\",\n         \"-c\", \"pyproject.toml\", \"--rootdir\", str(path.parent), str(path)],\n        capture_output=True, text=True, encoding=\"utf-8\")\nprint(\", \".join(re.findall(r\"\\d+ (?:failed|passed)\", result.stdout)))",
+        "output": "1 failed, 1 passed"
+      }
+    },
+    {
+      "id": "quiz-mid-01",
+      "seniority": "mid-level",
+      "difficulty": "hard",
+      "lessons": [
+        "m04.mock-objects"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "`notify` begins with this line: `skus = [sku for sku in stock.to_restock() if not history.was_sent(sku, today)]`. When the list is empty, it returns `[]` and sends nothing. The mouse needs restock. What does this code print?",
+        "pt-BR": "`notify` começa com esta linha: `skus = [sku for sku in stock.to_restock() if not history.was_sent(sku, today)]`. Quando a lista está vazia, ela devolve `[]` e não envia nada. O mouse precisa de reposição. O que este código imprime?",
+        "es": "`notify` empieza con esta línea: `skus = [sku for sku in stock.to_restock() if not history.was_sent(sku, today)]`. Cuando la lista está vacía, devuelve `[]` y no envía nada. El ratón necesita reposición. ¿Qué imprime este código?"
+      },
+      "code": "from datetime import date\nfrom unittest.mock import Mock\n\nfrom stockroom.alerts import notify\nfrom stockroom.rules import Product\nfrom stockroom.stock import Stock\n\nstock = Stock([Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5)])\nhistory = Mock()\nsend = Mock()\nresult = notify(stock, send, history, date(2027, 1, 15))\nprint(len(result), send.call_count)",
+      "answer": "0 0",
+      "explanation": {
+        "en": "Nobody configured `history.was_sent`, so it returns another `Mock`, which counts as true. For the function, the alert was already sent, and nothing goes out. The answer `1 1` needs `history.was_sent.return_value = False`.",
+        "pt-BR": "Ninguém configurou `history.was_sent`, então ele devolve outro `Mock`, que conta como verdadeiro. Para a função, o alerta já foi enviado, e nada sai. A resposta `1 1` exige `history.was_sent.return_value = False`.",
+        "es": "Nadie configuró `history.was_sent`, así que devuelve otro `Mock`, que cuenta como verdadero. Para la función, la alerta ya se envió, y no sale nada. La respuesta `1 1` exige `history.was_sent.return_value = False`."
+      },
+      "check": {
+        "code": "from datetime import date\nfrom unittest.mock import Mock\n\nfrom stockroom.alerts import notify\nfrom stockroom.rules import Product\nfrom stockroom.stock import Stock\n\nstock = Stock([Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5)])\nhistory = Mock()\nsend = Mock()\nresult = notify(stock, send, history, date(2027, 1, 15))\nprint(len(result), send.call_count)",
+        "output": "0 0"
+      }
+    },
+    {
+      "id": "quiz-mid-02",
+      "seniority": "mid-level",
+      "difficulty": "easy",
+      "lessons": [
+        "m04.kinds-of-doubles"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "The fixture `connection` opens a database in memory. Which kind of double is `send` in this test?",
+        "pt-BR": "A fixture `connection` abre um banco de dados na memória. Que tipo de dublê é `send` neste teste?",
+        "es": "La fixture `connection` abre una base de datos en memoria. ¿Qué tipo de doble es `send` en esta prueba?"
+      },
+      "code": "from datetime import date\n\nfrom stockroom.alerts import notify\nfrom stockroom.database import SqliteHistory\nfrom stockroom.rules import Product\nfrom stockroom.stock import Stock\n\n\ndef test_the_subject_counts_the_products(connection):\n    subjects = []\n\n    def send(subject, text):\n        subjects.append(subject)\n\n    stock = Stock([Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5)])\n    notify(stock, send, SqliteHistory(connection), date(2027, 1, 15))\n    assert subjects == [\"Products to restock: 1\"]",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A spy, because it notes the calls and the test reads the notes",
+            "pt-BR": "Um spy, porque anota as chamadas e o teste lê as anotações",
+            "es": "Un spy, porque anota las llamadas y la prueba lee las notas"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A stub, because it gives the function a fixed answer",
+            "pt-BR": "Um stub, porque dá à função uma resposta fixa",
+            "es": "Un stub, porque le da a la función una respuesta fija"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A fake, because it delivers the message in a simpler way",
+            "pt-BR": "Um fake, porque entrega a mensagem de um jeito mais simples",
+            "es": "Un fake, porque entrega el mensaje de una forma más simple"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A mock, because the test asks it whether a call happened",
+            "pt-BR": "Um mock, porque o teste pergunta a ele se uma chamada ocorreu",
+            "es": "Un mock, porque la prueba le pregunta si ocurrió una llamada"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "`send` writes down how it was called, and the test looks at the notes afterwards: that is a spy. A mock would answer the question itself, with a check such as `assert_called_once_with`. A stub would only give the code a fixed answer, and nobody would look at its calls.",
+        "pt-BR": "`send` anota como foi chamada, e o teste olha as anotações depois: isso é um spy. Um mock responderia ele mesmo à pergunta, com uma verificação como `assert_called_once_with`. Um stub só daria ao código uma resposta fixa, e ninguém olharia as chamadas dele.",
+        "es": "`send` anota cómo la llamaron, y la prueba mira las notas después: eso es un spy. Un mock respondería él mismo a la pregunta, con una comprobación como `assert_called_once_with`. Un stub solo le daría al código una respuesta fija, y nadie miraría sus llamadas."
+      },
+      "check": {
+        "code": "import sqlite3\nfrom contextlib import closing\nfrom datetime import date\n\nfrom stockroom.alerts import notify\nfrom stockroom.database import SqliteHistory\nfrom stockroom.rules import Product\nfrom stockroom.stock import Stock\n\nsubjects = []\n\n\ndef send(subject, text):\n    subjects.append(subject)\n\n\nstock = Stock([Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5)])\nwith closing(sqlite3.connect(\":memory:\")) as connection:\n    notify(stock, send, SqliteHistory(connection), date(2027, 1, 15))\nprint(subjects)",
+        "output": "['Products to restock: 1']"
+      }
+    },
+    {
+      "id": "quiz-mid-03",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m04.where-to-patch"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "This is a part of `cli.py`. A test of the `import` command wants to replace `read_products`, so that no file is read. Which target does `patch` need?",
+        "pt-BR": "Esta é uma parte de `cli.py`. Um teste do comando `import` quer substituir `read_products`, para que nenhum arquivo seja lido. De qual alvo o `patch` precisa?",
+        "es": "Esta es una parte de `cli.py`. Una prueba del comando `import` quiere reemplazar `read_products`, para que no se lea ningún archivo. ¿Qué destino necesita `patch`?"
+      },
+      "code": "# stockroom/cli.py\nfrom stockroom.importer import read_products\n\n\ndef _import(stock, options):\n    result = read_products(options.file)\n    ...",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "`\"stockroom.importer.read_products\"`",
+            "pt-BR": "`\"stockroom.importer.read_products\"`",
+            "es": "`\"stockroom.importer.read_products\"`"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "`\"stockroom.cli.importer.read_products\"`",
+            "pt-BR": "`\"stockroom.cli.importer.read_products\"`",
+            "es": "`\"stockroom.cli.importer.read_products\"`"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "`\"stockroom.cli._import.read_products\"`",
+            "pt-BR": "`\"stockroom.cli._import.read_products\"`",
+            "es": "`\"stockroom.cli._import.read_products\"`"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "`\"stockroom.cli.read_products\"`",
+            "pt-BR": "`\"stockroom.cli.read_products\"`",
+            "es": "`\"stockroom.cli.read_products\"`"
+          }
+        }
+      ],
+      "answer": "d",
+      "explanation": {
+        "en": "The `from ... import` line created a second name in `cli.py`, and `_import` looks the function up there. A patch in `stockroom.importer`, where the function was written, changes only the first name, so the command would still read the file.",
+        "pt-BR": "A linha `from ... import` criou um segundo nome em `cli.py`, e é lá que `_import` procura a função. Um patch em `stockroom.importer`, onde a função foi escrita, muda só o primeiro nome, e o comando continuaria a ler o arquivo.",
+        "es": "La línea `from ... import` creó un segundo nombre en `cli.py`, y es ahí donde `_import` busca la función. Un patch en `stockroom.importer`, donde se escribió la función, cambia solo el primer nombre, y el comando seguiría leyendo el archivo."
+      },
+      "check": {
+        "code": "from unittest.mock import patch\n\nfrom stockroom.cli import main\nfrom stockroom.importer import Import\n\nwith patch(\"stockroom.cli.read_products\", return_value=Import([], [])):\n    print(main([\"--db\", \":memory:\", \"import\", \"missing.csv\"]))",
+        "output": "0 products added\n0"
+      }
+    },
+    {
+      "id": "quiz-mid-04",
+      "seniority": "mid-level",
+      "difficulty": "easy",
+      "lessons": [
+        "m04.controlling-time"
+      ],
+      "type": "boolean",
+      "prompt": {
+        "en": "`new_reference` returns a text such as `ORD-20270115-0427`, with the date from `clock` and a number from `rng`. This test passes on any day and on every run.",
+        "pt-BR": "`new_reference` devolve um texto como `ORD-20270115-0427`, com a data de `clock` e um número de `rng`. Este teste passa em qualquer dia e em toda execução.",
+        "es": "`new_reference` devuelve un texto como `ORD-20270115-0427`, con la fecha de `clock` y un número de `rng`. Esta prueba pasa cualquier día y en todas las ejecuciones."
+      },
+      "code": "import random\nfrom datetime import date\n\nfrom stockroom.references import new_reference\n\n\ndef fixed_day():\n    return date(2027, 1, 15)\n\n\ndef test_the_same_seed_gives_the_same_reference():\n    first = new_reference(clock=fixed_day, rng=random.Random(7))\n    second = new_reference(clock=fixed_day, rng=random.Random(7))\n    assert first == second",
+      "answer": true,
+      "explanation": {
+        "en": "The test chooses both things that change: the date and the seed. Two objects `random.Random(7)` start from the same point and give the same first number. With one object for both calls it would be different, because the second call would take the next number.",
+        "pt-BR": "O teste escolhe as duas coisas que mudam: a data e a semente. Dois objetos `random.Random(7)` partem do mesmo ponto e dão o mesmo primeiro número. Com um só objeto para as duas chamadas seria diferente, porque a segunda chamada pegaria o número seguinte.",
+        "es": "La prueba elige las dos cosas que cambian: la fecha y la semilla. Dos objetos `random.Random(7)` parten del mismo punto y dan el mismo primer número. Con un solo objeto para las dos llamadas sería distinto, porque la segunda llamada tomaría el número siguiente."
+      },
+      "check": {
+        "code": "import re\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nCODE = \"\"\"import random\nfrom datetime import date\n\nfrom stockroom.references import new_reference\n\n\ndef fixed_day():\n    return date(2027, 1, 15)\n\n\ndef test_the_same_seed_gives_the_same_reference():\n    first = new_reference(clock=fixed_day, rng=random.Random(7))\n    second = new_reference(clock=fixed_day, rng=random.Random(7))\n    assert first == second\n\"\"\"\n\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder).resolve() / \"test_stock.py\"\n    path.write_text(CODE, encoding=\"utf-8\")\n    result = subprocess.run(\n        [sys.executable, \"-m\", \"pytest\", \"-q\", \"--tb=no\", \"-p\", \"no:cacheprovider\",\n         \"-c\", \"pyproject.toml\", \"--rootdir\", str(path.parent), str(path)],\n        capture_output=True, text=True, encoding=\"utf-8\")\nprint(result.returncode)",
+        "output": "0"
+      }
+    },
+    {
+      "id": "quiz-mid-05",
+      "seniority": "mid-level",
+      "difficulty": "hard",
+      "lessons": [
+        "m05.choosing-the-level",
+        "m05.sqlite-isolation"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "Units received yesterday are not in the database today. The code has lost the block that the comment mentions. Which test finds this defect?",
+        "pt-BR": "As unidades recebidas ontem não estão no banco hoje. O código perdeu o bloco que o comentário cita. Qual teste encontra esse defeito?",
+        "es": "Las unidades recibidas ayer no están hoy en la base. El código perdió el bloque que menciona el comentario. ¿Qué prueba detecta ese defecto?"
+      },
+      "code": "class SqliteStock:\n    ...\n\n    def receive(self, sku, amount):\n        \"\"\"Add units to one product.\"\"\"\n        # The correct code has \"with self._connection:\" around this line.\n        self._save(rules.receive(self.get(sku), amount))",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Receive units, then read them with the same connection to the file",
+            "pt-BR": "Receber unidades e depois lê-las com a mesma conexão ao arquivo",
+            "es": "Recibir unidades y después leerlas con la misma conexión al archivo"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Receive units, then read them with a second connection to the file",
+            "pt-BR": "Receber unidades e depois lê-las com uma segunda conexão ao arquivo",
+            "es": "Recibir unidades y después leerlas con una segunda conexión al archivo"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Check `rules.receive` in memory with the smallest and larger amounts",
+            "pt-BR": "Conferir `rules.receive` na memória com a menor quantidade e outras maiores",
+            "es": "Comprobar `rules.receive` en memoria con la cantidad mínima y otras mayores"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Replace the connection with a mock and check that `execute` was called",
+            "pt-BR": "Trocar a conexão por um mock e conferir que `execute` foi chamado",
+            "es": "Reemplazar la conexión por un mock y comprobar que se llamó a `execute`"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "Without the `with` block, nobody saves the change. The connection that made it still sees it, so a test that reads with the same connection passes. Only another connection to the same file sees what was really saved. The rule itself is right, so more cases of `rules.receive` do not help.",
+        "pt-BR": "Sem o bloco `with`, ninguém salva a mudança. A conexão que a fez ainda a vê, então um teste que lê com a mesma conexão passa. Só outra conexão com o mesmo arquivo vê o que foi mesmo salvo. A regra em si está certa, então mais casos de `rules.receive` não ajudam.",
+        "es": "Sin el bloque `with`, nadie guarda el cambio. La conexión que lo hizo todavía lo ve, así que una prueba que lee con la misma conexión pasa. Solo otra conexión al mismo archivo ve lo que de verdad se guardó. La regla en sí es correcta, así que más casos de `rules.receive` no ayudan."
+      },
+      "check": {
+        "code": "import sqlite3\nimport tempfile\nfrom contextlib import closing\nfrom pathlib import Path\n\nfrom stockroom import rules\nfrom stockroom.database import SqliteStock\nfrom stockroom.rules import Product\n\n\nclass Defect(SqliteStock):\n    def receive(self, sku, amount):\n        self._save(rules.receive(self.get(sku), amount))\n\n\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder, \"stock.db\")\n    with closing(sqlite3.connect(path)) as first, closing(sqlite3.connect(path)) as second:\n        stock = Defect(first)\n        stock.add(Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4))\n        stock.receive(\"CAB-001\", 5)\n        same = stock.get(\"CAB-001\").quantity\n        row = second.execute(\"SELECT quantity FROM products\").fetchone()\n        print(\"same connection:\", same)\n        print(\"second connection:\", row[0])",
+        "output": "same connection: 15\nsecond connection: 10"
+      }
+    },
+    {
+      "id": "quiz-mid-06",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m05.transactions-and-constraints"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "`remove_all` works inside a transaction, a group of changes that is saved completely or not at all. What does this code print?",
+        "pt-BR": "`remove_all` trabalha dentro de uma transação, um grupo de mudanças que é salvo por completo ou não é salvo. O que este código imprime?",
+        "es": "`remove_all` trabaja dentro de una transacción, un grupo de cambios que se guarda por completo o no se guarda. ¿Qué imprime este código?"
+      },
+      "code": "import sqlite3\nfrom contextlib import closing\n\nfrom stockroom.database import SqliteStock\nfrom stockroom.rules import InsufficientStock, Product\n\nwith closing(sqlite3.connect(\":memory:\")) as connection:\n    stock = SqliteStock(connection)\n    stock.add(Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4))\n    stock.add(Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5))\n    try:\n        stock.remove_all({\"CAB-001\": 4, \"MOU-001\": 5})\n    except InsufficientStock:\n        print(stock.get(\"CAB-001\").quantity)",
+      "answer": "10",
+      "explanation": {
+        "en": "The cable goes from 10 to 6, and then the mouse refuses, because it has only 3 units. The error leaves the `with` block, and the rollback undoes the change of the cable. The answer 6 would be right without the transaction.",
+        "pt-BR": "O cabo vai de 10 para 6, e então o mouse recusa, porque tem só 3 unidades. O erro sai do bloco `with`, e o rollback desfaz a mudança do cabo. A resposta 6 estaria certa sem a transação.",
+        "es": "El cable pasa de 10 a 6, y entonces el ratón rechaza, porque solo tiene 3 unidades. El error sale del bloque `with`, y el rollback deshace el cambio del cable. La respuesta 6 sería correcta sin la transacción."
+      },
+      "check": {
+        "code": "import sqlite3\nfrom contextlib import closing\n\nfrom stockroom.database import SqliteStock\nfrom stockroom.rules import InsufficientStock, Product\n\nwith closing(sqlite3.connect(\":memory:\")) as connection:\n    stock = SqliteStock(connection)\n    stock.add(Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4))\n    stock.add(Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5))\n    try:\n        stock.remove_all({\"CAB-001\": 4, \"MOU-001\": 5})\n    except InsufficientStock:\n        print(stock.get(\"CAB-001\").quantity)",
+        "output": "10"
+      }
+    },
+    {
+      "id": "quiz-mid-07",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m05.command-line-tests"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "The cable has 10 units. A test calls `main` to remove 99 of them, and then reads `capsys.readouterr()`. What should it expect?",
+        "pt-BR": "O cabo tem 10 unidades. Um teste chama `main` para retirar 99 delas e depois lê `capsys.readouterr()`. O que ele deve esperar?",
+        "es": "El cable tiene 10 unidades. Una prueba llama a `main` para retirar 99 y después lee `capsys.readouterr()`. ¿Qué debe esperar?"
+      },
+      "code": "def main(arguments=None):\n    \"\"\"Run one command. Return 0, or 1 when the stock refuses it.\"\"\"\n    options = _parser().parse_args(arguments)\n    with closing(sqlite3.connect(options.db)) as connection:\n        try:\n            return options.run(SqliteStock(connection), options)\n        except (InsufficientStock, UnknownProduct, ValueError, OSError) as error:\n            print(f\"error: {error}\", file=sys.stderr)\n            return 1",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The return value 1, the message in `err`, and nothing in `out`",
+            "pt-BR": "O valor de retorno 1, a mensagem em `err` e nada em `out`",
+            "es": "El valor de retorno 1, el mensaje en `err` y nada en `out`"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The return value 1, the message in `out`, and nothing in `err`",
+            "pt-BR": "O valor de retorno 1, a mensagem em `out` e nada em `err`",
+            "es": "El valor de retorno 1, el mensaje en `out` y nada en `err`"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The exception `InsufficientStock`, caught with `pytest.raises`",
+            "pt-BR": "A exceção `InsufficientStock`, capturada com `pytest.raises`",
+            "es": "La excepción `InsufficientStock`, capturada con `pytest.raises`"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The exit code 2 of `argparse`, and the correct usage in `err`",
+            "pt-BR": "O código de saída 2 do `argparse` e o uso correto em `err`",
+            "es": "El código de salida 2 de `argparse` y el uso correcto en `err`"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "`main` catches `InsufficientStock`, prints the message to `sys.stderr` and returns 1. The output stays empty, so a script that saves it does not mix an error with data. Code 2 belongs to `argparse`, for a command with wrong usage, and this command is well written.",
+        "pt-BR": "`main` captura `InsufficientStock`, imprime a mensagem em `sys.stderr` e devolve 1. A saída fica vazia, então um script que a salva não mistura um erro com dados. O código 2 é do `argparse`, para um comando com uso errado, e este comando está bem escrito.",
+        "es": "`main` captura `InsufficientStock`, imprime el mensaje en `sys.stderr` y devuelve 1. La salida queda vacía, así que un script que la guarda no mezcla un error con datos. El código 2 es de `argparse`, para un comando mal usado, y este comando está bien escrito."
+      },
+      "check": {
+        "code": "import io\nimport sqlite3\nimport tempfile\nfrom contextlib import closing, redirect_stderr, redirect_stdout\nfrom pathlib import Path\n\nfrom stockroom.cli import main\nfrom stockroom.database import SqliteStock\nfrom stockroom.rules import Product\n\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder, \"stock.db\")\n    with closing(sqlite3.connect(path)) as connection:\n        SqliteStock(connection).add(Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4))\n    out, err = io.StringIO(), io.StringIO()\n    with redirect_stdout(out), redirect_stderr(err):\n        code = main([\"--db\", str(path), \"remove\", \"CAB-001\", \"99\"])\nprint(code, repr(out.getvalue()), err.getvalue().strip())",
+        "output": "1 '' error: CAB-001 has 10 units, cannot remove 99"
+      }
+    },
+    {
+      "id": "quiz-mid-08",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m05.files-and-csv"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "`read_products` keeps the good rows, reports the others, and refuses a SKU that appeared before in the file. What is in `result`?",
+        "pt-BR": "`read_products` guarda as linhas boas, relata as outras e recusa um SKU que já apareceu no arquivo. O que há em `result`?",
+        "es": "`read_products` conserva las filas buenas, informa de las demás y rechaza un SKU que ya apareció en el archivo. ¿Qué hay en `result`?"
+      },
+      "code": "def test_a_file_with_good_and_bad_rows(tmp_path):\n    path = tmp_path / \"products.csv\"\n    path.write_text(\n        \"sku,name,quantity,reorder_point\\n\"\n        \"CAB-001,USB cable,10,4\\n\"\n        \"MOU-001,Mouse,three,5\\n\"\n        \"CAB-001,Long cable,2,1\\n\"\n        \"KEY-001,Keyboard,0,2\\n\", encoding=\"utf-8\")\n    result = read_products(path)",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "One product and three problems",
+            "pt-BR": "Um produto e três problemas",
+            "es": "Un producto y tres problemas"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Three products and one problem",
+            "pt-BR": "Três produtos e um problema",
+            "es": "Tres productos y un problema"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Two products and two problems",
+            "pt-BR": "Dois produtos e dois problemas",
+            "es": "Dos productos y dos problemas"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nothing, because the call raises `ValueError`",
+            "pt-BR": "Nada, porque a chamada gera `ValueError`",
+            "es": "Nada, porque la llamada genera `ValueError`"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "The quantity `three` is not a whole number, and the second `CAB-001` is a repeated SKU: two problems. The first cable and the keyboard are good, because 0 units is a valid quantity. The function raises `ValueError` only when the columns of the file are wrong.",
+        "pt-BR": "A quantidade `three` não é um número inteiro, e o segundo `CAB-001` é um SKU repetido: dois problemas. O primeiro cabo e o teclado são bons, porque 0 unidades é uma quantidade válida. A função só gera `ValueError` quando as colunas do arquivo estão erradas.",
+        "es": "La cantidad `three` no es un número entero, y el segundo `CAB-001` es un SKU repetido: dos problemas. El primer cable y el teclado son buenos, porque 0 unidades es una cantidad válida. La función solo genera `ValueError` cuando las columnas del archivo están mal."
+      },
+      "check": {
+        "code": "import tempfile\nfrom pathlib import Path\n\nfrom stockroom.importer import read_products\n\ndef test_a_file_with_good_and_bad_rows(tmp_path):\n    path = tmp_path / \"products.csv\"\n    path.write_text(\n        \"sku,name,quantity,reorder_point\\n\"\n        \"CAB-001,USB cable,10,4\\n\"\n        \"MOU-001,Mouse,three,5\\n\"\n        \"CAB-001,Long cable,2,1\\n\"\n        \"KEY-001,Keyboard,0,2\\n\", encoding=\"utf-8\")\n    result = read_products(path)\n    print(len(result.products), len(result.problems))\n\n\nwith tempfile.TemporaryDirectory() as folder:\n    test_a_file_with_good_and_bad_rows(Path(folder))",
+        "output": "2 2"
+      }
+    },
+    {
+      "id": "quiz-mid-09",
+      "seniority": "mid-level",
+      "difficulty": "hard",
+      "lessons": [
+        "m05.api-tests"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "This stock is empty. The API answers 404 for an unknown SKU, 409 when there is not enough stock, and 422 for data that is not valid. The smallest valid amount is 1. What does this code print?",
+        "pt-BR": "Este estoque está vazio. A API responde 404 para um SKU desconhecido, 409 quando não há estoque suficiente e 422 para dados que não são válidos. A menor quantidade válida é 1. O que este código imprime?",
+        "es": "Este inventario está vacío. La API responde 404 para un SKU desconocido, 409 cuando no hay existencias suficientes y 422 para datos que no son válidos. La menor cantidad válida es 1. ¿Qué imprime este código?"
+      },
+      "code": "from fastapi.testclient import TestClient\n\nfrom stockroom.api import create_app\nfrom stockroom.stock import Stock\n\nclient = TestClient(create_app(Stock()))\nresponse = client.post(\"/products/CAB-001/removals\", json={\"amount\": 0})\nprint(response.status_code)",
+      "answer": "422",
+      "explanation": {
+        "en": "The request has two problems: the SKU does not exist, and the amount is not valid. FastAPI checks the data before our function runs, so nobody looks for the SKU, and the answer is not 404. To test 404, send a valid amount: one invalid thing at a time.",
+        "pt-BR": "A requisição tem dois problemas: o SKU não existe, e a quantidade não é válida. O FastAPI confere os dados antes de executar a nossa função, então ninguém procura o SKU, e a resposta não é 404. Para testar o 404, envie uma quantidade válida: uma coisa inválida de cada vez.",
+        "es": "La petición tiene dos problemas: el SKU no existe, y la cantidad no es válida. FastAPI comprueba los datos antes de ejecutar nuestra función, así que nadie busca el SKU, y la respuesta no es 404. Para probar el 404, envía una cantidad válida: una sola cosa inválida cada vez."
+      },
+      "check": {
+        "code": "from fastapi.testclient import TestClient\n\nfrom stockroom.api import create_app\nfrom stockroom.stock import Stock\n\nclient = TestClient(create_app(Stock()))\nresponse = client.post(\"/products/CAB-001/removals\", json={\"amount\": 0})\nprint(response.status_code)",
+        "output": "422"
+      }
+    },
+    {
+      "id": "quiz-mid-10",
+      "seniority": "mid-level",
+      "difficulty": "hard",
+      "lessons": [
+        "m06.reading-tracebacks"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "The file contains `[{\"sku\": \"CAB-001\"}]`, and `load` fails. The traceback shows two exceptions. Where is the origin of the problem?",
+        "pt-BR": "O arquivo contém `[{\"sku\": \"CAB-001\"}]`, e `load` falha. O traceback mostra duas exceções. Onde está a origem do problema?",
+        "es": "El archivo contiene `[{\"sku\": \"CAB-001\"}]`, y `load` falla. El traceback muestra dos excepciones. ¿Dónde está el origen del problema?"
+      },
+      "code": "def load(path):\n    \"\"\"Return the stock saved in path.\"\"\"\n    try:\n        items = json.loads(path.read_text(encoding=\"utf-8\"))\n        if not isinstance(items, list):\n            raise ValueError(\"the file must contain a list of products\")\n        return Stock(Product(**item) for item in items)\n    except (ValueError, TypeError) as error:\n        raise ValueError(f\"{path.name} is not a valid stock file\") from error",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "In the first exception: a `ValueError`, because the text is not JSON",
+            "pt-BR": "Na primeira exceção: um `ValueError`, porque o texto não é JSON",
+            "es": "En la primera excepción: un `ValueError`, porque el texto no es JSON"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "In the last exception: a `ValueError`, because the name of the file is wrong",
+            "pt-BR": "Na última exceção: um `ValueError`, porque o nome do arquivo está errado",
+            "es": "En la última excepción: un `ValueError`, porque el nombre del archivo está mal"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "In the last exception: a second defect, in the code that handles the first",
+            "pt-BR": "Na última exceção: um segundo defeito, no código que trata a primeira",
+            "es": "En la última excepción: un segundo defecto, en el código que trata la primera"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "In the first exception: a `TypeError`, because fields are missing",
+            "pt-BR": "Na primeira exceção: um `TypeError`, porque faltam campos",
+            "es": "En la primera excepción: un `TypeError`, porque faltan campos"
+          }
+        }
+      ],
+      "answer": "d",
+      "explanation": {
+        "en": "The text is valid JSON and it is a list, so the first lines work. `Product(**item)` fails with `TypeError`, because the name and the two numbers are missing. The code catches it and explains it with `from error`. The last exception says what the program reported, and the origin is above it.",
+        "pt-BR": "O texto é um JSON válido e é uma lista, então as primeiras linhas funcionam. `Product(**item)` falha com `TypeError`, porque faltam o nome e os dois números. O código captura esse erro e o explica com `from error`. A última exceção diz o que o programa informou, e a origem está acima dela.",
+        "es": "El texto es un JSON válido y es una lista, así que las primeras líneas funcionan. `Product(**item)` falla con `TypeError`, porque faltan el nombre y los dos números. El código captura ese error y lo explica con `from error`. La última excepción dice lo que informó el programa, y el origen está encima."
+      },
+      "check": {
+        "code": "import tempfile\nfrom pathlib import Path\n\nfrom stockroom.storage import load\n\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder, \"stock.json\")\n    path.write_text('[{\"sku\": \"CAB-001\"}]', encoding=\"utf-8\")\n    try:\n        load(path)\n    except ValueError as error:\n        print(type(error.__cause__).__name__, \"then\", type(error).__name__)",
+        "output": "TypeError then ValueError"
+      }
+    },
+    {
+      "id": "quiz-mid-11",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m06.bisecting-history"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "You will run `git bisect run` with a new test as the check. Why must the file of the test be in no commit?",
+        "pt-BR": "Você vai executar `git bisect run` com um teste novo como verificação. Por que o arquivo do teste não pode estar em nenhum commit?",
+        "es": "Vas a ejecutar `git bisect run` con una prueba nueva como comprobación. ¿Por qué el archivo de la prueba no debe estar en ningún commit?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Because Git changes the files at each step, and an older commit would not have the test",
+            "pt-BR": "Porque o Git troca os arquivos a cada passo, e um commit antigo não teria o teste",
+            "es": "Porque Git cambia los archivos en cada paso, y un commit antiguo no tendría la prueba"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Because Git reads the exit code of pytest only for files that it does not follow",
+            "pt-BR": "Porque o Git só lê o código de saída do pytest para arquivos que ele não acompanha",
+            "es": "Porque Git solo lee el código de salida de pytest para archivos que no sigue"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Because the commit with the test would be the last one, and Git would call it bad",
+            "pt-BR": "Porque o commit com o teste seria o último, e o Git o consideraria ruim",
+            "es": "Porque el commit con la prueba sería el último, y Git lo consideraría malo"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Because pytest does not find new tests in the files of an older commit",
+            "pt-BR": "Porque o pytest não encontra testes novos nos arquivos de um commit antigo",
+            "es": "Porque pytest no encuentra pruebas nuevas en los archivos de un commit antiguo"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "Git replaces the files of the folder with those of the commit that it is checking. If the test were in a recent commit, it would not exist in the older ones, and the command would fail there for the wrong reason. Git leaves a file that is in no commit where it is.",
+        "pt-BR": "O Git troca os arquivos da pasta pelos do commit que está conferindo. Se o teste estivesse em um commit recente, ele não existiria nos mais antigos, e lá o comando falharia pelo motivo errado. Um arquivo que não está em nenhum commit, o Git deixa onde está.",
+        "es": "Git cambia los archivos de la carpeta por los del commit que está comprobando. Si la prueba estuviera en un commit reciente, no existiría en los más antiguos, y allí el comando fallaría por el motivo equivocado. Git deja en su sitio un archivo que no está en ningún commit."
+      }
+    },
+    {
+      "id": "quiz-mid-12",
+      "seniority": "mid-level",
+      "difficulty": "hard",
+      "lessons": [
+        "m06.regression-tests",
+        "m06.reducing-the-case"
+      ],
+      "type": "boolean",
+      "prompt": {
+        "en": "An old version of `remove_all` took the units of one product at a time, in the order of the dictionary, and stopped at the first refusal. This regression test fails on that version.",
+        "pt-BR": "Uma versão antiga de `remove_all` retirava as unidades de um produto por vez, na ordem do dicionário, e parava na primeira recusa. Este teste de regressão falha nessa versão.",
+        "es": "Una versión antigua de `remove_all` retiraba las unidades de un producto cada vez, en el orden del diccionario, y se detenía en el primer rechazo. Esta prueba de regresión falla en esa versión."
+      },
+      "code": "def test_a_refused_order_changes_nothing():\n    stock = Stock([\n        Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4),\n        Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5),\n    ])\n    with pytest.raises(InsufficientStock):\n        stock.remove_all({\"MOU-001\": 5, \"CAB-001\": 4})\n    assert stock.get(\"CAB-001\").quantity == 10",
+      "answer": false,
+      "explanation": {
+        "en": "The mouse comes first and refuses at once, so the old version never touches the cable, and the test passes with the defect. The cable must come first: its units leave, and then the mouse refuses. Seeing the test fail before the correction would have shown the mistake.",
+        "pt-BR": "O mouse vem primeiro e recusa logo, então a versão antiga nem toca no cabo, e o teste passa com o defeito. O cabo precisa vir primeiro: as unidades dele saem, e depois o mouse recusa. Ver o teste falhar antes da correção teria mostrado o engano.",
+        "es": "El ratón va primero y rechaza enseguida, así que la versión antigua ni toca el cable, y la prueba pasa con el defecto. El cable debe ir primero: sus unidades salen, y después el ratón rechaza. Ver fallar la prueba antes de la corrección habría mostrado el error."
+      },
+      "check": {
+        "code": "from stockroom.rules import InsufficientStock, Product\nfrom stockroom.stock import Stock\n\n\nclass OldStock(Stock):\n    def remove_all(self, amounts):\n        for sku, amount in amounts.items():\n            self.remove(sku, amount)\n\n\nfor amounts in ({\"MOU-001\": 5, \"CAB-001\": 4}, {\"CAB-001\": 4, \"MOU-001\": 5}):\n    stock = OldStock([\n        Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4),\n        Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5),\n    ])\n    try:\n        stock.remove_all(amounts)\n    except InsufficientStock:\n        print(next(iter(amounts)), \"first, cable:\", stock.get(\"CAB-001\").quantity)",
+        "output": "MOU-001 first, cable: 10\nCAB-001 first, cable: 6"
+      }
+    },
+    {
+      "id": "quiz-senior-01",
+      "seniority": "senior",
+      "difficulty": "easy",
+      "lessons": [
+        "m07.line-and-branch-coverage"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "This is the only test of `sign`. What does a report with line and branch coverage say about the function?",
+        "pt-BR": "Este é o único teste de `sign`. O que um relatório com cobertura de linhas e de ramos diz sobre a função?",
+        "es": "Esta es la única prueba de `sign`. ¿Qué dice sobre la función un informe con cobertura de líneas y de ramas?"
+      },
+      "code": "from stockroom.rules import Product\n\nCABLE = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\n\n\ndef sign(product, on_sale):\n    text = product.name\n    if on_sale:\n        text = \"SALE \" + text\n    return text\n\n\ndef test_a_product_on_sale_has_a_sign():\n    assert sign(CABLE, on_sale=True) == \"SALE USB cable\"",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "No line is missing, and no branch is missing",
+            "pt-BR": "Não falta nenhuma linha, e não falta nenhum dos dois ramos",
+            "es": "No falta ninguna línea, y no falta ninguna de las dos ramas"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No line is missing, and one of the two branches is missing",
+            "pt-BR": "Não falta nenhuma linha, e falta um dos dois ramos",
+            "es": "No falta ninguna línea, y falta una de las dos ramas"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "One line is missing, and one of the two branches is missing",
+            "pt-BR": "Falta uma linha, e falta um dos dois ramos",
+            "es": "Falta una línea, y falta una de las dos ramas"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "One line is missing, and no branch is missing",
+            "pt-BR": "Falta uma linha, e não falta nenhum dos dois ramos",
+            "es": "Falta una línea, y no falta ninguna de las dos ramas"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "The condition is true, so every line runs, and line coverage is satisfied. The `if` has a second way out, in which the code skips the block, and nobody tried it. Without `--cov-branch`, the report would show 100% and hide this.",
+        "pt-BR": "A condição é verdadeira, então todas as linhas são executadas, e a cobertura de linhas fica satisfeita. O `if` tem uma segunda saída, em que o código pula o bloco, e ninguém a experimentou. Sem `--cov-branch`, o relatório mostraria 100% e esconderia isso.",
+        "es": "La condición es verdadera, así que se ejecutan todas las líneas, y la cobertura de líneas queda satisfecha. El `if` tiene una segunda salida, en la que el código se salta el bloque, y nadie la probó. Sin `--cov-branch`, el informe mostraría 100% y ocultaría esto."
+      },
+      "check": {
+        "code": "import json\nimport runpy\nimport tempfile\nfrom pathlib import Path\n\nimport coverage\n\nCODE = \"\"\"from stockroom.rules import Product\n\nCABLE = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\n\n\ndef sign(product, on_sale):\n    text = product.name\n    if on_sale:\n        text = \"SALE \" + text\n    return text\n\n\ndef test_a_product_on_sale_has_a_sign():\n    assert sign(CABLE, on_sale=True) == \"SALE USB cable\"\n\n\ntest_a_product_on_sale_has_a_sign()\n\"\"\"\n\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder).resolve() / \"sign.py\"\n    path.write_text(CODE, encoding=\"utf-8\")\n    measure = coverage.Coverage(branch=True, data_file=None, config_file=False, include=[str(path)])\n    measure.start()\n    runpy.run_path(str(path))\n    measure.stop()\n    measure.json_report(outfile=str(Path(folder, \"report.json\")))\n    totals = json.loads(Path(folder, \"report.json\").read_text(encoding=\"utf-8\"))[\"totals\"]\nprint(\"lines missing:\", totals[\"missing_lines\"])\nprint(\"branches covered:\", totals[\"covered_branches\"], \"of\", totals[\"num_branches\"])",
+        "output": "lines missing: 0\nbranches covered: 1 of 2"
+      }
+    },
+    {
+      "id": "quiz-senior-02",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m07.planted-defects",
+        "m07.what-coverage-misses",
+        "m02.decision-tables"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "This suite has full line and branch coverage of `decide_order`. Which planted defect survives it?",
+        "pt-BR": "Esta suíte tem cobertura total de linhas e ramos de `decide_order`. Qual defeito plantado sobrevive a ela?",
+        "es": "Esta suite tiene cobertura total de líneas y ramas de `decide_order`. ¿Qué defecto plantado sobrevive a ella?"
+      },
+      "code": "CABLE = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\n\n\n@pytest.mark.parametrize((\"amount\", \"paid\", \"backorder_allowed\", \"expected\"), [\n    (10, True, False, \"ship\"),\n    (10, False, False, \"hold\"),\n    (11, True, True, \"backorder\"),\n    (11, False, False, \"reject\"),\n])\ndef test_decide_order(amount, paid, backorder_allowed, expected):\n    assert decide_order(CABLE, amount, paid=paid,\n                        backorder_allowed=backorder_allowed) == expected\n\n\n# The code under test, at the end of decide_order:\n#     if amount <= product.quantity:\n#         return \"ship\" if paid else \"hold\"\n#     return \"backorder\" if backorder_allowed else \"reject\"",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "`if amount < product.quantity:`",
+            "pt-BR": "`if amount < product.quantity:`",
+            "es": "`if amount < product.quantity:`"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "`return \"ship\" if backorder_allowed else \"hold\"`",
+            "pt-BR": "`return \"ship\" if backorder_allowed else \"hold\"`",
+            "es": "`return \"ship\" if backorder_allowed else \"hold\"`"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "`return \"backorder\" if paid else \"reject\"`",
+            "pt-BR": "`return \"backorder\" if paid else \"reject\"`",
+            "es": "`return \"backorder\" if paid else \"reject\"`"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "`return \"reject\" if backorder_allowed else \"backorder\"`",
+            "pt-BR": "`return \"reject\" if backorder_allowed else \"backorder\"`",
+            "es": "`return \"reject\" if backorder_allowed else \"backorder\"`"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "In both cases with 11 units, `paid` and `backorder_allowed` have the same value, so the code may look at the wrong one and still be right. A case with 11 units, `paid=True` and `backorder_allowed=False` separates them. The change to `<` does not survive, because the suite has the boundary of 10 units.",
+        "pt-BR": "Nos dois casos com 11 unidades, `paid` e `backorder_allowed` têm o mesmo valor, então o código pode olhar para o errado e ainda acertar. Um caso com 11 unidades, `paid=True` e `backorder_allowed=False` separa os dois. A troca por `<` não sobrevive, porque a suíte tem o limite de 10 unidades.",
+        "es": "En los dos casos con 11 unidades, `paid` y `backorder_allowed` tienen el mismo valor, así que el código puede mirar el equivocado y aun así acertar. Un caso con 11 unidades, `paid=True` y `backorder_allowed=False` los separa. El cambio a `<` no sobrevive, porque la suite tiene el límite de 10 unidades."
+      },
+      "check": {
+        "code": "from pathlib import Path\n\nfrom stockroom.rules import Product\n\nCABLE = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\nCASES = [\n    (10, True, False, \"ship\"),\n    (10, False, False, \"hold\"),\n    (11, True, True, \"backorder\"),\n    (11, False, False, \"reject\"),\n]\nFIRST = \"if amount <= product.quantity:\"\nSECOND = 'return \"ship\" if paid else \"hold\"'\nTHIRD = 'return \"backorder\" if backorder_allowed else \"reject\"'\nsource = Path(\"stockroom/orders.py\").read_text(encoding=\"utf-8\")\n\nfor letter, old, new in [\n    (\"a\", FIRST, \"if amount < product.quantity:\"),\n    (\"b\", SECOND, 'return \"ship\" if backorder_allowed else \"hold\"'),\n    (\"c\", THIRD, 'return \"backorder\" if paid else \"reject\"'),\n    (\"d\", THIRD, 'return \"reject\" if backorder_allowed else \"backorder\"'),\n]:\n    assert source.count(old) == 1\n    names = {}\n    exec(source.replace(old, new), names)\n    if all(names[\"decide_order\"](CABLE, amount, paid=paid, backorder_allowed=allowed) == expected\n           for amount, paid, allowed, expected in CASES):\n        print(letter)",
+        "output": "c"
+      }
+    },
+    {
+      "id": "quiz-senior-03",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m07.order-dependence",
+        "m03.isolation-and-order"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "All three tests pass in the order of the file. Someone runs the same file from the last test to the first. How many tests fail?",
+        "pt-BR": "Os três testes passam na ordem do arquivo. Alguém executa o mesmo arquivo do último teste para o primeiro. Quantos testes falham?",
+        "es": "Las tres pruebas pasan en el orden del archivo. Alguien ejecuta el mismo archivo de la última prueba a la primera. ¿Cuántas pruebas fallan?"
+      },
+      "code": "import pytest\n\nfrom stockroom.rules import InsufficientStock, Product\nfrom stockroom.stock import Stock\n\nSTOCK = Stock([Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)])\n\n\ndef test_received_units_are_added():\n    STOCK.receive(\"CAB-001\", 5)\n    assert STOCK.get(\"CAB-001\").quantity == 15\n\n\ndef test_removed_units_leave():\n    STOCK.remove(\"CAB-001\", 5)\n    assert STOCK.get(\"CAB-001\").quantity == 10\n\n\ndef test_eleven_units_are_refused():\n    with pytest.raises(InsufficientStock):\n        STOCK.remove(\"CAB-001\", 11)",
+      "answer": "2",
+      "explanation": {
+        "en": "The refusal passes, because there are 10 units, and it changes nothing. Then 5 units leave, and the test finds 5 where it expects 10. At last 5 units arrive, and the test finds 10 where it expects 15. The refusal passes in both orders, but it also shares the stock. A fixture that creates a new `Stock` for each test corrects the file.",
+        "pt-BR": "A recusa passa, porque há 10 unidades, e não muda nada. Depois saem 5 unidades, e o teste encontra 5 onde espera 10. Por fim chegam 5 unidades, e o teste encontra 10 onde espera 15. A recusa passa nas duas ordens, mas também divide o estoque. Uma fixture que cria um `Stock` novo para cada teste corrige o arquivo.",
+        "es": "El rechazo pasa, porque hay 10 unidades, y no cambia nada. Después salen 5 unidades, y la prueba encuentra 5 donde espera 10. Al final llegan 5 unidades, y la prueba encuentra 10 donde espera 15. El rechazo pasa en los dos órdenes, pero también comparte el inventario. Una fixture que crea un `Stock` nuevo para cada prueba corrige el archivo."
+      },
+      "check": {
+        "code": "import re\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nCODE = \"\"\"import pytest\n\nfrom stockroom.rules import InsufficientStock, Product\nfrom stockroom.stock import Stock\n\nSTOCK = Stock([Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)])\n\n\ndef test_received_units_are_added():\n    STOCK.receive(\"CAB-001\", 5)\n    assert STOCK.get(\"CAB-001\").quantity == 15\n\n\ndef test_removed_units_leave():\n    STOCK.remove(\"CAB-001\", 5)\n    assert STOCK.get(\"CAB-001\").quantity == 10\n\n\ndef test_eleven_units_are_refused():\n    with pytest.raises(InsufficientStock):\n        STOCK.remove(\"CAB-001\", 11)\n\"\"\"\n\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder).resolve() / \"test_stock.py\"\n    path.write_text(CODE, encoding=\"utf-8\")\n    result = subprocess.run(\n        [sys.executable, \"-m\", \"pytest\", \"-q\", \"--tb=no\", \"-p\", \"no:cacheprovider\",\n         \"-c\", \"pyproject.toml\", \"--rootdir\", str(path.parent),\n         *[f\"{path}::{name}\" for name in (\n             \"test_eleven_units_are_refused\", \"test_removed_units_leave\",\n             \"test_received_units_are_added\")]],\n        capture_output=True, text=True, encoding=\"utf-8\")\nprint(re.search(r\"(\\d+) failed\", result.stdout)[1])",
+        "output": "2"
+      }
+    },
+    {
+      "id": "quiz-senior-04",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m07.flaky-tests",
+        "m01.comparing-values"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "This test passes in some runs and fails in others, even when it runs alone. What is the best correction?",
+        "pt-BR": "Este teste passa em algumas execuções e falha em outras, mesmo quando é executado sozinho. Qual é a melhor correção?",
+        "es": "Esta prueba pasa en algunas ejecuciones y falla en otras, incluso cuando se ejecuta sola. ¿Cuál es la mejor corrección?"
+      },
+      "code": "def names_to_count(stock):\n    \"\"\"Return each product name once. The order is not promised.\"\"\"\n    return list({product.name for product in stock.products()})\n\n\ndef test_each_name_appears_once():\n    stock = Stock([\n        Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4),\n        Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5),\n    ])\n    assert names_to_count(stock) == [\"Mouse\", \"USB cable\"]",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Set `PYTHONHASHSEED` to a fixed value on the computer that runs the CI",
+            "pt-BR": "Definir `PYTHONHASHSEED` com um valor fixo no computador que executa o CI",
+            "es": "Definir `PYTHONHASHSEED` con un valor fijo en la computadora que ejecuta la CI"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Run the test up to three times and accept it when one run passes",
+            "pt-BR": "Executar o teste até três vezes e aceitá-lo quando uma execução passar",
+            "es": "Ejecutar la prueba hasta tres veces y aceptarla cuando una ejecución pase"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Check only that `len(names_to_count(stock))` is equal to 2",
+            "pt-BR": "Conferir só que `len(names_to_count(stock))` é igual a 2",
+            "es": "Comprobar solo que `len(names_to_count(stock))` es igual a 2"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Compare `sorted(names_to_count(stock))` with the sorted list of names",
+            "pt-BR": "Comparar `sorted(names_to_count(stock))` com a lista ordenada de nomes",
+            "es": "Comparar `sorted(names_to_count(stock))` con la lista ordenada de nombres"
+          }
+        }
+      ],
+      "answer": "d",
+      "explanation": {
+        "en": "The names come from a set, and the order of a set of texts may change between runs. The rule does not promise an order, so the test must not demand one. A fixed `PYTHONHASHSEED` makes the result repeat, but the test still demands an order that nobody promised, and fails on any computer without that setting.",
+        "pt-BR": "Os nomes vêm de um conjunto, e a ordem de um conjunto de textos pode mudar entre execuções. A regra não promete uma ordem, então o teste não deve exigir uma. Um `PYTHONHASHSEED` fixo faz o resultado se repetir, mas o teste continua exigindo uma ordem que ninguém prometeu, e falha em qualquer computador sem essa configuração.",
+        "es": "Los nombres vienen de un conjunto, y el orden de un conjunto de textos puede cambiar entre ejecuciones. La regla no promete un orden, así que la prueba no debe exigirlo. Un `PYTHONHASHSEED` fijo hace que el resultado se repita, pero la prueba sigue exigiendo un orden que nadie prometió, y falla en cualquier computadora sin esa configuración."
+      },
+      "check": {
+        "code": "import os\nimport subprocess\nimport sys\n\nCODE = 'print(list({\"USB cable\", \"Mouse\"}))'\noutputs = set()\nfor seed in range(6):\n    environment = os.environ | {\"PYTHONHASHSEED\": str(seed)}\n    outputs.add(subprocess.run([sys.executable, \"-c\", CODE], env=environment,\n                               capture_output=True, text=True).stdout.strip())\nfor output in sorted(outputs):\n    print(output)",
+        "output": "['Mouse', 'USB cable']\n['USB cable', 'Mouse']"
+      }
+    },
+    {
+      "id": "quiz-senior-05",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m07.slow-suites",
+        "m05.choosing-the-level"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "Thirty tests check the amounts that `remove` accepts. Each one starts `python -m stockroom` in a new process, and together they take 15 seconds. What is the best plan?",
+        "pt-BR": "Trinta testes conferem as quantidades que `remove` aceita. Cada um inicia `python -m stockroom` em um processo novo, e juntos eles levam 15 segundos. Qual é o melhor plano?",
+        "es": "Treinta pruebas comprueban las cantidades que acepta `remove`. Cada una inicia `python -m stockroom` en un proceso nuevo, y juntas tardan 15 segundos. ¿Cuál es el mejor plan?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Test the amounts on the rule, keep one test with a process, and compare planted defects",
+            "pt-BR": "Testar as quantidades na regra, manter um teste com processo e comparar defeitos plantados",
+            "es": "Probar las cantidades en la regla, conservar una prueba con proceso y comparar defectos plantados"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Mark the thirty tests with `slow` and run them only before a new version is delivered",
+            "pt-BR": "Marcar os trinta testes com `slow` e executá-los só antes de entregar uma versão nova",
+            "es": "Marcar las treinta pruebas con `slow` y ejecutarlas solo antes de entregar una versión nueva"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Keep the thirty tests and let them share one database, with a fixture of scope `session`",
+            "pt-BR": "Manter os trinta testes e fazê-los dividir um banco, com uma fixture de escopo `session`",
+            "es": "Conservar las treinta pruebas y hacer que compartan una base, con una fixture de alcance `session`"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Keep one test with a valid amount and delete the others, because they start the same process",
+            "pt-BR": "Manter um teste com uma quantidade válida e excluir os outros, que iniciam o mesmo processo",
+            "es": "Conservar una prueba con una cantidad válida y eliminar las demás, que inician el mismo proceso"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "The rule needs no process, so its cases can run in memory in a moment. What only exists in the process, the start of the program, needs one test. Planted defects before and after give evidence that no protection was lost. With `slow`, the tests cost the same, and a defect in the rule is found later.",
+        "pt-BR": "A regra não precisa de um processo, então os casos dela podem ser executados na memória em um instante. O que só existe no processo, o início do programa, precisa de um teste. Defeitos plantados antes e depois dão evidência de que nenhuma proteção se perdeu. Com `slow`, os testes custam o mesmo, e um defeito na regra é encontrado mais tarde.",
+        "es": "La regla no necesita un proceso, así que sus casos pueden ejecutarse en memoria en un instante. Lo que solo existe en el proceso, el inicio del programa, necesita una prueba. Defectos plantados antes y después dan evidencia de que no se perdió protección. Con `slow`, las pruebas cuestan lo mismo, y un defecto en la regla se detecta más tarde."
+      }
+    },
+    {
+      "id": "quiz-senior-06",
+      "seniority": "senior",
+      "difficulty": "easy",
+      "lessons": [
+        "m08.refactoring-with-tests"
+      ],
+      "type": "boolean",
+      "prompt": {
+        "en": "This change is a refactoring: for every valid order, the answer is the same as before.",
+        "pt-BR": "Esta mudança é uma refatoração: para todo pedido válido, a resposta é a mesma de antes.",
+        "es": "Este cambio es una refactorización: para todo pedido válido, la respuesta es la misma de antes."
+      },
+      "code": "# Before, at the end of decide_order:\n    if amount <= product.quantity:\n        return \"ship\" if paid else \"hold\"\n    return \"backorder\" if backorder_allowed else \"reject\"\n\n# After:\n    if amount > product.quantity:\n        return \"backorder\" if backorder_allowed else \"reject\"\n    return \"ship\" if paid else \"hold\"",
+      "answer": true,
+      "explanation": {
+        "en": "The condition was turned around and the two answers changed places, so the result is the same, also at the boundary: `amount > product.quantity` is false exactly when `amount <= product.quantity` is true. With `>=` the boundary would move, and it would no longer be a refactoring. The tests must stay unchanged and green.",
+        "pt-BR": "A condição foi invertida e as duas respostas trocaram de lugar, então o resultado é o mesmo, também no limite: `amount > product.quantity` é falso exatamente quando `amount <= product.quantity` é verdadeiro. Com `>=`, o limite mudaria, e já não seria uma refatoração. Os testes devem continuar sem mudanças e verdes.",
+        "es": "La condición se invirtió y las dos respuestas cambiaron de lugar, así que el resultado es el mismo, también en el límite: `amount > product.quantity` es falso exactamente cuando `amount <= product.quantity` es verdadero. Con `>=`, el límite se movería, y ya no sería una refactorización. Las pruebas deben seguir sin cambios y en verde."
+      },
+      "check": {
+        "code": "from itertools import product as combinations\n\nfrom stockroom.orders import decide_order\nfrom stockroom.rules import Product\n\n\ndef after(product, amount, *, paid, backorder_allowed):\n    if amount > product.quantity:\n        return \"backorder\" if backorder_allowed else \"reject\"\n    return \"ship\" if paid else \"hold\"\n\n\ndifferent = 0\nfor quantity, amount, paid, allowed in combinations(range(12), range(1, 14), (True, False),\n                                                    (True, False)):\n    mouse = Product(\"MOU-001\", \"Mouse\", quantity=quantity, reorder_point=2)\n    options = {\"paid\": paid, \"backorder_allowed\": allowed}\n    different += decide_order(mouse, amount, **options) != after(mouse, amount, **options)\nprint(\"different answers:\", different)",
+        "output": "different answers: 0"
+      }
+    },
+    {
+      "id": "quiz-senior-07",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m08.legacy-code"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "This function has no written rule, and you will record what it does today in a characterization test. What does the last line print?",
+        "pt-BR": "Esta função não tem regra escrita, e você vai registrar o que ela faz hoje em um teste de caracterização. O que a última linha imprime?",
+        "es": "Esta función no tiene una regla escrita, y vas a registrar lo que hace hoy en una prueba de caracterización. ¿Qué imprime la última línea?"
+      },
+      "code": "def label(p, w=20, f=0):\n    s = p.name.strip().upper()\n    if len(s) > w:\n        s = s[:w - 1] + \".\"\n    if f == 1:\n        s = s + \" x\" + str(p.quantity)\n    else:\n        if p.quantity == 0:\n            s = \"OUT \" + s\n        elif p.quantity <= p.reorder_point:\n            s = \"* \" + s\n    return p.sku[4:] + \" \" + s\n\n\ncable = Product(\"CAB-001\", \"USB cable\", quantity=0, reorder_point=4)\nprint(label(cable, w=8, f=1))",
+      "answer": "001 USB CAB. x0",
+      "explanation": {
+        "en": "The name has 9 letters and spaces and the limit is 8, so 7 remain, with a period. With `f=1` the function writes the units and never looks at the mark `OUT`, even with 0 units. This may surprise you, but the test records it as it is. To correct it is a separate decision.",
+        "pt-BR": "O nome tem 9 letras e espaços e o limite é 8, então restam 7, com um ponto. Com `f=1`, a função escreve as unidades e nunca chega à marca `OUT`, mesmo com 0 unidades. Isso pode surpreender, mas o teste o registra como é. Corrigir é uma decisão separada.",
+        "es": "El nombre tiene 9 letras y espacios y el límite es 8, así que quedan 7, con un punto. Con `f=1`, la función escribe las unidades y nunca llega a la marca `OUT`, incluso con 0 unidades. Puede sorprender, pero la prueba lo registra como es. Corregirlo es una decisión aparte."
+      },
+      "check": {
+        "code": "from stockroom.labels import label\nfrom stockroom.rules import Product\n\ncable = Product(\"CAB-001\", \"USB cable\", quantity=0, reorder_point=4)\nprint(label(cable, w=8, f=1))",
+        "output": "001 USB CAB. x0"
+      }
+    },
+    {
+      "id": "quiz-senior-08",
+      "seniority": "senior",
+      "difficulty": "easy",
+      "lessons": [
+        "m08.tdd-cycle"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "You work with TDD. You write a test for a new rule, run it before you change the code, and it passes. What do you do now?",
+        "pt-BR": "Você trabalha com TDD. Escreve um teste para uma regra nova, executa-o antes de mudar o código, e ele passa. O que você faz agora?",
+        "es": "Trabajas con TDD. Escribes una prueba para una regla nueva, la ejecutas antes de cambiar el código, y pasa. ¿Qué haces ahora?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Go on to the next case, because the aim of the cycle is a green suite",
+            "pt-BR": "Seguir para o próximo caso, porque o objetivo do ciclo é uma suíte verde",
+            "es": "Seguir con el caso siguiente, porque el objetivo del ciclo es una suite en verde"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Write the code of the rule anyway, so that it is explicit in the function",
+            "pt-BR": "Escrever o código da regra mesmo assim, para que fique explícito na função",
+            "es": "Escribir el código de la regla de todos modos, para que quede explícito en la función"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Find out why: does the rule already exist, or can the test not fail?",
+            "pt-BR": "Descobrir o motivo: a regra já existe, ou o teste não consegue falhar?",
+            "es": "Averiguar el motivo: ¿la regla ya existe, o la prueba no puede fallar?"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Delete the test, because a rule that already works needs no protection",
+            "pt-BR": "Excluir o teste, porque uma regra que já funciona não precisa de proteção",
+            "es": "Eliminar la prueba, porque una regla que ya funciona no necesita protección"
+          }
+        }
+      ],
+      "answer": "c",
+      "explanation": {
+        "en": "A test that never failed has not shown that it can detect anything. Either the rule already exists, and the test may stay, or the test does not check what you think. Breaking the code on purpose tells which. To go on to the next case would leave this doubt in the suite.",
+        "pt-BR": "Um teste que nunca falhou não mostrou que consegue detectar alguma coisa. Ou a regra já existe, e o teste pode ficar, ou o teste não confere o que você pensa. Quebrar o código de propósito diz qual das duas. Seguir para o próximo caso deixaria essa dúvida na suíte.",
+        "es": "Una prueba que nunca falló no ha mostrado que pueda detectar algo. O la regla ya existe, y la prueba puede quedarse, o la prueba no comprueba lo que crees. Romper el código a propósito dice cuál de las dos. Seguir con el caso siguiente dejaría esa duda en la suite."
+      }
+    },
+    {
+      "id": "quiz-senior-09",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m08.risk-based-strategy"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "A shop uses Stockroom, and you have one day to add tests. According to the risk, which of these problems do you test first?",
+        "pt-BR": "Uma loja usa o Stockroom, e você tem um dia para acrescentar testes. Segundo o risco, qual destes problemas você testa primeiro?",
+        "es": "Una tienda usa Stockroom, y tienes un día para añadir pruebas. Según el riesgo, ¿cuál de estos problemas pruebas primero?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The database is locked twice a week, and the command stops with an error message",
+            "pt-BR": "O banco fica bloqueado duas vezes por semana, e o comando para com uma mensagem de erro",
+            "es": "La base queda bloqueada dos veces por semana, y el comando se detiene con un mensaje de error"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The weekly import of files from three suppliers may drop a good row without a message",
+            "pt-BR": "A importação semanal de arquivos de três fornecedores pode perder uma linha boa sem mensagem",
+            "es": "La importación semanal de archivos de tres proveedores puede perder una fila buena sin mensaje"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The columns of `list` lose their alignment with quantities of more than five digits",
+            "pt-BR": "As colunas de `list` perdem o alinhamento com quantidades de mais de cinco dígitos",
+            "es": "Las columnas de `list` pierden la alineación con cantidades de más de cinco dígitos"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The label of a product with a long name is cut in the middle of a word",
+            "pt-BR": "A etiqueta de um produto com nome longo é cortada no meio de uma palavra",
+            "es": "La etiqueta de un producto con un nombre largo se corta en medio de una palabra"
+          }
+        }
+      ],
+      "answer": "b",
+      "explanation": {
+        "en": "A product that disappears in silence has high impact, because the stock is wrong and nobody notices. It is also likely: the files come every week from several people. The locked database is frequent too, but the program stops and says so, nothing is lost, and the person tries again.",
+        "pt-BR": "Um produto que some em silêncio tem impacto alto, porque o estoque fica errado e ninguém percebe. Também é provável: os arquivos chegam toda semana, de várias pessoas. O banco bloqueado também é frequente, mas o programa para e avisa, nada se perde, e a pessoa tenta de novo.",
+        "es": "Un producto que desaparece en silencio tiene un impacto alto, porque el inventario queda mal y nadie lo nota. También es probable: los archivos llegan cada semana, de varias personas. La base bloqueada también es frecuente, pero el programa se detiene y avisa, no se pierde nada, y la persona lo intenta de nuevo."
+      }
+    },
+    {
+      "id": "quiz-senior-10",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m08.reviewing-tests",
+        "m02.state-after-failure"
+      ],
+      "type": "choice",
+      "prompt": {
+        "en": "You review this test, which passes. Which comment matters most?",
+        "pt-BR": "Você revisa este teste, que passa. Qual comentário é o mais importante?",
+        "es": "Revisas esta prueba, que pasa. ¿Qué comentario es el más importante?"
+      },
+      "code": "def test_a_refused_removal_changes_nothing():\n    stock = Stock([Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)])\n    before = stock\n\n    with pytest.raises(InsufficientStock):\n        stock.remove(\"CAB-001\", 11)\n\n    assert stock == before",
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "`before` is the same object as `stock`. Keep `stock.products()` instead",
+            "pt-BR": "`before` é o mesmo objeto que `stock`. Guarde `stock.products()` no lugar dele",
+            "es": "`before` es el mismo objeto que `stock`. Guarda `stock.products()` en su lugar"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "`pytest.raises` has no `match`. Add the message, because the type is not enough",
+            "pt-BR": "`pytest.raises` não tem `match`. Acrescente a mensagem, porque o tipo não basta",
+            "es": "`pytest.raises` no tiene `match`. Añade el mensaje, porque el tipo no es suficiente"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The test checks two things. Split it, with one `assert` in each new test",
+            "pt-BR": "O teste confere duas coisas. Divida-o, com um `assert` em cada teste novo",
+            "es": "La prueba comprueba dos cosas. Divídela, con un `assert` en cada prueba nueva"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The name is too long. Shorten it to `test_remove`, the method that is called",
+            "pt-BR": "O nome é longo demais. Encurte-o para `test_remove`, o método que é chamado",
+            "es": "El nombre es demasiado largo. Acórtalo a `test_remove`, el método que se llama"
+          }
+        }
+      ],
+      "answer": "a",
+      "explanation": {
+        "en": "`before = stock` gives a second name to the same object. If the removal changed the stock, both names would show the change, and the last line would still pass. The first question of a review is whether the test can fail. A `match` would check the message better, but it would not repair the promise in the name.",
+        "pt-BR": "`before = stock` dá um segundo nome ao mesmo objeto. Se a retirada mudasse o estoque, os dois nomes mostrariam a mudança, e a última linha ainda passaria. A primeira pergunta de uma revisão é se o teste consegue falhar. Um `match` conferiria melhor a mensagem, mas não consertaria a promessa do nome.",
+        "es": "`before = stock` da un segundo nombre al mismo objeto. Si la retirada cambiara el inventario, los dos nombres mostrarían el cambio, y la última línea seguiría pasando. La primera pregunta de una revisión es si la prueba puede fallar. Un `match` comprobaría mejor el mensaje, pero no arreglaría la promesa del nombre."
+      },
+      "check": {
+        "code": "from stockroom.rules import Product\nfrom stockroom.stock import Stock\n\nstock = Stock([Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)])\nbefore, products = stock, stock.products()\nstock.remove(\"CAB-001\", 1)\nprint(\"same object:\", stock == before)\nprint(\"list of products:\", stock.products() == products)",
+        "output": "same object: True\nlist of products: False"
+      }
+    },
+    {
+      "id": "quiz-senior-11",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m08.suite-in-ci"
+      ],
+      "type": "text",
+      "prompt": {
+        "en": "A test fails only in the Windows job. To reproduce it on any system, you write the file with the line endings of Windows. `path` is a file in a temporary folder. What does this code print?",
+        "pt-BR": "Um teste falha só no job do Windows. Para reproduzi-lo em qualquer sistema, você escreve o arquivo com as quebras de linha do Windows. `path` é um arquivo em uma pasta temporária. O que este código imprime?",
+        "es": "Una prueba falla solo en el job de Windows. Para reproducirla en cualquier sistema, escribes el archivo con los finales de línea de Windows. `path` es un archivo en una carpeta temporal. ¿Qué imprime este código?"
+      },
+      "code": "path.write_text(\"CAB-001\\nMOU-001\\n\", encoding=\"utf-8\", newline=\"\\r\\n\")\ntext = path.read_bytes().decode(\"utf-8\")\nprint(repr(text.split(\"\\n\")[0]))",
+      "answer": "'CAB-001\\r'",
+      "explanation": {
+        "en": "With `newline=\"\\r\\n\"`, each line ends with two characters. `read_bytes` returns them as they are, and the split at `\\n` leaves the `\\r` at the end of the SKU, so a comparison with `CAB-001` fails. `read_text` would hide the difference, because it turns both endings into `\\n`.",
+        "pt-BR": "Com `newline=\"\\r\\n\"`, cada linha termina com dois caracteres. `read_bytes` os devolve como estão, e a divisão em `\\n` deixa o `\\r` no fim do SKU, então uma comparação com `CAB-001` falha. `read_text` esconderia a diferença, porque transforma as duas quebras em `\\n`.",
+        "es": "Con `newline=\"\\r\\n\"`, cada línea termina con dos caracteres. `read_bytes` los devuelve como están, y la división en `\\n` deja el `\\r` al final del SKU, así que una comparación con `CAB-001` falla. `read_text` ocultaría la diferencia, porque convierte los dos finales en `\\n`."
+      },
+      "check": {
+        "code": "import tempfile\nfrom pathlib import Path\n\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder, \"skus.txt\")\n    path.write_text(\"CAB-001\\nMOU-001\\n\", encoding=\"utf-8\", newline=\"\\r\\n\")\n    text = path.read_bytes().decode(\"utf-8\")\n    print(repr(text.split(\"\\n\")[0]))",
+        "output": "'CAB-001\\r'"
+      }
+    },
+    {
+      "id": "quiz-senior-12",
+      "seniority": "senior",
+      "difficulty": "medium",
+      "lessons": [
+        "m08.test-maintenance",
+        "m07.planted-defects"
+      ],
+      "type": "boolean",
+      "prompt": {
+        "en": "Before you delete a test, the suite catches eight planted defects. After you delete it, the suite catches the same eight. This proves that no protection was lost.",
+        "pt-BR": "Antes de você excluir um teste, a suíte encontra oito defeitos plantados. Depois, ela encontra os mesmos oito. Isso prova que nenhuma proteção se perdeu.",
+        "es": "Antes de que elimines una prueba, la suite detecta ocho defectos plantados. Después, detecta los mismos ocho. Esto demuestra que no se perdió ninguna protección."
+      },
+      "answer": false,
+      "explanation": {
+        "en": "It is good evidence, but only for those eight defects. The deleted test may have protected a rule that none of them breaks. So read also the rule that the test checked, say which other test checks it, and write this reason in the commit message.",
+        "pt-BR": "É uma boa evidência, mas só para esses oito defeitos. O teste excluído pode ter protegido uma regra que nenhum deles quebra. Por isso, leia também a regra que o teste conferia, diga qual outro teste a confere e escreva esse motivo na mensagem do commit.",
+        "es": "Es una buena evidencia, pero solo para esos ocho defectos. La prueba eliminada puede haber protegido una regla que ninguno de ellos rompe. Por eso, lee también la regla que comprobaba la prueba, di qué otra prueba la comprueba y escribe ese motivo en el mensaje del commit."
+      }
+    }
+  ]
+}
