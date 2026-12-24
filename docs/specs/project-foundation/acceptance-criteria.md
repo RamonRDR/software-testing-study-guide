@@ -64,6 +64,21 @@ A checked item has evidence in the repository or in the PR; the others depend on
 - [x] AC-05.06 · The project's own suite catches every planted defect in the shared catalog and in the catalogs of the modules
 - [x] AC-05.07 · The English lessons, answers and reference were read together, and the translations by sample
 - [x] AC-05.08 · The guide README lists each published entry once and in order, in three languages, and the validator checks it
-- [ ] AC-05.09 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-05.10 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-05.11 · Authorized squash and check of main after the merge
+- [x] AC-05.09 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-05.10 · Codex Review and separate audit on the exact HEAD
+- [x] AC-05.11 · Authorized squash and check of main after the merge
+
+## Sprint 6
+
+- [x] AC-06.01 · M09 published with 8 projects (3 Junior, 3 Mid-level, 2 Senior) in three languages, with equal code and results
+- [x] AC-06.02 · Each project has requirements, a rubric and a separate solution with the expected result and the reasons for the decisions
+- [x] AC-06.03 · M11 published with 36 quizzes (12/12/12), 12 challenges (4/4/4), 24 technical questions (8/8/8) and 3 mock interviews (30, 45 and 60 minutes)
+- [x] AC-06.04 · Every quiz, challenge, question and stage has its answer on a separate page, linked from the statement, in three languages
+- [x] AC-06.05 · The pages of M11 come from one source, and CI refuses a page that differs from it
+- [x] AC-06.06 · The code of the quizzes runs in CI, and its output gives the published answer
+- [x] AC-06.07 · Each solution catches the defects of its exercise, and each start is reported as incomplete
+- [x] AC-06.08 · The project's own suite catches every planted defect, passes in two orders and has full branch coverage
+- [x] AC-06.09 · The English projects, quizzes, challenges, questions and interviews were read together, and the translations by sample
+- [ ] AC-06.10 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-06.11 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-06.12 · Authorized squash and check of main after the merge

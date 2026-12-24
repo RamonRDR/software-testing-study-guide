@@ -56,6 +56,23 @@ O M00 define o formato das aulas dos outros módulos. O [validador](../../../../
 
 Um exercício fica em `stockroom/practice/mNN/slug`, com `start` e `solution`. Os defeitos plantados dele vêm do [catálogo comum](../../../../stockroom/practice/defects.json) ou do `defects.json` do módulo: cada um substitui um trecho que aparece exatamente uma vez em um arquivo do Stockroom. O exercício com `anyOrder` também precisa passar do último teste para o primeiro. O [verificador](../../../../stockroom/practice/check.py) exige uma suíte que passe no código correto, sem testes pulados, e que falhe com cada defeito.
 
+## Projetos
+
+Cada projeto tem uma página em `projects/slug` e uma página de solução separada em `projects/slug/solution`. O [validador](../../../../scripts/projects.py) confere as dez seções da página, a rubrica, os links entre enunciado e solução e o código, como nas aulas. Os arquivos de prática ficam em `stockroom/practice/m09/slug`.
+
+Duas opções do verificador servem aos projetos:
+
+- `code`: a pessoa também altera um módulo do Stockroom, em `start/code`. Os testes fixos em `acceptance` e a suíte dela precisam passar nesse código. Os defeitos plantados sempre usam o código original.
+- `hashSeeds`: a suíte também precisa passar uma vez com cada um destes valores de `PYTHONHASHSEED`, que mudam a ordem dos conjuntos.
+
+## Avaliações
+
+Os arquivos JSON em [assessments](../../../../assessments/quizzes.json) são a fonte dos 36 quizzes, 12 desafios, 24 perguntas e 3 simulados de entrevista. O [script](../../../../scripts/assessments.py) confere quantidades, níveis, IDs, idiomas e links de aulas, e escreve as páginas em `quizzes`, `challenges` e `interviews`. O CI falha quando uma página difere dos dados.
+
+- IDs como `quiz-junior-01` nunca mudam. A senioridade, a dificuldade e as aulas são campos separados.
+- Um quiz tem uma escolha por letra, um valor verdadeiro ou falso, ou uma linha de texto exato. Um quiz com código também tem uma conferência: o CI a executa e compara a saída.
+- As respostas ficam sempre em uma página separada, com link no enunciado: a resposta com o motivo, a solução com a explicação ou a resposta-modelo com a rubrica.
+
 ## Learning Hub
 
 O consumidor, o lock e os casos negativos chegam no Sprint 7.

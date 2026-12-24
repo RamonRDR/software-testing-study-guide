@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 1,
+  "mocks": [
+    {
+      "id": "mock-junior",
+      "seniority": "junior",
+      "difficulty": "medium",
+      "lessons": [
+        "m01.reading-reports",
+        "m01.markers-skip-xfail",
+        "m01.arrange-act-assert",
+        "m02.boundary-values",
+        "m02.state-after-failure",
+        "m03.first-fixture"
+      ],
+      "stages": [
+        {
+          "title": {
+            "en": "Opening",
+            "pt-BR": "Abertura",
+            "es": "Apertura"
+          },
+          "minutes": 3,
+          "prompt": {
+            "en": "Tell me about one test that you wrote, at work or while you were studying. Which rule did it check, and which mistake would it find?",
+            "pt-BR": "Conte sobre um teste que você escreveu, no trabalho ou nos estudos. Qual regra ele conferia, e qual engano ele encontraria?",
+            "es": "Háblame de una prueba que escribiste, en el trabajo o estudiando. ¿Qué regla comprobaba, y qué error detectaría?"
+          },
+          "answer": {
+            "en": "While I was studying, I worked with a small inventory. One rule says that nobody can take more units than there are. My first test took 25 units from 10 and expected a refusal. It passed, but it would also pass if the code refused to take exactly 10. So I added two cases: 10 units, which must work, and 11, which must be refused. To see that they were useful, I changed `>` to `>=` in the code, and the case of 10 failed. Since then, I look for the boundary first, and I see each new test fail once.",
+            "pt-BR": "Nos estudos, trabalhei com um pequeno estoque. Uma regra diz que ninguém pode retirar mais unidades do que há. Meu primeiro teste retirava 25 unidades de 10 e esperava uma recusa. Ele passava, mas também passaria se o código recusasse retirar exatamente 10. Então acrescentei dois casos: 10 unidades, que deve funcionar, e 11, que deve ser recusado. Para ver se eram úteis, troquei `>` por `>=` no código, e o caso de 10 falhou. Desde então, procuro primeiro o limite e vejo cada teste novo falhar uma vez.",
+            "es": "Mientras estudiaba, trabajé con un pequeño inventario. Una regla dice que nadie puede retirar más unidades de las que hay. Mi primera prueba retiraba 25 unidades de 10 y esperaba un rechazo. Pasaba, pero también pasaría si el código rechazara retirar exactamente 10. Entonces añadí dos casos: 10 unidades, que debe funcionar, y 11, que debe rechazarse. Para ver si eran útiles, cambié `>` por `>=` en el código, y el caso de 10 falló. Desde entonces, busco primero el límite y miro fallar una vez cada prueba nueva."
+          },
+          "rubric": {
+            "en": [
+              "Tells one concrete case, with a rule and values",
+              "Says which mistake the test finds",
+              "Shows something learned, and tells it in less than three minutes"
+            ],
+            "pt-BR": [
+              "Conta um caso concreto, com uma regra e valores",
+              "Diz qual engano o teste encontra",
+              "Mostra algo que aprendeu, e conta em menos de três minutos"
+            ],
+            "es": [
+              "Cuenta un caso concreto, con una regla y valores",
+              "Dice qué error detecta la prueba",
+              "Muestra algo que aprendió, y lo cuenta en menos de tres minutos"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Concepts",
+            "pt-BR": "Conceitos",
+            "es": "Conceptos"
+          },
+          "minutes": 6,
+          "prompt": {
+            "en": "Answer each question in about two minutes. One: in a pytest report, what is the difference between `F` and `E`? Two: what is the difference between `skip` and `xfail`? Three: a function refuses an invalid order with the right error. What else can be wrong?",
+            "pt-BR": "Responda a cada pergunta em cerca de dois minutos. Um: em um relatório do pytest, qual é a diferença entre `F` e `E`? Dois: qual é a diferença entre `skip` e `xfail`? Três: uma função recusa um pedido inválido com o erro certo. O que mais pode estar errado?",
+            "es": "Responde cada pregunta en unos dos minutos. Uno: en un informe de pytest, ¿qué diferencia hay entre `F` y `E`? Dos: ¿qué diferencia hay entre `skip` y `xfail`? Tres: una función rechaza un pedido no válido con el error correcto. ¿Qué más puede estar mal?"
+          },
+          "answer": {
+            "en": "One: `F` means that the test itself failed, for example in an `assert`. `E` means that something outside it broke, such as a fixture that could not open a file, so I read the fixture and not the test.\n\nTwo: `skip` does not run the test, and I use it when the test cannot run here, for example on another operating system. `xfail` runs it and expects a failure, for a known defect that nobody has corrected yet. Both need a reason, and neither is a way to hide a red test.\n\nThree: the function may have changed the data before it refused. The user sees an error and believes that nothing happened, but some units are gone. So I compare the state before and after the refusal.",
+            "pt-BR": "Um: `F` significa que o próprio teste falhou, por exemplo em um `assert`. `E` significa que algo fora dele quebrou, como uma fixture que não conseguiu abrir um arquivo, então leio a fixture, e não o teste.\n\nDois: `skip` não executa o teste, e eu o uso quando o teste não pode ser executado aqui, por exemplo em outro sistema operacional. `xfail` executa e espera uma falha, para um defeito conhecido que ninguém corrigiu ainda. Os dois precisam de um motivo, e nenhum serve para esconder um teste vermelho.\n\nTrês: a função pode ter mudado os dados antes de recusar. O usuário vê um erro e acredita que nada aconteceu, mas algumas unidades sumiram. Por isso comparo o estado de antes e de depois da recusa.",
+            "es": "Uno: `F` significa que falló la propia prueba, por ejemplo en un `assert`. `E` significa que se rompió algo fuera de ella, como una fixture que no pudo abrir un archivo, así que leo la fixture, y no la prueba.\n\nDos: `skip` no ejecuta la prueba, y lo uso cuando la prueba no puede ejecutarse aquí, por ejemplo en otro sistema operativo. `xfail` la ejecuta y espera un fallo, para un defecto conocido que nadie ha corregido todavía. Los dos necesitan un motivo, y ninguno sirve para ocultar una prueba en rojo.\n\nTres: la función puede haber cambiado los datos antes de rechazar. El usuario ve un error y cree que no pasó nada, pero faltan unidades. Por eso comparo el estado de antes y de después del rechazo."
+          },
+          "rubric": {
+            "en": [
+              "Separates a failure of the test from an error in its preparation",
+              "Gives a proper use for `skip` and one for `xfail`",
+              "Mentions that the data must stay unchanged after the refusal"
+            ],
+            "pt-BR": [
+              "Separa a falha do teste de um erro na preparação",
+              "Dá um uso adequado para `skip` e um para `xfail`",
+              "Cita que os dados devem continuar iguais depois da recusa"
+            ],
+            "es": [
+              "Separa el fallo de la prueba de un error en su preparación",
+              "Da un uso adecuado para `skip` y uno para `xfail`",
+              "Menciona que los datos deben seguir iguales después del rechazo"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Reading a test",
+            "pt-BR": "Leitura de um teste",
+            "es": "Lectura de una prueba"
+          },
+          "minutes": 7,
+          "prompt": {
+            "en": "`to_restock` returns, in order, the SKUs of the products at or below their reorder point. This test passes. Find at least three problems, and say or write how you would improve it.",
+            "pt-BR": "`to_restock` devolve, em ordem, os SKUs dos produtos que estão no ponto de reposição ou abaixo dele. Este teste passa. Encontre pelo menos três problemas e diga ou escreva como o melhoraria.",
+            "es": "`to_restock` devuelve, en orden, los SKU de los productos que están en su punto de reposición o por debajo. Esta prueba pasa. Encuentra al menos tres problemas y di o escribe cómo la mejorarías."
+          },
+          "code": "def test_stock():\n    stock = Stock()\n    stock.add(Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4))\n    stock.add(Product(\"MOU-001\", \"Mouse\", quantity=5, reorder_point=5))\n    result = stock.to_restock()\n    assert \"MOU-001\" in result\n    stock.receive(\"MOU-001\", 1)\n    assert stock.to_restock() == []\n    stock.remove(\"CAB-001\", 5)\n    assert len(stock.to_restock()) == 0",
+          "answer": {
+            "en": "The name does not say which rule broke. There are three situations in one test, so the first failure hides the others. `\"MOU-001\" in result` would also pass if the list had the cable, which is not low. And the last step takes 5 cables, which leaves 5 with a reorder point of 4: it never tests the change from normal to low. I would write three tests with a fixture and compare the complete list:\n\n```python\nimport pytest\n\nfrom stockroom.rules import Product\nfrom stockroom.stock import Stock\n\n\n@pytest.fixture\ndef stock():\n    return Stock([\n        Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4),\n        Product(\"MOU-001\", \"Mouse\", quantity=5, reorder_point=5),\n    ])\n\n\ndef test_only_the_product_at_its_reorder_point_is_listed(stock):\n    assert stock.to_restock() == [\"MOU-001\"]\n\n\ndef test_a_product_above_its_reorder_point_leaves_the_list(stock):\n    stock.receive(\"MOU-001\", 1)\n    assert stock.to_restock() == []\n\n\ndef test_a_product_that_falls_to_its_reorder_point_is_listed(stock):\n    stock.remove(\"CAB-001\", 6)\n    assert stock.to_restock() == [\"CAB-001\", \"MOU-001\"]\n```",
+            "pt-BR": "O nome não diz qual regra quebrou. Há três situações em um teste, então a primeira falha esconde as outras. `\"MOU-001\" in result` também passaria se a lista tivesse o cabo, que não está baixo. E o último passo retira 5 cabos, o que deixa 5 com ponto de reposição 4: ele nunca testa a passagem de normal para baixo. Eu escreveria três testes com uma fixture e compararia a lista completa:\n\n```python\nimport pytest\n\nfrom stockroom.rules import Product\nfrom stockroom.stock import Stock\n\n\n@pytest.fixture\ndef stock():\n    return Stock([\n        Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4),\n        Product(\"MOU-001\", \"Mouse\", quantity=5, reorder_point=5),\n    ])\n\n\ndef test_only_the_product_at_its_reorder_point_is_listed(stock):\n    assert stock.to_restock() == [\"MOU-001\"]\n\n\ndef test_a_product_above_its_reorder_point_leaves_the_list(stock):\n    stock.receive(\"MOU-001\", 1)\n    assert stock.to_restock() == []\n\n\ndef test_a_product_that_falls_to_its_reorder_point_is_listed(stock):\n    stock.remove(\"CAB-001\", 6)\n    assert stock.to_restock() == [\"CAB-001\", \"MOU-001\"]\n```",
+            "es": "El nombre no dice qué regla se rompió. Hay tres situaciones en una prueba, así que el primer fallo oculta los demás. `\"MOU-001\" in result` también pasaría si la lista tuviera el cable, que no está bajo. Y el último paso retira 5 cables, lo que deja 5 con un punto de reposición de 4: nunca prueba el paso de normal a bajo. Yo escribiría tres pruebas con una fixture y compararía la lista completa:\n\n```python\nimport pytest\n\nfrom stockroom.rules import Product\nfrom stockroom.stock import Stock\n\n\n@pytest.fixture\ndef stock():\n    return Stock([\n        Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4),\n        Product(\"MOU-001\", \"Mouse\", quantity=5, reorder_point=5),\n    ])\n\n\ndef test_only_the_product_at_its_reorder_point_is_listed(stock):\n    assert stock.to_restock() == [\"MOU-001\"]\n\n\ndef test_a_product_above_its_reorder_point_leaves_the_list(stock):\n    stock.receive(\"MOU-001\", 1)\n    assert stock.to_restock() == []\n\n\ndef test_a_product_that_falls_to_its_reorder_point_is_listed(stock):\n    stock.remove(\"CAB-001\", 6)\n    assert stock.to_restock() == [\"CAB-001\", \"MOU-001\"]\n```"
+          },
+          "rubric": {
+            "en": [
+              "Notices that one test covers several situations and has an empty name",
+              "Explains why `in` accepts a wrong list",
+              "Sees that the last step does not reach the boundary",
+              "Proposes tests with one action and complete results"
+            ],
+            "pt-BR": [
+              "Percebe que um teste cobre várias situações e tem um nome vazio",
+              "Explica por que `in` aceita uma lista errada",
+              "Vê que o último passo não chega ao limite",
+              "Propõe testes com uma ação e resultados completos"
+            ],
+            "es": [
+              "Nota que una prueba cubre varias situaciones y tiene un nombre vacío",
+              "Explica por qué `in` acepta una lista equivocada",
+              "Ve que el último paso no llega al límite",
+              "Propone pruebas con una acción y resultados completos"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Writing tests on paper",
+            "pt-BR": "Testes no papel",
+            "es": "Pruebas en papel"
+          },
+          "minutes": 9,
+          "prompt": {
+            "en": "The body of this function is ready, but you cannot see it. Write its tests on paper. Say aloud why you chose each value.",
+            "pt-BR": "O corpo desta função está pronto, mas você não pode vê-lo. Escreva os testes dela no papel. Diga em voz alta por que escolheu cada valor.",
+            "es": "El cuerpo de esta función está listo, pero no puedes verlo. Escribe sus pruebas en papel. Di en voz alta por qué elegiste cada valor."
+          },
+          "code": "def shelf(weight):\n    \"\"\"Return the shelf for a box, by its weight in whole kilograms.\n\n    Up to 5 kg: \"top\". Up to 20 kg: \"middle\". Heavier: \"floor\".\n    A weight below 1 raises ValueError.\n    \"\"\"",
+          "answer": {
+            "en": "The rule has four groups, so there are three boundaries: between 0 and 1, between 5 and 6, and between 20 and 21. I test both neighbors of each one. A box of 12 kg would add nothing, because 6 and 20 already stand for the middle group. The refused weights go in a test of their own, because the expected result is an error.\n\n```python\nimport pytest\n\n\n@pytest.mark.parametrize((\"weight\", \"expected\"), [\n    pytest.param(1, \"top\", id=\"lightest box\"),\n    pytest.param(5, \"top\", id=\"last on the top shelf\"),\n    pytest.param(6, \"middle\", id=\"first in the middle\"),\n    pytest.param(20, \"middle\", id=\"last in the middle\"),\n    pytest.param(21, \"floor\", id=\"first on the floor\"),\n])\ndef test_the_weight_decides_the_shelf(weight, expected):\n    assert shelf(weight) == expected\n\n\n@pytest.mark.parametrize(\"weight\", [0, -1])\ndef test_a_weight_below_one_is_refused(weight):\n    with pytest.raises(ValueError):\n        shelf(weight)\n```\n\nI would also ask what should happen with 5.5 kg or with text, because the rule speaks only of whole kilograms.",
+            "pt-BR": "A regra tem quatro grupos, então há três limites: entre 0 e 1, entre 5 e 6 e entre 20 e 21. Testo os dois vizinhos de cada um. Uma caixa de 12 kg não acrescentaria nada, porque 6 e 20 já representam o grupo do meio. Os pesos recusados ficam em um teste próprio, porque o resultado esperado é um erro.\n\n```python\nimport pytest\n\n\n@pytest.mark.parametrize((\"weight\", \"expected\"), [\n    pytest.param(1, \"top\", id=\"lightest box\"),\n    pytest.param(5, \"top\", id=\"last on the top shelf\"),\n    pytest.param(6, \"middle\", id=\"first in the middle\"),\n    pytest.param(20, \"middle\", id=\"last in the middle\"),\n    pytest.param(21, \"floor\", id=\"first on the floor\"),\n])\ndef test_the_weight_decides_the_shelf(weight, expected):\n    assert shelf(weight) == expected\n\n\n@pytest.mark.parametrize(\"weight\", [0, -1])\ndef test_a_weight_below_one_is_refused(weight):\n    with pytest.raises(ValueError):\n        shelf(weight)\n```\n\nEu também perguntaria o que deve acontecer com 5,5 kg ou com texto, porque a regra só fala de quilogramas inteiros.",
+            "es": "La regla tiene cuatro grupos, así que hay tres límites: entre 0 y 1, entre 5 y 6 y entre 20 y 21. Pruebo los dos vecinos de cada uno. Una caja de 12 kg no añadiría nada, porque 6 y 20 ya representan el grupo del medio. Los pesos rechazados van en una prueba propia, porque el resultado esperado es un error.\n\n```python\nimport pytest\n\n\n@pytest.mark.parametrize((\"weight\", \"expected\"), [\n    pytest.param(1, \"top\", id=\"lightest box\"),\n    pytest.param(5, \"top\", id=\"last on the top shelf\"),\n    pytest.param(6, \"middle\", id=\"first in the middle\"),\n    pytest.param(20, \"middle\", id=\"last in the middle\"),\n    pytest.param(21, \"floor\", id=\"first on the floor\"),\n])\ndef test_the_weight_decides_the_shelf(weight, expected):\n    assert shelf(weight) == expected\n\n\n@pytest.mark.parametrize(\"weight\", [0, -1])\ndef test_a_weight_below_one_is_refused(weight):\n    with pytest.raises(ValueError):\n        shelf(weight)\n```\n\nTambién preguntaría qué debe ocurrir con 5,5 kg o con texto, porque la regla solo habla de kilogramos enteros."
+          },
+          "rubric": {
+            "en": [
+              "Tests both sides of the boundaries at 5 and at 20",
+              "Includes the smallest valid weight and the refused ones",
+              "Writes tests that pytest could run, with clear names or IDs",
+              "Explains the choices and asks about what the rule does not say"
+            ],
+            "pt-BR": [
+              "Testa os dois lados dos limites em 5 e em 20",
+              "Inclui o menor peso válido e os recusados",
+              "Escreve testes que o pytest poderia executar, com nomes ou IDs claros",
+              "Explica as escolhas e pergunta o que a regra não diz"
+            ],
+            "es": [
+              "Prueba los dos lados de los límites en 5 y en 20",
+              "Incluye el menor peso válido y los rechazados",
+              "Escribe pruebas que pytest podría ejecutar, con nombres o ID claros",
+              "Explica las elecciones y pregunta lo que la regla no dice"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Your questions",
+            "pt-BR": "Suas perguntas",
+            "es": "Tus preguntas"
+          },
+          "minutes": 5,
+          "prompt": {
+            "en": "What would you like to ask us about how we work with tests?",
+            "pt-BR": "O que você gostaria de nos perguntar sobre como trabalhamos com testes?",
+            "es": "¿Qué te gustaría preguntarnos sobre cómo trabajamos con las pruebas?"
+          },
+          "answer": {
+            "en": "I would ask three things. When did a test last stop a defect before it reached a user? The answer shows whether the suite is useful, better than the number of tests does. What happens here when a test is red and the change is urgent? And who reviews the tests of a person who has just arrived? I want to learn, so I would like to know how I will get comments on my first weeks of work.",
+            "pt-BR": "Eu perguntaria três coisas. Quando um teste impediu pela última vez que um defeito chegasse a um usuário? A resposta mostra se a suíte é útil, melhor do que o número de testes. O que acontece aqui quando um teste está vermelho e a mudança é urgente? E quem revisa os testes de quem acabou de chegar? Quero aprender, então gostaria de saber como vou receber comentários sobre as minhas primeiras semanas de trabalho.",
+            "es": "Preguntaría tres cosas. ¿Cuándo impidió por última vez una prueba que un defecto llegara a un usuario? La respuesta muestra si la suite es útil, mejor que el número de pruebas. ¿Qué ocurre aquí cuando una prueba está en rojo y el cambio es urgente? ¿Y quién revisa las pruebas de quien acaba de llegar? Quiero aprender, así que me gustaría saber cómo recibiré comentarios sobre mis primeras semanas de trabajo."
+          },
+          "rubric": {
+            "en": [
+              "Asks about the daily work, and not only about the tools",
+              "Asks something whose answer would change a decision",
+              "Shows interest in learning and in receiving comments"
+            ],
+            "pt-BR": [
+              "Pergunta sobre o trabalho diário, e não só sobre as ferramentas",
+              "Pergunta algo cuja resposta mudaria uma decisão",
+              "Mostra interesse em aprender e em receber comentários"
+            ],
+            "es": [
+              "Pregunta por el trabajo diario, y no solo por las herramientas",
+              "Pregunta algo cuya respuesta cambiaría una decisión",
+              "Muestra interés por aprender y por recibir comentarios"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mock-mid",
+      "seniority": "mid-level",
+      "difficulty": "medium",
+      "lessons": [
+        "m04.monkeypatch",
+        "m04.where-to-patch",
+        "m04.too-many-mocks",
+        "m05.sqlite-isolation",
+        "m06.debugging-with-pdb",
+        "m06.regression-tests"
+      ],
+      "stages": [
+        {
+          "title": {
+            "en": "Opening",
+            "pt-BR": "Abertura",
+            "es": "Apertura"
+          },
+          "minutes": 5,
+          "prompt": {
+            "en": "Tell me about a defect that was hard to find. How did you get to the cause, and what remained in the suite afterwards?",
+            "pt-BR": "Conte sobre um defeito difícil de encontrar. Como você chegou à causa, e o que ficou na suíte depois?",
+            "es": "Háblame de un defecto difícil de encontrar. ¿Cómo llegaste a la causa, y qué quedó en la suite después?"
+          },
+          "answer": {
+            "en": "A shop said that some restock alerts did not arrive. We could not repeat it, so I compared the days with and without alerts. On the bad days, the log had an error of the mail server in the morning. That gave me the missing input: a delivery that fails. I wrote a test with a `send` that raises `OSError` and a second call on the same day. It failed, because the code recorded the alert before it was sent, and the second call found it as already sent. The correction moved one line. The test stayed, with the name of the rule: an alert that failed is tried again. I learned to ask first what was different on the bad day.",
+            "pt-BR": "Uma loja disse que alguns alertas de reposição não chegavam. Não conseguíamos repetir, então comparei os dias com e sem alertas. Nos dias ruins, o log tinha um erro do servidor de e-mail pela manhã. Isso me deu a entrada que faltava: uma entrega que falha. Escrevi um teste com um `send` que gera `OSError` e uma segunda chamada no mesmo dia. Ele falhou, porque o código registrava o alerta antes de enviá-lo, e a segunda chamada o encontrava como já enviado. A correção mudou uma linha de lugar. O teste ficou, com o nome da regra: um alerta que falhou é tentado de novo. Aprendi a perguntar primeiro o que foi diferente no dia ruim.",
+            "es": "Una tienda dijo que algunas alertas de reposición no llegaban. No podíamos repetirlo, así que comparé los días con y sin alertas. En los días malos, el log tenía un error del servidor de correo por la mañana. Eso me dio la entrada que faltaba: una entrega que falla. Escribí una prueba con un `send` que genera `OSError` y una segunda llamada el mismo día. Falló, porque el código registraba la alerta antes de enviarla, y la segunda llamada la encontraba como ya enviada. La corrección movió una línea. La prueba se quedó, con el nombre de la regla: una alerta que falló se intenta de nuevo. Aprendí a preguntar primero qué fue distinto en el día malo."
+          },
+          "rubric": {
+            "en": [
+              "Describes the way to the cause, with evidence and not luck",
+              "Shows how the failure was made to repeat",
+              "Leaves a regression test and says which rule it protects",
+              "Separates what was known from what was supposed"
+            ],
+            "pt-BR": [
+              "Descreve o caminho até a causa, com evidência e não sorte",
+              "Mostra como fez a falha se repetir",
+              "Deixa um teste de regressão e diz qual regra ele protege",
+              "Separa o que se sabia do que se supunha"
+            ],
+            "es": [
+              "Describe el camino hasta la causa, con evidencia y no suerte",
+              "Muestra cómo hizo que el fallo se repitiera",
+              "Deja una prueba de regresión y dice qué regla protege",
+              "Separa lo que se sabía de lo que se suponía"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Concepts",
+            "pt-BR": "Conceitos",
+            "es": "Conceptos"
+          },
+          "minutes": 8,
+          "prompt": {
+            "en": "Answer each question in two or three minutes. One: why use `monkeypatch.setenv` instead of writing to `os.environ` in the test? Two: what does `autospec=True` protect you from? Three: when do you open the debugger `pdb` instead of reading the traceback?",
+            "pt-BR": "Responda a cada pergunta em dois ou três minutos. Um: por que usar `monkeypatch.setenv` em vez de gravar em `os.environ` no teste? Dois: de que `autospec=True` protege você? Três: quando você abre o depurador `pdb` em vez de ler o traceback?",
+            "es": "Responde cada pregunta en dos o tres minutos. Uno: ¿por qué usar `monkeypatch.setenv` en lugar de escribir en `os.environ` en la prueba? Dos: ¿de qué te protege `autospec=True`? Tres: ¿cuándo abres el depurador `pdb` en lugar de leer el traceback?"
+          },
+          "answer": {
+            "en": "One: `os.environ` belongs to the whole process. If my test writes to it and nobody undoes it, the next test sees my value and may fail or pass for the wrong reason. `monkeypatch` puts the old value back at the end, even when the test fails.\n\nTwo: from a mock that accepts anything. A plain `Mock` would accept `send_mail(\"ana@example.com\")` without the subject and the text, and the test would pass while the program fails. With `autospec=True`, that call raises `TypeError`, as the real function would.\n\nThree: I read the traceback first, because it often names the line and the value. I open `pdb` when the final values are wrong and I do not see how the code arrived there, for example in a loop. Before I print a value, I say what I expect.",
+            "pt-BR": "Um: `os.environ` pertence ao processo inteiro. Se o meu teste grava nele e ninguém desfaz, o próximo teste vê o meu valor e pode falhar ou passar pelo motivo errado. `monkeypatch` devolve o valor antigo no fim, mesmo quando o teste falha.\n\nDois: de um mock que aceita qualquer coisa. Um `Mock` comum aceitaria `send_mail(\"ana@example.com\")` sem o assunto e o texto, e o teste passaria enquanto o programa falha. Com `autospec=True`, essa chamada gera `TypeError`, como a função real faria.\n\nTrês: leio primeiro o traceback, porque muitas vezes ele mostra a linha e o valor. Abro o `pdb` quando os valores finais estão errados e não vejo como o código chegou ali, por exemplo em um laço. Antes de imprimir um valor, digo o que espero.",
+            "es": "Uno: `os.environ` pertenece a todo el proceso. Si mi prueba escribe en él y nadie lo deshace, la siguiente ve mi valor y puede fallar o pasar por el motivo equivocado. `monkeypatch` devuelve el valor antiguo al final, incluso cuando la prueba falla.\n\nDos: de un mock que acepta cualquier cosa. Un `Mock` común aceptaría `send_mail(\"ana@example.com\")` sin el asunto y el texto, y la prueba pasaría mientras el programa falla. Con `autospec=True`, esa llamada genera `TypeError`, como haría la función real.\n\nTres: leo primero el traceback, porque muchas veces muestra la línea y el valor. Abro `pdb` cuando los valores finales están mal y no veo cómo llegó ahí el código, por ejemplo en un bucle. Antes de imprimir un valor, digo lo que espero."
+          },
+          "rubric": {
+            "en": [
+              "Explains the effect on other tests, also after a failure",
+              "Explains that a plain mock accepts calls that the real function refuses",
+              "Uses the traceback and the debugger for different needs",
+              "Gives an example in at least two of the answers"
+            ],
+            "pt-BR": [
+              "Explica o efeito sobre outros testes, também depois de uma falha",
+              "Explica que um mock comum aceita chamadas que a função real recusa",
+              "Usa o traceback e o depurador para necessidades diferentes",
+              "Dá um exemplo em pelo menos duas respostas"
+            ],
+            "es": [
+              "Explica el efecto en otras pruebas, también después de un fallo",
+              "Explica que un mock común acepta llamadas que la función real rechaza",
+              "Usa el traceback y el depurador para necesidades distintas",
+              "Da un ejemplo en al menos dos respuestas"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Reading a test that fails",
+            "pt-BR": "Leitura de um teste que falha",
+            "es": "Lectura de una prueba que falla"
+          },
+          "minutes": 10,
+          "prompt": {
+            "en": "`daily_alert` warns the buyer about the products to restock, once a day for each one. This test fails with `RuntimeError: set STOCKROOM_MAIL_HOST to send mail`, a message of the real `send_mail`. Explain why. Then look for the other problems, and write the test again.",
+            "pt-BR": "`daily_alert` avisa o comprador sobre os produtos que precisam de reposição, uma vez por dia para cada um. Este teste falha com `RuntimeError: set STOCKROOM_MAIL_HOST to send mail`, uma mensagem da `send_mail` real. Explique por quê. Depois procure os outros problemas e escreva o teste de novo.",
+            "es": "`daily_alert` avisa al comprador de los productos que necesitan reposición, una vez al día para cada uno. Esta prueba falla con `RuntimeError: set STOCKROOM_MAIL_HOST to send mail`, un mensaje de la `send_mail` real. Explica por qué. Después busca los demás problemas y escribe la prueba otra vez."
+          },
+          "code": "MOUSE = Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5)\n\n\ndef test_alert():\n    history = SqliteHistory(sqlite3.connect(\"alerts.db\"))\n    with patch(\"stockroom.mail.send_mail\") as send_mail:\n        daily_alert(Stock([MOUSE]), history)\n    assert send_mail.called\n\n\n# From stockroom/alerts.py:\n#     from stockroom.mail import send_mail\n#\n#     def daily_alert(stock, history):\n#         buyer = os.environ.get(\"STOCKROOM_BUYER\", \"buyer@example.com\")\n#\n#         def send(subject, text):\n#             send_mail(buyer, subject, text)\n#\n#         return notify(stock, send, history, date.today())",
+          "answer": {
+            "en": "The patch is in the wrong place. `alerts.py` has its own name for the function, `stockroom.alerts.send_mail`, and that name still points to the real one. To define the variable `STOCKROOM_MAIL_HOST` would be a dangerous correction: the test could send a real message.\n\nThere are more problems. The file `alerts.db` stays in the folder, so after a good run, the second one on the same day would send nothing. The connection is never closed. The buyer depends on the computer where the test runs. And `send_mail.called` accepts any recipient and any text.\n\n```python\nimport sqlite3\nfrom contextlib import closing\nfrom unittest.mock import patch\n\nfrom stockroom.alerts import daily_alert\nfrom stockroom.database import SqliteHistory\nfrom stockroom.rules import Product\nfrom stockroom.stock import Stock\n\nMOUSE = Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5)\n\n\ndef test_the_buyer_receives_the_products_to_restock(monkeypatch):\n    monkeypatch.setenv(\"STOCKROOM_BUYER\", \"ana@example.com\")\n\n    with closing(sqlite3.connect(\":memory:\")) as connection:\n        with patch(\"stockroom.alerts.send_mail\", autospec=True) as send_mail:\n            daily_alert(Stock([MOUSE]), SqliteHistory(connection))\n\n    send_mail.assert_called_once_with(\"ana@example.com\", \"Products to restock: 1\", \"MOU-001\")\n```\n\nThe date still comes from the clock, but it does not change this result, because the database is empty and the function runs only once.",
+            "pt-BR": "O patch está no lugar errado. `alerts.py` tem o seu próprio nome para a função, `stockroom.alerts.send_mail`, e esse nome continua apontando para a real. Definir a variável `STOCKROOM_MAIL_HOST` seria uma correção perigosa: o teste poderia enviar uma mensagem de verdade.\n\nHá mais problemas. O arquivo `alerts.db` fica na pasta, então, depois de uma execução boa, a segunda no mesmo dia não enviaria nada. A conexão nunca é fechada. O comprador depende do computador em que o teste é executado. E `send_mail.called` aceita qualquer destinatário e qualquer texto.\n\n```python\nimport sqlite3\nfrom contextlib import closing\nfrom unittest.mock import patch\n\nfrom stockroom.alerts import daily_alert\nfrom stockroom.database import SqliteHistory\nfrom stockroom.rules import Product\nfrom stockroom.stock import Stock\n\nMOUSE = Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5)\n\n\ndef test_the_buyer_receives_the_products_to_restock(monkeypatch):\n    monkeypatch.setenv(\"STOCKROOM_BUYER\", \"ana@example.com\")\n\n    with closing(sqlite3.connect(\":memory:\")) as connection:\n        with patch(\"stockroom.alerts.send_mail\", autospec=True) as send_mail:\n            daily_alert(Stock([MOUSE]), SqliteHistory(connection))\n\n    send_mail.assert_called_once_with(\"ana@example.com\", \"Products to restock: 1\", \"MOU-001\")\n```\n\nA data ainda vem do relógio, mas não muda este resultado, porque o banco está vazio e a função é executada uma só vez.",
+            "es": "El patch está en el lugar equivocado. `alerts.py` tiene su propio nombre para la función, `stockroom.alerts.send_mail`, y ese nombre sigue apuntando a la real. Definir la variable `STOCKROOM_MAIL_HOST` sería una corrección peligrosa: la prueba podría enviar un mensaje de verdad.\n\nHay más problemas. El archivo `alerts.db` se queda en la carpeta, así que, después de una ejecución buena, la segunda del mismo día no enviaría nada. La conexión nunca se cierra. El comprador depende de la computadora donde se ejecuta la prueba. Y `send_mail.called` acepta cualquier destinatario y cualquier texto.\n\n```python\nimport sqlite3\nfrom contextlib import closing\nfrom unittest.mock import patch\n\nfrom stockroom.alerts import daily_alert\nfrom stockroom.database import SqliteHistory\nfrom stockroom.rules import Product\nfrom stockroom.stock import Stock\n\nMOUSE = Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5)\n\n\ndef test_the_buyer_receives_the_products_to_restock(monkeypatch):\n    monkeypatch.setenv(\"STOCKROOM_BUYER\", \"ana@example.com\")\n\n    with closing(sqlite3.connect(\":memory:\")) as connection:\n        with patch(\"stockroom.alerts.send_mail\", autospec=True) as send_mail:\n            daily_alert(Stock([MOUSE]), SqliteHistory(connection))\n\n    send_mail.assert_called_once_with(\"ana@example.com\", \"Products to restock: 1\", \"MOU-001\")\n```\n\nLa fecha todavía viene del reloj, pero no cambia este resultado, porque la base está vacía y la función se ejecuta una sola vez."
+          },
+          "rubric": {
+            "en": [
+              "Explains why the real function was called",
+              "Finds the shared file and what it causes in a second run",
+              "Notices the environment variable or the weak check",
+              "Writes a test that checks recipient, subject and text without a real server"
+            ],
+            "pt-BR": [
+              "Explica por que a função real foi chamada",
+              "Encontra o arquivo compartilhado e o que ele causa em uma segunda execução",
+              "Percebe a variável de ambiente ou a verificação fraca",
+              "Escreve um teste que confere destinatário, assunto e texto sem um servidor real"
+            ],
+            "es": [
+              "Explica por qué se llamó a la función real",
+              "Encuentra el archivo compartido y lo que causa en una segunda ejecución",
+              "Nota la variable de entorno o la comprobación débil",
+              "Escribe una prueba que comprueba destinatario, asunto y texto sin un servidor real"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Writing tests on paper",
+            "pt-BR": "Testes no papel",
+            "es": "Pruebas en papel"
+          },
+          "minutes": 14,
+          "prompt": {
+            "en": "Write the tests of this function on paper. You may use `Stock` and `Product` of Stockroom, where `stock.remove` raises `InsufficientStock` when there are not enough units. Begin with a list of cases, and only then write code.",
+            "pt-BR": "Escreva no papel os testes desta função. Você pode usar `Stock` e `Product` do Stockroom, em que `stock.remove` gera `InsufficientStock` quando não há unidades suficientes. Comece por uma lista de casos e só depois escreva código.",
+            "es": "Escribe en papel las pruebas de esta función. Puedes usar `Stock` y `Product` de Stockroom, donde `stock.remove` genera `InsufficientStock` cuando no hay unidades suficientes. Empieza por una lista de casos y solo después escribe código."
+          },
+          "code": "def remove_and_warn(stock, sku, amount, send):\n    \"\"\"Take units from one product, and warn when it becomes low.\n\n    send receives the SKU. It is called only when this removal takes the\n    product from above its reorder point to the point or below it.\n    When send raises OSError, the units stay out of the stock.\n    A refused removal warns nobody.\n    Return True if a warning was delivered, and False if not.\n    \"\"\"",
+          "answer": {
+            "en": "My cases, with a reorder point of 4: from 10 to 4 warns, because the point itself is low. From 6 to 5 does not warn. From 4 to 3 does not warn either, because the product was already low. A refusal warns nobody and changes nothing. A warning that fails returns `False`, and the units still leave. The stock is the real one, because it is fast. Only `send` needs a double: the method `append` of a list, or a function that raises `OSError`.\n\n```python\nimport pytest\n\nfrom stockroom.rules import InsufficientStock, Product\nfrom stockroom.stock import Stock\n\n\ndef cables(quantity):\n    return Stock([Product(\"CAB-001\", \"USB cable\", quantity=quantity, reorder_point=4)])\n\n\ndef broken_send(sku):\n    raise OSError(\"server is down\")\n\n\ndef test_the_removal_that_reaches_the_reorder_point_warns_once():\n    stock, warned = cables(10), []\n    assert remove_and_warn(stock, \"CAB-001\", 6, warned.append) is True\n    assert warned == [\"CAB-001\"]\n    assert stock.get(\"CAB-001\").quantity == 4\n\n\n@pytest.mark.parametrize(\"quantity\", [\n    pytest.param(6, id=\"still above the point\"),\n    pytest.param(4, id=\"already low\"),\n])\ndef test_other_removals_warn_nobody(quantity):\n    stock, warned = cables(quantity), []\n    assert remove_and_warn(stock, \"CAB-001\", 1, warned.append) is False\n    assert warned == []\n    assert stock.get(\"CAB-001\").quantity == quantity - 1\n\n\ndef test_a_refused_removal_warns_nobody_and_changes_nothing():\n    stock, warned = cables(10), []\n    with pytest.raises(InsufficientStock):\n        remove_and_warn(stock, \"CAB-001\", 11, warned.append)\n    assert warned == []\n    assert stock.get(\"CAB-001\").quantity == 10\n\n\ndef test_the_units_leave_even_if_the_warning_fails():\n    stock = cables(10)\n    assert remove_and_warn(stock, \"CAB-001\", 6, broken_send) is False\n    assert stock.get(\"CAB-001\").quantity == 4\n```\n\nThe case of the product that was already low is the easiest to forget. Without it, a function that warns at each removal would pass.",
+            "pt-BR": "Meus casos, com ponto de reposição 4: de 10 para 4 avisa, porque o próprio ponto já é baixo. De 6 para 5 não avisa. De 4 para 3 também não, porque o produto já estava baixo. Uma recusa não avisa ninguém e não muda nada. Um aviso que falha devolve `False`, e as unidades saem mesmo assim. O estoque é o real, porque é rápido. Só `send` precisa de um dublê: o método `append` de uma lista, ou uma função que gera `OSError`.\n\n```python\nimport pytest\n\nfrom stockroom.rules import InsufficientStock, Product\nfrom stockroom.stock import Stock\n\n\ndef cables(quantity):\n    return Stock([Product(\"CAB-001\", \"USB cable\", quantity=quantity, reorder_point=4)])\n\n\ndef broken_send(sku):\n    raise OSError(\"server is down\")\n\n\ndef test_the_removal_that_reaches_the_reorder_point_warns_once():\n    stock, warned = cables(10), []\n    assert remove_and_warn(stock, \"CAB-001\", 6, warned.append) is True\n    assert warned == [\"CAB-001\"]\n    assert stock.get(\"CAB-001\").quantity == 4\n\n\n@pytest.mark.parametrize(\"quantity\", [\n    pytest.param(6, id=\"still above the point\"),\n    pytest.param(4, id=\"already low\"),\n])\ndef test_other_removals_warn_nobody(quantity):\n    stock, warned = cables(quantity), []\n    assert remove_and_warn(stock, \"CAB-001\", 1, warned.append) is False\n    assert warned == []\n    assert stock.get(\"CAB-001\").quantity == quantity - 1\n\n\ndef test_a_refused_removal_warns_nobody_and_changes_nothing():\n    stock, warned = cables(10), []\n    with pytest.raises(InsufficientStock):\n        remove_and_warn(stock, \"CAB-001\", 11, warned.append)\n    assert warned == []\n    assert stock.get(\"CAB-001\").quantity == 10\n\n\ndef test_the_units_leave_even_if_the_warning_fails():\n    stock = cables(10)\n    assert remove_and_warn(stock, \"CAB-001\", 6, broken_send) is False\n    assert stock.get(\"CAB-001\").quantity == 4\n```\n\nO caso do produto que já estava baixo é o mais fácil de esquecer. Sem ele, uma função que avisa a cada retirada passaria.",
+            "es": "Mis casos, con punto de reposición 4: de 10 a 4 avisa, porque el propio punto ya es bajo. De 6 a 5 no avisa. De 4 a 3 tampoco, porque el producto ya estaba bajo. Un rechazo no avisa a nadie y no cambia nada. Un aviso que falla devuelve `False`, y las unidades salen de todos modos. El inventario es el real, porque es rápido. Solo `send` necesita un doble: el método `append` de una lista, o una función que genera `OSError`.\n\n```python\nimport pytest\n\nfrom stockroom.rules import InsufficientStock, Product\nfrom stockroom.stock import Stock\n\n\ndef cables(quantity):\n    return Stock([Product(\"CAB-001\", \"USB cable\", quantity=quantity, reorder_point=4)])\n\n\ndef broken_send(sku):\n    raise OSError(\"server is down\")\n\n\ndef test_the_removal_that_reaches_the_reorder_point_warns_once():\n    stock, warned = cables(10), []\n    assert remove_and_warn(stock, \"CAB-001\", 6, warned.append) is True\n    assert warned == [\"CAB-001\"]\n    assert stock.get(\"CAB-001\").quantity == 4\n\n\n@pytest.mark.parametrize(\"quantity\", [\n    pytest.param(6, id=\"still above the point\"),\n    pytest.param(4, id=\"already low\"),\n])\ndef test_other_removals_warn_nobody(quantity):\n    stock, warned = cables(quantity), []\n    assert remove_and_warn(stock, \"CAB-001\", 1, warned.append) is False\n    assert warned == []\n    assert stock.get(\"CAB-001\").quantity == quantity - 1\n\n\ndef test_a_refused_removal_warns_nobody_and_changes_nothing():\n    stock, warned = cables(10), []\n    with pytest.raises(InsufficientStock):\n        remove_and_warn(stock, \"CAB-001\", 11, warned.append)\n    assert warned == []\n    assert stock.get(\"CAB-001\").quantity == 10\n\n\ndef test_the_units_leave_even_if_the_warning_fails():\n    stock = cables(10)\n    assert remove_and_warn(stock, \"CAB-001\", 6, broken_send) is False\n    assert stock.get(\"CAB-001\").quantity == 4\n```\n\nEl caso del producto que ya estaba bajo es el más fácil de olvidar. Sin él, una función que avisa en cada retirada pasaría."
+          },
+          "rubric": {
+            "en": [
+              "Covers the three starting points: becomes low, stays above, was already low",
+              "Tests the refusal, with no warning and no change",
+              "Tests the failed delivery, and checks the units and the returned value",
+              "Uses the real stock, and a double only for `send`"
+            ],
+            "pt-BR": [
+              "Cobre os três pontos de partida: fica baixo, continua acima, já estava baixo",
+              "Testa a recusa, sem aviso e sem mudança",
+              "Testa a entrega que falha, e confere as unidades e o valor devolvido",
+              "Usa o estoque real, e um dublê só para `send`"
+            ],
+            "es": [
+              "Cubre los tres puntos de partida: queda bajo, sigue por encima, ya estaba bajo",
+              "Prueba el rechazo, sin aviso y sin cambio",
+              "Prueba la entrega que falla, y comprueba las unidades y el valor devuelto",
+              "Usa el inventario real, y un doble solo para `send`"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "A situation at work",
+            "pt-BR": "Uma situação no trabalho",
+            "es": "Una situación en el trabajo"
+          },
+          "minutes": 5,
+          "prompt": {
+            "en": "It is Friday afternoon. A colleague corrected a defect in one line and wants to deliver it without a test: \"I checked it by hand, and the client is waiting.\" What do you say and do?",
+            "pt-BR": "É sexta-feira à tarde. Um colega corrigiu um defeito em uma linha e quer entregar sem teste: \"Conferi à mão, e o cliente está esperando.\" O que você diz e faz?",
+            "es": "Es viernes por la tarde. Un colega corrigió un defecto en una línea y quiere entregarlo sin prueba: \"Lo comprobé a mano, y el cliente está esperando.\" ¿Qué dices y haces?"
+          },
+          "answer": {
+            "en": "I would offer help before I argue: \"Show me how you checked it by hand.\" Those steps already are the test, with an input and an expected result, so we can write it together in ten minutes. We run it on the old code, to see that it fails for the reason in the report, and then on the new line. If the client really loses money each minute, I accept that the correction goes first. But then the task for the test exists before we deliver, with a name and Monday as the date, and we look at the program after the delivery. A correction in one line can come back in one line, when somebody simplifies it. The test is what tells that person why the line is there.",
+            "pt-BR": "Eu ofereceria ajuda antes de discutir: \"Mostre como você conferiu à mão.\" Esses passos já são o teste, com uma entrada e um resultado esperado, então podemos escrevê-lo juntos em dez minutos. Executamos no código antigo, para ver que falha pelo motivo do relato, e depois na linha nova. Se o cliente realmente perde dinheiro a cada minuto, aceito que a correção vá primeiro. Mas aí a tarefa do teste existe antes da entrega, com um nome e a segunda-feira como data, e observamos o programa depois da entrega. Uma correção de uma linha pode se perder em uma linha, quando alguém a simplifica. O teste é o que conta a essa pessoa por que a linha está ali.",
+            "es": "Ofrecería ayuda antes de discutir: \"Enséñame cómo lo comprobaste a mano.\" Esos pasos ya son la prueba, con una entrada y un resultado esperado, así que podemos escribirla juntos en diez minutos. La ejecutamos en el código antiguo, para ver que falla por el motivo del informe, y después en la línea nueva. Si el cliente de verdad pierde dinero cada minuto, acepto que la corrección vaya primero. Pero entonces la tarea de la prueba existe antes de la entrega, con un nombre y el lunes como fecha, y observamos el programa después de la entrega. Una corrección de una línea puede perderse en una línea, cuando alguien la simplifica. La prueba es lo que le cuenta a esa persona por qué la línea está ahí."
+          },
+          "rubric": {
+            "en": [
+              "Helps the colleague instead of only refusing",
+              "Wants to see the test fail on the old code",
+              "Weighs the urgency, and leaves no promise without a name and a date"
+            ],
+            "pt-BR": [
+              "Ajuda o colega em vez de só recusar",
+              "Quer ver o teste falhar no código antigo",
+              "Pesa a urgência e não deixa promessa sem nome e data"
+            ],
+            "es": [
+              "Ayuda al colega en lugar de solo negarse",
+              "Quiere ver fallar la prueba en el código antiguo",
+              "Valora la urgencia y no deja ninguna promesa sin nombre y fecha"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Your questions",
+            "pt-BR": "Suas perguntas",
+            "es": "Tus preguntas"
+          },
+          "minutes": 3,
+          "prompt": {
+            "en": "What do you want to know about our tests and our way of working?",
+            "pt-BR": "O que você quer saber sobre os nossos testes e o nosso modo de trabalhar?",
+            "es": "¿Qué quieres saber sobre nuestras pruebas y nuestra forma de trabajar?"
+          },
+          "answer": {
+            "en": "How long do you wait for the result of the suite after a change, and what do you do while you wait? How do you test the parts that depend on other companies, such as payment or mail? And tell me about the last defect that reached a user: what did you change afterwards? The third answer interests me most, because it shows whether the team looks for the cause or for a person to blame.",
+            "pt-BR": "Quanto tempo vocês esperam pelo resultado da suíte depois de uma mudança, e o que fazem enquanto esperam? Como testam as partes que dependem de outras empresas, como pagamento ou e-mail? E contem sobre o último defeito que chegou a um usuário: o que mudaram depois? A terceira resposta é a que mais me interessa, porque mostra se a equipe procura a causa ou um culpado.",
+            "es": "¿Cuánto esperan el resultado de la suite después de un cambio, y qué hacen mientras tanto? ¿Cómo prueban las partes que dependen de otras empresas, como el pago o el correo? Y cuéntenme del último defecto que llegó a un usuario: ¿qué cambiaron después? La tercera respuesta es la que más me interesa, porque muestra si el equipo busca la causa o un culpable."
+          },
+          "rubric": {
+            "en": [
+              "Asks about time, dependencies or escaped defects, and not about tool names",
+              "Explains why the answer matters",
+              "Uses the time for two or three questions, with room for the answers"
+            ],
+            "pt-BR": [
+              "Pergunta sobre tempo, dependências ou defeitos que escaparam, e não sobre nomes de ferramentas",
+              "Explica por que a resposta importa",
+              "Usa o tempo para duas ou três perguntas, com espaço para as respostas"
+            ],
+            "es": [
+              "Pregunta por tiempo, dependencias o defectos que se escaparon, y no por nombres de herramientas",
+              "Explica por qué importa la respuesta",
+              "Usa el tiempo para dos o tres preguntas, con espacio para las respuestas"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mock-senior",
+      "seniority": "senior",
+      "difficulty": "hard",
+      "lessons": [
+        "m07.planted-defects",
+        "m07.order-dependence",
+        "m07.what-coverage-misses",
+        "m08.legacy-code",
+        "m08.reviewing-tests",
+        "m08.risk-based-strategy"
+      ],
+      "stages": [
+        {
+          "title": {
+            "en": "Opening",
+            "pt-BR": "Abertura",
+            "es": "Apertura"
+          },
+          "minutes": 5,
+          "prompt": {
+            "en": "Tell me about a decision on tests that you would take in another way today. What did you learn from it?",
+            "pt-BR": "Conte sobre uma decisão a respeito de testes que você tomaria de outra forma hoje. O que aprendeu com ela?",
+            "es": "Háblame de una decisión sobre pruebas que hoy tomarías de otra forma. ¿Qué aprendiste de ella?"
+          },
+          "answer": {
+            "en": "In a former team, I asked for a test in every correction, and I also asked that each class have its own test file with mocks for everything around it. The first rule was good. The second one cost us a year. The suite was fast and always green, but the parts did not fit together: two defects of the import reached clients, because a mock returned a list where the real code returned an object. Each reorganization broke dozens of tests. Today I would ask for tests of behavior, with real objects where they are fast, and a few tests of the connection with the database. I would also look at the escaped defects each quarter, so that a bad rule of mine would be seen in three months and not in twelve.",
+            "pt-BR": "Em uma equipe anterior, pedi um teste em cada correção e também que cada classe tivesse o seu arquivo de testes, com mocks para tudo ao redor. A primeira regra era boa. A segunda nos custou um ano. A suíte era rápida e sempre verde, mas as partes não se encaixavam: dois defeitos da importação chegaram a clientes, porque um mock devolvia uma lista onde o código real devolvia um objeto. Cada reorganização quebrava dezenas de testes. Hoje eu pediria testes de comportamento, com objetos reais onde eles são rápidos, e alguns testes da ligação com o banco. Também olharia os defeitos que escaparam a cada trimestre, para que uma regra ruim minha aparecesse em três meses, e não em doze.",
+            "es": "En un equipo anterior, pedí una prueba en cada corrección y también que cada clase tuviera su archivo de pruebas, con mocks para todo lo que la rodea. La primera regla era buena. La segunda nos costó un año. La suite era rápida y siempre estaba en verde, pero las partes no encajaban: dos defectos de la importación llegaron a clientes, porque un mock devolvía una lista donde el código real devolvía un objeto. Cada reorganización rompía decenas de pruebas. Hoy pediría pruebas de comportamiento, con objetos reales donde son rápidos, y algunas pruebas de la conexión con la base. También miraría los defectos que se escaparon cada trimestre, para que una mala regla mía se viera en tres meses, y no en doce."
+          },
+          "rubric": {
+            "en": [
+              "Admits a decision of their own, and not of others",
+              "Shows the consequence with facts",
+              "Says what would be different today, and how the mistake would be seen earlier"
+            ],
+            "pt-BR": [
+              "Admite uma decisão própria, e não de outros",
+              "Mostra a consequência com fatos",
+              "Diz o que faria diferente hoje, e como o engano apareceria mais cedo"
+            ],
+            "es": [
+              "Admite una decisión propia, y no de otros",
+              "Muestra la consecuencia con hechos",
+              "Dice qué haría distinto hoy, y cómo se vería antes el error"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Concepts",
+            "pt-BR": "Conceitos",
+            "es": "Conceptos"
+          },
+          "minutes": 10,
+          "prompt": {
+            "en": "Answer each question in about three minutes. One: a planted defect survives the suite. Do you always write a new test? Two: a test passes with the whole suite and fails when it runs alone. What does this tell you, and what do you look for? Three: a characterization test and a regression test look the same in the code. What is the difference?",
+            "pt-BR": "Responda a cada pergunta em cerca de três minutos. Um: um defeito plantado sobrevive à suíte. Você sempre escreve um teste novo? Dois: um teste passa com a suíte inteira e falha quando é executado sozinho. O que isso diz a você, e o que você procura? Três: um teste de caracterização e um teste de regressão parecem iguais no código. Qual é a diferença?",
+            "es": "Responde cada pregunta en unos tres minutos. Uno: un defecto plantado sobrevive a la suite. ¿Siempre escribes una prueba nueva? Dos: una prueba pasa con toda la suite y falla cuando se ejecuta sola. ¿Qué te dice esto, y qué buscas? Tres: una prueba de caracterización y una prueba de regresión parecen iguales en el código. ¿Cuál es la diferencia?"
+          },
+          "answer": {
+            "en": "One: no. I ask which rule the defect breaks. If the rule exists, I write the test. If nobody promised that behavior, or the result is the same for every input, there is nothing to protect. For example, `<` in place of `<=` in a loop that looks for the largest value changes only which of two equal values is kept.\n\nTwo: the test needs something that another one prepared, such as a row in a shared database or a variable. I run it after half of the tests that come before it, and divide until I find the one that helps. Then the test must prepare its own data.\n\nThree: the origin of the expected result. In a regression test it comes from the rule, so a failure means that the defect is back. In a characterization test it comes from the code of today, right or wrong, so a failure means only that something changed. Somebody must then decide whether the change is good.",
+            "pt-BR": "Um: não. Pergunto qual regra o defeito quebra. Se a regra existe, escrevo o teste. Se ninguém prometeu aquele comportamento, ou se o resultado é igual para toda entrada, não há o que proteger. Por exemplo, `<` no lugar de `<=` em um laço que procura o maior valor só muda qual de dois valores iguais fica.\n\nDois: o teste precisa de algo que outro preparou, como uma linha em um banco compartilhado ou uma variável. Executo-o depois de metade dos testes que vêm antes dele e divido até achar o que ajuda. Aí o teste precisa preparar os próprios dados.\n\nTrês: a origem do resultado esperado. Em um teste de regressão, ele vem da regra, então uma falha significa que o defeito voltou. Em um teste de caracterização, ele vem do código de hoje, certo ou errado, então uma falha só significa que algo mudou. Alguém precisa decidir se a mudança é boa.",
+            "es": "Uno: no. Pregunto qué regla rompe el defecto. Si la regla existe, escribo la prueba. Si nadie prometió ese comportamiento, o si el resultado es igual para toda entrada, no hay nada que proteger. Por ejemplo, `<` en lugar de `<=` en un bucle que busca el valor más grande solo cambia cuál de dos valores iguales se queda.\n\nDos: la prueba necesita algo que otra preparó, como una fila en una base compartida o una variable. La ejecuto después de la mitad de las pruebas que van antes y divido hasta encontrar la que ayuda. Entonces la prueba debe preparar sus propios datos.\n\nTres: el origen del resultado esperado. En una prueba de regresión, viene de la regla, así que un fallo significa que el defecto volvió. En una prueba de caracterización, viene del código de hoy, bien o mal, así que un fallo solo significa que algo cambió. Alguien debe decidir si el cambio es bueno."
+          },
+          "rubric": {
+            "en": [
+              "Gives a case in which a survivor needs no test",
+              "Reads the failure alone as a missing preparation, and says how to search",
+              "Separates the two kinds of test by the origin of the expected result",
+              "Says what a failure of each one means"
+            ],
+            "pt-BR": [
+              "Dá um caso em que um sobrevivente não precisa de teste",
+              "Lê a falha sozinho como uma preparação que falta e diz como procurar",
+              "Separa os dois tipos de teste pela origem do resultado esperado",
+              "Diz o que significa a falha de cada um"
+            ],
+            "es": [
+              "Da un caso en que un superviviente no necesita prueba",
+              "Lee el fallo en solitario como una preparación que falta y dice cómo buscar",
+              "Separa los dos tipos de prueba por el origen del resultado esperado",
+              "Dice qué significa el fallo de cada una"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Review of a pull request",
+            "pt-BR": "Revisão de um pull request",
+            "es": "Revisión de un pull request"
+          },
+          "minutes": 15,
+          "prompt": {
+            "en": "A person who joined two weeks ago opens this pull request. The tests pass, and the coverage of `transfer` is 100%. `Stock.receive` raises `UnknownProduct` when the SKU is not in the stock, and `Stock.remove` raises `InsufficientStock` when there are not enough units. Write the comments that you would leave. Include a test that shows the most serious problem.",
+            "pt-BR": "Uma pessoa que chegou há duas semanas abre este pull request. Os testes passam, e a cobertura de `transfer` é de 100%. `Stock.receive` gera `UnknownProduct` quando o SKU não está no estoque, e `Stock.remove` gera `InsufficientStock` quando não há unidades suficientes. Escreva os comentários que você deixaria. Inclua um teste que mostre o problema mais grave.",
+            "es": "Una persona que llegó hace dos semanas abre este pull request. Las pruebas pasan, y la cobertura de `transfer` es del 100%. `Stock.receive` genera `UnknownProduct` cuando el SKU no está en el inventario, y `Stock.remove` genera `InsufficientStock` cuando no hay unidades suficientes. Escribe los comentarios que dejarías. Incluye una prueba que muestre el problema más grave."
+          },
+          "code": "def transfer(source, target, sku, amount):\n    \"\"\"Move units of one product to another stock, all of them or none.\"\"\"\n    target.receive(sku, amount)\n    source.remove(sku, amount)\n\n\ndef cables(quantity):\n    return Stock([Product(\"CAB-001\", \"USB cable\", quantity=quantity, reorder_point=4)])\n\n\ndef test_transfer():\n    source, target = cables(10), cables(2)\n    transfer(source, target, \"CAB-001\", 3)\n    assert source.get(\"CAB-001\").quantity == 7\n    assert target.get(\"CAB-001\").quantity == 5\n\n\ndef test_transfer_too_many():\n    source, target = cables(10), cables(2)\n    with pytest.raises(InsufficientStock):\n        transfer(source, target, \"CAB-001\", 11)\n    assert source.get(\"CAB-001\").quantity == 10",
+          "answer": {
+            "en": "The most serious one is in the code: `receive` runs before `remove`. When the source refuses, the target already has 11 more units, and the promise \"all of them or none\" is broken. The second test does not see it, because it looks only at the source. My comment: \"With 11 units, the target ends with 13. The test checks only the source. Could you check both stocks?\" The names could also say the rule. These tests show both failures that can stop a transfer:\n\n```python\ndef test_a_refused_transfer_changes_neither_stock():\n    source, target = cables(10), cables(2)\n    with pytest.raises(InsufficientStock):\n        transfer(source, target, \"CAB-001\", 11)\n    assert source.get(\"CAB-001\").quantity == 10\n    assert target.get(\"CAB-001\").quantity == 2\n\n\ndef test_an_unknown_product_in_the_target_changes_nothing():\n    source, target = cables(10), Stock()\n    with pytest.raises(UnknownProduct):\n        transfer(source, target, \"CAB-001\", 3)\n    assert source.get(\"CAB-001\").quantity == 10\n```\n\nThe first fails today, with 13 where it expects 2. The second passes today, but it would fail if somebody only changed the order of the two lines: the units would leave the source and arrive nowhere. So I would suggest:\n\n```python\ndef transfer(source, target, sku, amount):\n    \"\"\"Move units of one product to another stock, all of them or none.\"\"\"\n    target.get(sku)  # Refuse an unknown product before anything changes.\n    source.remove(sku, amount)\n    target.receive(sku, amount)\n```\n\nI would also say what is good: the case of the refusal was remembered, and its data is easy to read. And I would offer to look at it together, because this is an early review.",
+            "pt-BR": "O mais grave está no código: `receive` é executada antes de `remove`. Quando a origem recusa, o destino já tem 11 unidades a mais, e a promessa \"todas ou nenhuma\" é quebrada. O segundo teste não vê isso, porque só olha a origem. Meu comentário: \"Com 11 unidades, o destino termina com 13. O teste só confere a origem. Você pode conferir os dois estoques?\" Os nomes também poderiam dizer a regra. Estes testes mostram as duas falhas que podem impedir uma transferência:\n\n```python\ndef test_a_refused_transfer_changes_neither_stock():\n    source, target = cables(10), cables(2)\n    with pytest.raises(InsufficientStock):\n        transfer(source, target, \"CAB-001\", 11)\n    assert source.get(\"CAB-001\").quantity == 10\n    assert target.get(\"CAB-001\").quantity == 2\n\n\ndef test_an_unknown_product_in_the_target_changes_nothing():\n    source, target = cables(10), Stock()\n    with pytest.raises(UnknownProduct):\n        transfer(source, target, \"CAB-001\", 3)\n    assert source.get(\"CAB-001\").quantity == 10\n```\n\nO primeiro falha hoje, com 13 onde espera 2. O segundo passa hoje, mas falharia se alguém só trocasse a ordem das duas linhas: as unidades sairiam da origem e não chegariam a lugar nenhum. Então eu sugeriria:\n\n```python\ndef transfer(source, target, sku, amount):\n    \"\"\"Move units of one product to another stock, all of them or none.\"\"\"\n    target.get(sku)  # Refuse an unknown product before anything changes.\n    source.remove(sku, amount)\n    target.receive(sku, amount)\n```\n\nEu também diria o que está bom: o caso da recusa foi lembrado, e os dados são fáceis de ler. E ofereceria olhar junto, porque é uma das primeiras revisões dessa pessoa.",
+            "es": "Lo más grave está en el código: `receive` se ejecuta antes que `remove`. Cuando el origen rechaza, el destino ya tiene 11 unidades de más, y la promesa \"todas o ninguna\" se rompe. La segunda prueba no lo ve, porque solo mira el origen. Mi comentario: \"Con 11 unidades, el destino termina con 13. La prueba solo comprueba el origen. ¿Puedes comprobar los dos inventarios?\" Los nombres también podrían decir la regla. Estas pruebas muestran los dos fallos que pueden impedir una transferencia:\n\n```python\ndef test_a_refused_transfer_changes_neither_stock():\n    source, target = cables(10), cables(2)\n    with pytest.raises(InsufficientStock):\n        transfer(source, target, \"CAB-001\", 11)\n    assert source.get(\"CAB-001\").quantity == 10\n    assert target.get(\"CAB-001\").quantity == 2\n\n\ndef test_an_unknown_product_in_the_target_changes_nothing():\n    source, target = cables(10), Stock()\n    with pytest.raises(UnknownProduct):\n        transfer(source, target, \"CAB-001\", 3)\n    assert source.get(\"CAB-001\").quantity == 10\n```\n\nLa primera falla hoy, con 13 donde espera 2. La segunda pasa hoy, pero fallaría si alguien solo cambiara el orden de las dos líneas: las unidades saldrían del origen y no llegarían a ninguna parte. Entonces sugeriría:\n\n```python\ndef transfer(source, target, sku, amount):\n    \"\"\"Move units of one product to another stock, all of them or none.\"\"\"\n    target.get(sku)  # Refuse an unknown product before anything changes.\n    source.remove(sku, amount)\n    target.receive(sku, amount)\n```\n\nTambién diría lo que está bien: se recordó el caso del rechazo, y sus datos son fáciles de leer. Y ofrecería mirarlo juntos, porque es una de las primeras revisiones de esa persona."
+          },
+          "rubric": {
+            "en": [
+              "Finds that a refused transfer changes the target",
+              "Explains why full coverage and green tests did not show it",
+              "Writes a test that fails on this code, and thinks of the unknown product",
+              "Leaves comments with a fact, its consequence and a suggestion, in a respectful tone"
+            ],
+            "pt-BR": [
+              "Encontra que uma transferência recusada muda o destino",
+              "Explica por que a cobertura total e os testes verdes não mostraram isso",
+              "Escreve um teste que falha neste código e pensa no produto desconhecido",
+              "Deixa comentários com um fato, a consequência e uma sugestão, em tom respeitoso"
+            ],
+            "es": [
+              "Encuentra que una transferencia rechazada cambia el destino",
+              "Explica por qué la cobertura total y las pruebas en verde no lo mostraron",
+              "Escribe una prueba que falla con este código y piensa en el producto desconocido",
+              "Deja comentarios con un hecho, su consecuencia y una sugerencia, en un tono respetuoso"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Writing tests on paper",
+            "pt-BR": "Testes no papel",
+            "es": "Pruebas en papel"
+          },
+          "minutes": 15,
+          "prompt": {
+            "en": "This function writes the list for the person who collects the products. Each item is a pair of SKU and quantity. It has no tests and no written rule, and next week you must change the format of the first part. Write on paper the tests that you want before you touch it, and say what you would ask the people who use the list.",
+            "pt-BR": "Esta função escreve a lista para a pessoa que separa os produtos. Cada item é um par de SKU e quantidade. Ela não tem testes nem regra escrita, e na semana que vem você precisa mudar o formato da primeira parte. Escreva no papel os testes que quer ter antes de mexer nela e diga o que perguntaria a quem usa a lista.",
+            "es": "Esta función escribe la lista para la persona que recoge los productos. Cada elemento es un par de SKU y cantidad. No tiene pruebas ni una regla escrita, y la semana que viene debes cambiar el formato de la primera parte. Escribe en papel las pruebas que quieres tener antes de tocarla y di qué preguntarías a quienes usan la lista."
+          },
+          "code": "def pick_text(items, urgent=0):\n    t = \"\"\n    n = 0\n    for sku, q in items:\n        if q <= 0:\n            continue\n        n = n + 1\n        t = t + sku[4:] + \":\" + str(q)\n        if urgent and q > 10:\n            t = t + \"!\"\n        t = t + \";\"\n    if n > 3:\n        return str(n) + \" lines|\" + t\n    return t",
+          "answer": {
+            "en": "I record what it does today, and each decision in the code gives me a question: what happens with 0 units, with three and four lines, with 10 and 11 units, with and without `urgent`? The least visible case joins two of them: a line with 0 units does not count for the limit of three.\n\n```python\nimport pytest\n\nONE, TWO, THREE, FOUR = (\"CAB-001\", 1), (\"CAB-002\", 2), (\"CAB-003\", 3), (\"CAB-004\", 4)\nEMPTY = (\"CAB-009\", 0)\n\n\n@pytest.mark.parametrize((\"items\", \"expected\"), [\n    pytest.param([], \"\", id=\"nothing\"),\n    pytest.param([ONE], \"001:1;\", id=\"one line\"),\n    pytest.param([EMPTY, TWO], \"002:2;\", id=\"zero is left out\"),\n    pytest.param([ONE, TWO, THREE], \"001:1;002:2;003:3;\", id=\"three lines\"),\n    pytest.param([ONE, TWO, THREE, FOUR], \"4 lines|001:1;002:2;003:3;004:4;\", id=\"four lines\"),\n    pytest.param([ONE, TWO, THREE, EMPTY], \"001:1;002:2;003:3;\", id=\"zero is not counted\"),\n])\ndef test_text_of_the_list(items, expected):\n    assert pick_text(items) == expected\n\n\n@pytest.mark.parametrize((\"quantity\", \"urgent\", \"expected\"), [\n    (10, 1, \"001:10;\"),\n    (11, 1, \"001:11!;\"),\n    (11, 0, \"001:11;\"),\n])\ndef test_mark_of_large_urgent_lines(quantity, urgent, expected):\n    assert pick_text([(\"CAB-001\", quantity)], urgent) == expected\n\n\ndef test_products_with_the_same_number_look_the_same():\n    assert pick_text([(\"CAB-001\", 1), (\"MOU-001\", 1)]) == \"001:1;001:1;\"\n```\n\nThe last test records something strange: the list does not distinguish a cable from a mouse with the same number. I would not correct it now, because somebody may know how to read it. I would ask: does this cause mistakes? Does another program read this text? Why does the total appear only from four lines? Next week, only the case of four lines should change. If another one fails, I changed too much.",
+            "pt-BR": "Registro o que ela faz hoje, e cada decisão no código me dá uma pergunta: o que acontece com 0 unidades, com três e quatro linhas, com 10 e 11 unidades, com e sem `urgent`? O caso menos visível junta dois deles: uma linha com 0 unidades não conta para o limite de três.\n\n```python\nimport pytest\n\nONE, TWO, THREE, FOUR = (\"CAB-001\", 1), (\"CAB-002\", 2), (\"CAB-003\", 3), (\"CAB-004\", 4)\nEMPTY = (\"CAB-009\", 0)\n\n\n@pytest.mark.parametrize((\"items\", \"expected\"), [\n    pytest.param([], \"\", id=\"nothing\"),\n    pytest.param([ONE], \"001:1;\", id=\"one line\"),\n    pytest.param([EMPTY, TWO], \"002:2;\", id=\"zero is left out\"),\n    pytest.param([ONE, TWO, THREE], \"001:1;002:2;003:3;\", id=\"three lines\"),\n    pytest.param([ONE, TWO, THREE, FOUR], \"4 lines|001:1;002:2;003:3;004:4;\", id=\"four lines\"),\n    pytest.param([ONE, TWO, THREE, EMPTY], \"001:1;002:2;003:3;\", id=\"zero is not counted\"),\n])\ndef test_text_of_the_list(items, expected):\n    assert pick_text(items) == expected\n\n\n@pytest.mark.parametrize((\"quantity\", \"urgent\", \"expected\"), [\n    (10, 1, \"001:10;\"),\n    (11, 1, \"001:11!;\"),\n    (11, 0, \"001:11;\"),\n])\ndef test_mark_of_large_urgent_lines(quantity, urgent, expected):\n    assert pick_text([(\"CAB-001\", quantity)], urgent) == expected\n\n\ndef test_products_with_the_same_number_look_the_same():\n    assert pick_text([(\"CAB-001\", 1), (\"MOU-001\", 1)]) == \"001:1;001:1;\"\n```\n\nO último teste registra algo estranho: a lista não distingue um cabo de um mouse com o mesmo número. Eu não corrigiria agora, porque alguém pode saber lê-la. Eu perguntaria: isso causa enganos? Outro programa lê este texto? Por que o total só aparece a partir de quatro linhas? Na semana que vem, só o caso de quatro linhas deve mudar. Se outro falhar, mudei demais.",
+            "es": "Registro lo que hace hoy, y cada decisión en el código me da una pregunta: ¿qué ocurre con 0 unidades, con tres y cuatro líneas, con 10 y 11 unidades, con y sin `urgent`? El caso menos visible junta dos de ellos: una línea con 0 unidades no cuenta para el límite de tres.\n\n```python\nimport pytest\n\nONE, TWO, THREE, FOUR = (\"CAB-001\", 1), (\"CAB-002\", 2), (\"CAB-003\", 3), (\"CAB-004\", 4)\nEMPTY = (\"CAB-009\", 0)\n\n\n@pytest.mark.parametrize((\"items\", \"expected\"), [\n    pytest.param([], \"\", id=\"nothing\"),\n    pytest.param([ONE], \"001:1;\", id=\"one line\"),\n    pytest.param([EMPTY, TWO], \"002:2;\", id=\"zero is left out\"),\n    pytest.param([ONE, TWO, THREE], \"001:1;002:2;003:3;\", id=\"three lines\"),\n    pytest.param([ONE, TWO, THREE, FOUR], \"4 lines|001:1;002:2;003:3;004:4;\", id=\"four lines\"),\n    pytest.param([ONE, TWO, THREE, EMPTY], \"001:1;002:2;003:3;\", id=\"zero is not counted\"),\n])\ndef test_text_of_the_list(items, expected):\n    assert pick_text(items) == expected\n\n\n@pytest.mark.parametrize((\"quantity\", \"urgent\", \"expected\"), [\n    (10, 1, \"001:10;\"),\n    (11, 1, \"001:11!;\"),\n    (11, 0, \"001:11;\"),\n])\ndef test_mark_of_large_urgent_lines(quantity, urgent, expected):\n    assert pick_text([(\"CAB-001\", quantity)], urgent) == expected\n\n\ndef test_products_with_the_same_number_look_the_same():\n    assert pick_text([(\"CAB-001\", 1), (\"MOU-001\", 1)]) == \"001:1;001:1;\"\n```\n\nLa última prueba registra algo extraño: la lista no distingue un cable de un ratón con el mismo número. No lo corregiría ahora, porque alguien puede saber leerla. Preguntaría: ¿esto causa errores? ¿Otro programa lee este texto? ¿Por qué el total solo aparece a partir de cuatro líneas? La semana que viene, solo debe cambiar el caso de cuatro líneas. Si falla otro, cambié demasiado."
+          },
+          "rubric": {
+            "en": [
+              "Takes the expected results from the code of today, without correcting them",
+              "Covers both sides of the limits: 0 units, three lines, 10 units",
+              "Combines conditions, such as a line with 0 units and the count",
+              "Notices something strange, and asks before changing it"
+            ],
+            "pt-BR": [
+              "Tira os resultados esperados do código de hoje, sem corrigi-los",
+              "Cobre os dois lados dos limites: 0 unidades, três linhas, 10 unidades",
+              "Combina condições, como uma linha com 0 unidades e a contagem",
+              "Percebe algo estranho e pergunta antes de mudar"
+            ],
+            "es": [
+              "Toma los resultados esperados del código de hoy, sin corregirlos",
+              "Cubre los dos lados de los límites: 0 unidades, tres líneas, 10 unidades",
+              "Combina condiciones, como una línea con 0 unidades y el recuento",
+              "Nota algo extraño y pregunta antes de cambiarlo"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "A situation at work",
+            "pt-BR": "Uma situação no trabalho",
+            "es": "Una situación en el trabajo"
+          },
+          "minutes": 10,
+          "prompt": {
+            "en": "On Monday, a shop discovers that 40 products of Friday's import are not in the stock, and no message was shown. The suite was green, with 95% coverage. The director asks you two things: why did the tests not see this, and what will change? What do you do first, and what do you answer?",
+            "pt-BR": "Na segunda-feira, uma loja descobre que 40 produtos da importação de sexta não estão no estoque, e nenhuma mensagem apareceu. A suíte estava verde, com 95% de cobertura. A direção pergunta duas coisas: por que os testes não viram isso, e o que vai mudar? O que você faz primeiro, e o que responde?",
+            "es": "El lunes, una tienda descubre que 40 productos de la importación del viernes no están en el inventario, y no apareció ningún mensaje. La suite estaba en verde, con un 95% de cobertura. La dirección te pregunta dos cosas: ¿por qué las pruebas no lo vieron, y qué va a cambiar? ¿Qué haces primero, y qué respondes?"
+          },
+          "answer": {
+            "en": "First the shop, and then the suite. We keep the file of Friday, give the shop the list of the 40 products, and look for other shops with the same problem. With the file, I repeat the failure, reduce it to a few rows, and see a test fail before we correct the code.\n\nTo the director I would say: \"The coverage tells us that the code ran. It does not tell us that a wrong result would be seen. Our tests checked the rows that were imported, and none compared how many rows went in with how many came out.\" I do not name a person, because the review and the suite let it pass too.\n\nThen I promise little, with dates. This week: the regression test, and a check that good rows plus reported rows are equal to the rows of the file. This month: for the five operations that change the stock, we plant defects that lose data in silence, and see which survive. I would not promise that it never happens again, and I would not ask for 100% coverage. In one month, I come back with the list of survivors.",
+            "pt-BR": "Primeiro a loja, depois a suíte. Guardamos o arquivo de sexta, damos à loja a lista dos 40 produtos e procuramos outras lojas com o mesmo problema. Com o arquivo, repito a falha, reduzo a poucas linhas e vejo um teste falhar antes de corrigirmos o código.\n\nÀ direção eu diria: \"A cobertura nos diz que o código foi executado. Ela não diz que um resultado errado seria visto. Nossos testes conferiam as linhas importadas, e nenhum comparava quantas linhas entraram com quantas saíram.\" Não cito uma pessoa, porque a revisão e a suíte também deixaram passar.\n\nDepois prometo pouco, com datas. Nesta semana: o teste de regressão e uma verificação de que as linhas boas mais as relatadas são iguais às linhas do arquivo. Neste mês: nas cinco operações que mudam o estoque, plantamos defeitos que perdem dados em silêncio e vemos quais sobrevivem. Eu não prometeria que isso nunca mais acontece, nem pediria 100% de cobertura. Em um mês, volto com a lista dos sobreviventes.",
+            "es": "Primero la tienda, después la suite. Guardamos el archivo del viernes, damos a la tienda la lista de los 40 productos y buscamos otras tiendas con el mismo problema. Con el archivo, repito el fallo, lo reduzco a pocas filas y veo fallar una prueba antes de corregir el código.\n\nA la dirección le diría: \"La cobertura nos dice que el código se ejecutó. No nos dice que se vería un resultado equivocado. Nuestras pruebas comprobaban las filas importadas, y ninguna comparaba cuántas filas entraron con cuántas salieron.\" No nombro a una persona, porque la revisión y la suite también lo dejaron pasar.\n\nDespués prometo poco, con fechas. Esta semana: la prueba de regresión y una comprobación de que las filas buenas más las informadas son iguales a las filas del archivo. Este mes: en las cinco operaciones que cambian el inventario, plantamos defectos que pierden datos en silencio y vemos cuáles sobreviven. No prometería que no vuelva a ocurrir nunca, ni pediría un 100% de cobertura. En un mes, vuelvo con la lista de los supervivientes."
+          },
+          "rubric": {
+            "en": [
+              "Takes care of the users and keeps the evidence before it changes the code",
+              "Explains the limit of coverage in words that a director understands",
+              "Looks for the kind of defect, and not only for this one",
+              "Makes few promises, with dates and a way to check them, and blames nobody"
+            ],
+            "pt-BR": [
+              "Cuida dos usuários e guarda a evidência antes de mudar o código",
+              "Explica o limite da cobertura em palavras que a direção entende",
+              "Procura o tipo de defeito, e não só este",
+              "Faz poucas promessas, com datas e um modo de conferi-las, e não culpa ninguém"
+            ],
+            "es": [
+              "Atiende a los usuarios y guarda la evidencia antes de cambiar el código",
+              "Explica el límite de la cobertura con palabras que la dirección entiende",
+              "Busca el tipo de defecto, y no solo este",
+              "Hace pocas promesas, con fechas y una forma de comprobarlas, y no culpa a nadie"
+            ]
+          }
+        },
+        {
+          "title": {
+            "en": "Your questions",
+            "pt-BR": "Suas perguntas",
+            "es": "Tus preguntas"
+          },
+          "minutes": 5,
+          "prompt": {
+            "en": "What do you need to know about us to decide whether you want this work?",
+            "pt-BR": "O que você precisa saber sobre nós para decidir se quer este trabalho?",
+            "es": "¿Qué necesitas saber de nosotros para decidir si quieres este trabajo?"
+          },
+          "answer": {
+            "en": "I would ask four things. Who decides that a version can go out when a test is red? What do you expect to be different in the suite one year after I arrive, and how will you see it? How much of the time of the team goes into repairing tests? And which part of the system does nobody want to change? The last answer tells me where the risk is, and whether people can talk about it openly. If the first answer is \"it depends on the client\", I would ask for the last example.",
+            "pt-BR": "Eu perguntaria quatro coisas. Quem decide que uma versão pode sair quando um teste está vermelho? O que vocês esperam que esteja diferente na suíte um ano depois da minha chegada, e como vão perceber? Quanto do tempo da equipe vai para consertar testes? E em qual parte do sistema ninguém quer mexer? A última resposta me diz onde está o risco e se as pessoas podem falar dele abertamente. Se a primeira resposta for \"depende do cliente\", eu pediria o último exemplo.",
+            "es": "Preguntaría cuatro cosas. ¿Quién decide que una versión puede salir cuando una prueba está en rojo? ¿Qué esperan que sea distinto en la suite un año después de mi llegada, y cómo lo notarán? ¿Cuánto tiempo del equipo se va en arreglar pruebas? ¿Y qué parte del sistema no quiere tocar nadie? La última respuesta me dice dónde está el riesgo y si la gente puede hablar de él abiertamente. Si la primera respuesta es \"depende del cliente\", pediría el último ejemplo."
+          },
+          "rubric": {
+            "en": [
+              "Asks who decides, and how success will be measured",
+              "Looks for the risks and the costs of the present suite",
+              "Uses the answers to decide, and asks for a concrete example"
+            ],
+            "pt-BR": [
+              "Pergunta quem decide e como o sucesso será medido",
+              "Procura os riscos e os custos da suíte atual",
+              "Usa as respostas para decidir e pede um exemplo concreto"
+            ],
+            "es": [
+              "Pregunta quién decide y cómo se medirá el éxito",
+              "Busca los riesgos y los costes de la suite actual",
+              "Usa las respuestas para decidir y pide un ejemplo concreto"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -64,6 +64,21 @@ Un elemento marcado tiene evidencia en el repositorio o en el PR; los demás dep
 - [x] AC-05.06 · La suite del propio proyecto encuentra todos los defectos plantados del catálogo común y de los catálogos de los módulos
 - [x] AC-05.07 · Las lecciones, las respuestas y la referencia en inglés se leyeron en conjunto, y las traducciones por muestra
 - [x] AC-05.08 · El README de la guía lista cada entrada publicada una vez y en orden, en tres idiomas, y el validador lo comprueba
-- [ ] AC-05.09 · CI pasa en Ubuntu y Windows, con logs leídos
-- [ ] AC-05.10 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-05.11 · Squash autorizado y verificación de main después del merge
+- [x] AC-05.09 · CI pasa en Ubuntu y Windows, con logs leídos
+- [x] AC-05.10 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-05.11 · Squash autorizado y verificación de main después del merge
+
+## Sprint 6
+
+- [x] AC-06.01 · M09 publicado con 8 proyectos (3 Junior, 3 Mid-level, 2 Senior) en tres idiomas, con código y resultados iguales
+- [x] AC-06.02 · Cada proyecto tiene requisitos, rúbrica y una solución separada con el resultado esperado y los motivos de las decisiones
+- [x] AC-06.03 · M11 publicado con 36 quizzes (12/12/12), 12 desafíos (4/4/4), 24 preguntas técnicas (8/8/8) y 3 simulacros de entrevista (30, 45 y 60 minutos)
+- [x] AC-06.04 · Cada quiz, desafío, pregunta y etapa tiene su respuesta en una página separada, enlazada desde el enunciado, en tres idiomas
+- [x] AC-06.05 · Las páginas de M11 vienen de una única fuente, y la CI rechaza una página que difiere de ella
+- [x] AC-06.06 · El código de los quizzes se ejecuta en la CI, y su salida da la respuesta publicada
+- [x] AC-06.07 · Cada solución encuentra los defectos de su ejercicio, y cada start se señala como incompleto
+- [x] AC-06.08 · La suite del propio proyecto encuentra todos los defectos plantados, pasa en dos órdenes y tiene cobertura total de ramas
+- [x] AC-06.09 · Los proyectos, quizzes, desafíos, preguntas y simulacros en inglés se leyeron en conjunto, y las traducciones por muestra
+- [ ] AC-06.10 · CI pasa en Ubuntu y Windows, con logs leídos
+- [ ] AC-06.11 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-06.12 · Squash autorizado y verificación de main después del merge

@@ -6,7 +6,7 @@
 
 A free, independent guide to software testing with Python and pytest, in English, Portuguese and Spanish. You learn to design cases, write and debug tests, isolate files and databases, use test doubles with care, and prove that your suite finds defects. Practice uses Stockroom, a small fictional inventory that runs on your own machine.
 
-**Status:** in development. Modules M00 to M08 and M10 are published. M09 (projects) and M11 (interviews) are planned.
+**Status:** in development. All the content of modules M00 to M11 is published. The final review, the visual identity and version 1.0.0 come next.
 
 ## Start here
 
@@ -105,6 +105,17 @@ A free, independent guide to software testing with Python and pytest, in English
 6. [The Suite in CI](modules/m08/suite-in-ci/README.md)
 7. [Maintaining and Removing Tests](modules/m08/test-maintenance/README.md)
 
+**M09 · Practical Projects**
+
+1. [Stock Rules Suite](projects/stock-rules-suite/README.md)
+2. [Validation & Negative Cases](projects/validation-negative-cases/README.md)
+3. [Tested CSV Importer](projects/tested-csv-importer/README.md)
+4. [Isolated SQLite Persistence](projects/isolated-sqlite-persistence/README.md)
+5. [Restock Alerts with Test Doubles](projects/restock-alerts-doubles/README.md)
+6. [Defect Hunt & Regression](projects/defect-hunt-regression/README.md)
+7. [Flaky Suite Rescue](projects/flaky-suite-rescue/README.md)
+8. [Risk-Based Suite Review](projects/risk-based-suite-review/README.md)
+
 **M10 · Testing Reference**
 
 1. [Command-Line Options](reference/command-line-options/README.md)
@@ -119,6 +130,17 @@ A free, independent guide to software testing with Python and pytest, in English
 10. [Integration Patterns](reference/integration-patterns/README.md)
 11. [Debugging Tools](reference/debugging-tools/README.md)
 12. [Coverage Options](reference/coverage-options/README.md)
+
+**M11 · Practice & Technical Interviews**
+
+1. [Junior Quiz](quizzes/junior/README.md)
+2. [Mid-level Quiz](quizzes/mid/README.md)
+3. [Senior Quiz](quizzes/senior/README.md)
+4. [Challenges](challenges/README.md)
+5. [Technical Interview Questions](interviews/questions/README.md)
+6. [Junior Mock Interview](interviews/mocks/junior/README.md)
+7. [Mid-level Mock Interview](interviews/mocks/mid/README.md)
+8. [Senior Mock Interview](interviews/mocks/senior/README.md)
 
 Each lesson ends with an activity, and the answers are in a separate file for each module. Before you run the examples, [prepare the environment](modules/m00/python-environment/README.md).
 

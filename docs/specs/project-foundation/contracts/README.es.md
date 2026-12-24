@@ -56,6 +56,23 @@ M00 define el formato de las lecciones de los demás módulos. El [validador](..
 
 Un ejercicio está en `stockroom/practice/mNN/slug`, con `start` y `solution`. Sus defectos plantados vienen del [catálogo común](../../../../stockroom/practice/defects.json) o del `defects.json` del módulo: cada uno reemplaza un fragmento que aparece exactamente una vez en un archivo de Stockroom. El ejercicio con `anyOrder` también debe pasar de la última prueba a la primera. El [verificador](../../../../stockroom/practice/check.py) exige una suite que pase con el código correcto, sin pruebas omitidas, y que falle con cada defecto.
 
+## Proyectos
+
+Cada proyecto tiene una página en `projects/slug` y una página de solución separada en `projects/slug/solution`. El [validador](../../../../scripts/projects.py) comprueba las diez secciones de la página, la rúbrica, los enlaces entre enunciado y solución y el código, como en las lecciones. Los archivos de práctica están en `stockroom/practice/m09/slug`.
+
+Dos opciones del verificador sirven a los proyectos:
+
+- `code`: la persona también cambia un módulo de Stockroom, en `start/code`. Las pruebas fijas de `acceptance` y su propia suite deben pasar con ese código. Los defectos plantados siempre usan el código original.
+- `hashSeeds`: la suite también debe pasar una vez con cada uno de estos valores de `PYTHONHASHSEED`, que cambian el orden de los conjuntos.
+
+## Evaluaciones
+
+Los archivos JSON de [assessments](../../../../assessments/quizzes.json) son la fuente de los 36 quizzes, 12 desafíos, 24 preguntas y 3 simulacros de entrevista. El [script](../../../../scripts/assessments.py) comprueba cantidades, niveles, IDs, idiomas y enlaces a lecciones, y escribe las páginas en `quizzes`, `challenges` e `interviews`. La CI falla cuando una página difiere de los datos.
+
+- Los ID como `quiz-junior-01` nunca cambian. La seniority, la dificultad y las lecciones son campos separados.
+- Un quiz tiene una opción por letra, un valor verdadero o falso, o una línea de texto exacto. Un quiz con código también tiene una comprobación: la CI la ejecuta y compara la salida.
+- Las respuestas están siempre en una página separada, enlazada desde el enunciado: la respuesta con su motivo, la solución con su explicación o la respuesta modelo con su rúbrica.
+
 ## Learning Hub
 
 El consumidor, el lock y los casos negativos llegan en el Sprint 7.

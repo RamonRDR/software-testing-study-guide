@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from scripts.lesson_code import answers_path, blocks, consoles
+from scripts.projects import published_projects, solution_path
 from scripts.reference import published_references
 from scripts.validate_curriculum import MANIFEST, parse_json
 
@@ -31,7 +32,7 @@ def normalized(output):
 
 
 def documents():
-    """Published lessons, answers and reference, in English: the code is the same in all languages."""
+    """Published lessons, answers, reference and projects. The code is the same in all languages."""
     manifest = parse_json((ROOT / MANIFEST).read_text(encoding="utf-8"))
     for module in manifest["modules"]:
         published = [e for e in module["entries"]
@@ -40,6 +41,8 @@ def documents():
         if published:
             yield answers_path(module["id"], "en")
     yield from (e["localizedPaths"]["en"] for e in published_references(manifest))
+    for project in published_projects(manifest):
+        yield from (project["localizedPaths"]["en"], solution_path(project, "en"))
 
 
 class LessonTests(unittest.TestCase):
