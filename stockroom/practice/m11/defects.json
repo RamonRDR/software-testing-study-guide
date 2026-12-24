@@ -1,0 +1,288 @@
+{
+  "defects": {
+    "m11-label-misses-reorder-point": {
+      "file": "stockroom/labels.py",
+      "description": "a product exactly at its reorder point has no star",
+      "old": "elif p.quantity <= p.reorder_point:",
+      "new": "elif p.quantity < p.reorder_point:"
+    },
+    "m11-target-may-equal-reorder-point": {
+      "file": "stockroom/purchasing.py",
+      "description": "a target equal to the reorder point is accepted",
+      "old": "if target <= product.reorder_point:",
+      "new": "if target < product.reorder_point:"
+    },
+    "m11-box-may-be-empty": {
+      "file": "stockroom/purchasing.py",
+      "description": "a box of zero units is not refused with the documented error",
+      "old": "\"box\", box, minimum=1",
+      "new": "\"box\", box, minimum=0"
+    },
+    "m11-target-may-be-text": {
+      "file": "stockroom/purchasing.py",
+      "description": "a target that is not a whole number is accepted",
+      "old": "_require_whole_number(\"target\", target, minimum=1)",
+      "new": "target = int(target)"
+    },
+    "m11-load-accepts-any-json": {
+      "file": "stockroom/storage.py",
+      "description": "a file without a list is loaded as an empty stock",
+      "old": "if not isinstance(items, list):",
+      "new": "if not isinstance(items, (list, dict)):"
+    },
+    "m11-load-leaks-type-error": {
+      "file": "stockroom/storage.py",
+      "description": "a product with a missing field gives another type of error",
+      "old": "except (ValueError, TypeError) as error:",
+      "new": "except ValueError as error:"
+    },
+    "m11-load-hides-file-name": {
+      "file": "stockroom/storage.py",
+      "description": "the error does not say which file is wrong",
+      "old": "f\"{path.name} is not a valid stock file\"",
+      "new": "\"this is not a valid stock file\""
+    },
+    "m11-restock-list-reversed": {
+      "file": "stockroom/stock.py",
+      "description": "the list to restock comes from the last SKU to the first",
+      "old": "return [p.sku for p in self.products() if rules.needs_restock(p)]",
+      "new": "return [p.sku for p in self.products()[::-1] if rules.needs_restock(p)]"
+    },
+    "m11-restock-list-forgets-empty": {
+      "file": "stockroom/stock.py",
+      "description": "a product without units is not in the list to restock",
+      "old": "return [p.sku for p in self.products() if rules.needs_restock(p)]",
+      "new": "return [p.sku for p in self.products() if p.quantity and rules.needs_restock(p)]"
+    },
+    "m11-restock-list-has-names": {
+      "file": "stockroom/stock.py",
+      "description": "the list to restock has names instead of SKUs",
+      "old": "return [p.sku for p in self.products() if rules.needs_restock(p)]",
+      "new": "return [p.name for p in self.products() if rules.needs_restock(p)]"
+    },
+    "m11-mail-ignores-host": {
+      "file": "stockroom/mail.py",
+      "description": "the message goes to a fixed server",
+      "old": "smtplib.SMTP(host, timeout=10)",
+      "new": "smtplib.SMTP(\"localhost\", timeout=10)"
+    },
+    "m11-mail-may-wait-forever": {
+      "file": "stockroom/mail.py",
+      "description": "the connection has no time limit",
+      "old": "smtplib.SMTP(host, timeout=10)",
+      "new": "smtplib.SMTP(host)"
+    },
+    "m11-mail-swaps-subject-and-text": {
+      "file": "stockroom/mail.py",
+      "description": "the text goes in the subject and the subject in the text",
+      "old": "message[\"Subject\"] = subject\n    message.set_content(text)",
+      "new": "message[\"Subject\"] = text\n    message.set_content(subject)"
+    },
+    "m11-import-overwrites-product": {
+      "file": "stockroom/database.py",
+      "description": "adding a SKU that exists replaces the product",
+      "old": "\"INSERT INTO products VALUES (?, ?, ?, ?)\"",
+      "new": "\"INSERT OR REPLACE INTO products VALUES (?, ?, ?, ?)\""
+    },
+    "m11-import-stops-at-known-sku": {
+      "file": "stockroom/cli.py",
+      "description": "the products after one that already exists are not added",
+      "old": "            problems.append(str(error))\n",
+      "new": "            problems.append(str(error))\n            break\n"
+    },
+    "m11-import-counts-refused": {
+      "file": "stockroom/cli.py",
+      "description": "the total counts the products that were refused",
+      "old": "print(f\"{added} products added\")",
+      "new": "print(f\"{len(result.products)} products added\")"
+    },
+    "m11-api-unknown-stops": {
+      "file": "stockroom/api.py",
+      "description": "reading a SKU that does not exist gives an internal error",
+      "old": "            return asdict(stock.get(sku))\n        except UnknownProduct as error:",
+      "new": "            return asdict(stock.get(sku))\n        except KeyError as error:"
+    },
+    "m11-api-converts-text": {
+      "file": "stockroom/api.py",
+      "description": "an amount sent as text is accepted",
+      "old": "Field(ge=1, strict=True)",
+      "new": "Field(ge=1)"
+    },
+    "m11-api-answers-old-stock": {
+      "file": "stockroom/api.py",
+      "description": "the answer shows the quantity before the removal",
+      "old": "        try:\n            stock.remove(sku, removal.amount)",
+      "new": "        try:\n            before = asdict(stock.get(sku))\n            stock.remove(sku, removal.amount)\n            return before"
+    },
+    "m11-history-covers-later-days": {
+      "file": "stockroom/database.py",
+      "description": "an alert also counts for the days after it",
+      "old": "WHERE sku = ? AND day = ?",
+      "new": "WHERE sku = ? AND day <= ?"
+    },
+    "m11-history-shares-prefix": {
+      "file": "stockroom/database.py",
+      "description": "an alert is recorded for only part of the SKU",
+      "old": "\"INSERT OR IGNORE INTO alerts VALUES (?, ?)\",\n                                     (sku, day",
+      "new": "\"INSERT OR IGNORE INTO alerts VALUES (?, ?)\",\n                                     (sku[:3], day"
+    },
+    "m11-database-restock-is-empty": {
+      "file": "stockroom/database.py",
+      "description": "the list to restock is always empty",
+      "old": "return [p.sku for p in self.products() if rules.needs_restock(p)]",
+      "new": "return []"
+    },
+    "m11-remove-stops-at-zero": {
+      "file": "stockroom/rules.py",
+      "description": "a removal above the stock empties the product without an error",
+      "old": "        raise InsufficientStock(\n            f\"{product.sku} has {product.quantity} units, cannot remove {amount}\")",
+      "new": "        return replace(product, quantity=0)"
+    },
+    "m11-remove-command-adds": {
+      "file": "stockroom/cli.py",
+      "description": "the remove command adds the units",
+      "old": "    stock.remove(options.sku, options.amount)",
+      "new": "    stock.receive(options.sku, options.amount)"
+    },
+    "m11-receive-command-shows-amount": {
+      "file": "stockroom/cli.py",
+      "description": "the receive command shows the units received, not the total",
+      "old": "    stock.receive(options.sku, options.amount)\n    print(f\"{options.sku} now has {stock.get(options.sku).quantity} units\")",
+      "new": "    stock.receive(options.sku, options.amount)\n    print(f\"{options.sku} now has {options.amount} units\")"
+    },
+    "m11-remove-command-answers-first": {
+      "file": "stockroom/cli.py",
+      "description": "a refused removal also writes a quantity to the normal output",
+      "old": "    stock.remove(options.sku, options.amount)\n    print(f\"{options.sku} now has {stock.get(options.sku).quantity} units\")",
+      "new": "    print(f\"{options.sku} now has {stock.get(options.sku).quantity - options.amount} units\")\n    stock.remove(options.sku, options.amount)"
+    },
+    "m11-database-keeps-last-unit": {
+      "file": "stockroom/database.py",
+      "description": "the last unit of a product never leaves the database",
+      "old": "\"UPDATE products SET quantity = ? WHERE sku = ?\",\n                                 (product.quantity,",
+      "new": "\"UPDATE products SET quantity = ? WHERE sku = ?\",\n                                 (max(product.quantity, 1),"
+    },
+    "m11-database-stops-at-forty": {
+      "file": "stockroom/database.py",
+      "description": "a delivery never takes a product above 40 units",
+      "old": "            self._save(rules.receive(self.get(sku), amount))",
+      "new": "            product = rules.receive(self.get(sku), amount)\n            self._save(rules.replace(product, quantity=min(product.quantity, 40)))"
+    },
+    "m11-database-orders-stop-early": {
+      "file": "stockroom/database.py",
+      "description": "an order for three products changes only two",
+      "old": "for sku, amount in amounts.items():",
+      "new": "for sku, amount in list(amounts.items())[:2]:"
+    },
+    "m11-import-damages-accents": {
+      "file": "stockroom/importer.py",
+      "description": "accented letters are read as other characters",
+      "old": "encoding=\"utf-8-sig\"",
+      "new": "encoding=\"cp1252\""
+    },
+    "m11-import-hides-column": {
+      "file": "stockroom/importer.py",
+      "description": "the problem does not say which column is wrong",
+      "old": "raise ValueError(f\"{field} must be a whole number\") from None",
+      "new": "raise ValueError(\"a whole number is required\") from None"
+    }
+  },
+  "exercises": {
+    "m11/label-table": {
+      "defects": [
+        "label-zero-is-low",
+        "label-marks-box",
+        "m11-label-misses-reorder-point"
+      ],
+      "start": "MISSED"
+    },
+    "m11/impossible-orders": {
+      "defects": [
+        "m11-target-may-equal-reorder-point",
+        "m11-box-may-be-empty",
+        "m11-target-may-be-text"
+      ],
+      "start": "MISSED"
+    },
+    "m11/broken-stock-files": {
+      "defects": [
+        "m11-load-accepts-any-json",
+        "m11-load-leaks-type-error",
+        "m11-load-hides-file-name"
+      ],
+      "start": "MISSED"
+    },
+    "m11/restock-list": {
+      "defects": [
+        "m11-restock-list-reversed",
+        "m11-restock-list-forgets-empty",
+        "m11-restock-list-has-names"
+      ],
+      "start": "MISSED"
+    },
+    "m11/mail-without-server": {
+      "defects": [
+        "m11-mail-ignores-host",
+        "m11-mail-may-wait-forever",
+        "m11-mail-swaps-subject-and-text"
+      ],
+      "start": "MISSED"
+    },
+    "m11/second-import": {
+      "defects": [
+        "m11-import-overwrites-product",
+        "m11-import-stops-at-known-sku",
+        "m11-import-counts-refused"
+      ],
+      "start": "MISSED"
+    },
+    "m11/api-answers": {
+      "defects": [
+        "m11-api-unknown-stops",
+        "m11-api-converts-text",
+        "m11-api-answers-old-stock"
+      ],
+      "start": "MISSED"
+    },
+    "m11/trusted-fake": {
+      "defects": [
+        "m11-history-covers-later-days",
+        "m07-history-refuses-repeat",
+        "m11-history-shares-prefix"
+      ],
+      "start": "MISSED"
+    },
+    "m11/silent-tests": {
+      "defects": [
+        "m11-database-restock-is-empty",
+        "m11-remove-stops-at-zero",
+        "database-products-unordered"
+      ],
+      "start": "MISSED"
+    },
+    "m11/command-refactor": {
+      "defects": [
+        "m11-remove-command-adds",
+        "m11-receive-command-shows-amount",
+        "m11-remove-command-answers-first"
+      ],
+      "start": "the acceptance tests fail on your code",
+      "code": true
+    },
+    "m11/random-operations": {
+      "defects": [
+        "m11-database-keeps-last-unit",
+        "m11-database-stops-at-forty",
+        "m11-database-orders-stop-early"
+      ],
+      "start": "MISSED"
+    },
+    "m11/clean-machine": {
+      "defects": [
+        "m11-import-damages-accents",
+        "m11-import-hides-column"
+      ],
+      "start": "the suite must pass on the correct code first"
+    }
+  }
+}

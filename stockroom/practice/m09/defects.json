@@ -149,6 +149,24 @@
       "description": "the daily alert is recorded on the next day",
       "old": "history, date.today())",
       "new": "history, date.fromordinal(date.today().toordinal() + 1))"
+    },
+    "m09-import-refuses-corrected-row": {
+      "file": "stockroom/importer.py",
+      "description": "a good row is refused after a bad row with the same SKU",
+      "old": "                product = _product(row)\n                if product.sku in seen:\n                    raise ValueError(f\"{product.sku} appears more than once\")\n            except ValueError as error:\n                problems.append(f\"line {rows.line_num}: {error}\")\n            else:\n                seen.add(product.sku)\n",
+      "new": "                if row[\"sku\"] in seen:\n                    raise ValueError(f\"{row['sku']} appears more than once\")\n                seen.add(row[\"sku\"])\n                product = _product(row)\n            except ValueError as error:\n                problems.append(f\"line {rows.line_num}: {error}\")\n            else:\n"
+    },
+    "m09-database-changes-same-name": {
+      "file": "stockroom/database.py",
+      "description": "a change reaches every product with the same name",
+      "old": "\"UPDATE products SET quantity = ? WHERE sku = ?\",\n                                 (product.quantity, product.sku))",
+      "new": "\"UPDATE products SET quantity = ? WHERE name = ?\",\n                                 (product.quantity, product.name))"
+    },
+    "m09-import-hides-known-sku": {
+      "file": "stockroom/cli.py",
+      "description": "a product that is already in the stock does not change the exit code",
+      "old": "return 1 if problems else 0",
+      "new": "return 1 if result.problems else 0"
     }
   },
   "exercises": {
@@ -221,6 +239,41 @@
         "m09-alert-dated-tomorrow"
       ],
       "start": "MISSED"
+    },
+    "m09/defect-hunt-regression": {
+      "defects": [
+        "m09-import-refuses-corrected-row",
+        "m09-database-changes-same-name",
+        "m09-import-hides-known-sku"
+      ],
+      "start": "the acceptance tests fail on your code",
+      "code": true
+    },
+    "m09/flaky-suite-rescue": {
+      "defects": [
+        "alert-repeats",
+        "alert-recorded-before-sending",
+        "reference-drops-zeros",
+        "m04-reference-swaps-day-and-month"
+      ],
+      "start": "some tests fail or are skipped in reverse order",
+      "anyOrder": true,
+      "hashSeeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "m09/risk-based-suite-review": {
+      "defects": [
+        "database-saves-before-failing",
+        "boxes-round-down",
+        "decision-ignores-payment",
+        "decision-refuses-last-unit",
+        "remove-ignores-amount"
+      ],
+      "start": "your suite must also pass on your code",
+      "code": true
     }
   }
 }
