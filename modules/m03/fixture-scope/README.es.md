@@ -19,7 +19,7 @@ Un alcance mayor ahorra tiempo cuando la preparación es lenta. A cambio, pierde
 1. ¿Puede una prueba cambiar el valor? Si puede, mantén `function`.
 2. Si no puede, ¿la preparación es tan lenta como para importar? Si no lo es, mantén también `function`.
 
-Un `Product` no se puede cambiar, así que las pruebas pueden compartirlo. Un `Stock` cambia en su lugar, así que no pueden.
+Un `Product` no se puede cambiar, así que las pruebas pueden compartirlo. Un `Stock` sí cambia, así que no pueden compartirlo.
 
 ## Ejemplos
 

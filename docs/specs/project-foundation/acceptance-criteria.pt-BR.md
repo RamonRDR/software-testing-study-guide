@@ -79,6 +79,17 @@ Um item marcado tem evidência no repositório ou no PR; os outros dependem do G
 - [x] AC-06.07 · Cada solução encontra os defeitos do seu exercício, e cada start é acusado como incompleto
 - [x] AC-06.08 · A suíte do próprio projeto encontra todos os defeitos plantados, passa em duas ordens e tem cobertura total de desvios
 - [x] AC-06.09 · Os projetos, quizzes, desafios, perguntas e simulados em inglês foram lidos em conjunto, e as traduções por amostra
-- [ ] AC-06.10 · CI passa no Ubuntu e no Windows, com logs lidos
-- [ ] AC-06.11 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-06.12 · Squash autorizado e conferência da main depois do merge
+- [x] AC-06.10 · CI passa no Ubuntu e no Windows, com logs lidos
+- [x] AC-06.11 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-06.12 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 7
+
+- [x] AC-07.01 · As páginas em português e espanhol foram lidas por inteiro ao lado das páginas em inglês e corrigidas
+- [x] AC-07.02 · O caminho de quem aprende foi seguido em inglês do M00 ao M11, com as atividades e os exercícios executados
+- [x] AC-07.03 · O contrato, o lock externo e os caminhos congelados estão definidos, e a página de entrega existe em três idiomas
+- [x] AC-07.04 · O consumidor de referência recusa versões flutuantes, links simbólicos, submódulos, caminhos inseguros, arquivos alterados, faltando ou sobrando e dados inválidos
+- [x] AC-07.05 · O consumidor não executa nada do snapshot, e a volta para o snapshot anterior é testada
+- [ ] AC-07.06 · CI passa no Ubuntu e no Windows, com logs lidos
+- [ ] AC-07.07 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-07.08 · Squash autorizado e conferência da main depois do merge

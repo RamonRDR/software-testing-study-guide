@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Respuestas de las actividades guiadas de M00. Intenta cada actividad antes. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
+Respuestas de las actividades guiadas de M00. Intenta primero cada actividad. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
 
 ## Por qué probar software
 
@@ -135,11 +135,11 @@ Planted defects caught: 2 of 2
 This does not prove that the suite is complete.
 ```
 
-Si el verificador dice que un defecto pasó, mira el número de pruebas: con 1 en lugar de 2, un nombre sigue mal.
+Si el verificador dice que un defecto no se encontró, mira el número de pruebas: con 1 en lugar de 2, un nombre sigue mal.
 
 ## El ciclo diario de pruebas
 
-La prueba que falla es `test_remove_can_empty_the_stock`. La regla rota: debe ser posible retirar todas las unidades. El verificador muestra el mismo fallo sin cambiar tus archivos:
+La prueba que falla es `test_remove_can_empty_the_stock`. La regla rota: debe ser posible retirar todas las unidades. En la suite completa, cuatro pruebas de otros archivos también fallan con este cambio, porque usan la misma regla. El verificador muestra el mismo fallo sin cambiar tus archivos:
 
 ```text
 $ python practice/check.py tests/test_rules.py --show remove-rejects-last-unit

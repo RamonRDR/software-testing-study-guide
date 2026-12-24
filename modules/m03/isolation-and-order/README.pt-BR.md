@@ -12,9 +12,9 @@ Encontrar e remover estado compartilhado entre testes
 
 ## Conceitos
 
-Um teste isolado dá o mesmo resultado sozinho, com os outros e em qualquer ordem. Quando os testes dividem algo que muda, um deles pode depender do que outro fez antes. A suíte passa até alguém executar um único teste, remover um deles ou mudar a ordem.
+Um teste isolado dá o mesmo resultado sozinho, com os outros e em qualquer ordem. Quando os testes compartilham algo que muda, um deles pode depender do que outro fez antes. A suíte passa até alguém executar um único teste, remover um deles ou mudar a ordem.
 
-O que é dividido costuma passar despercebido:
+O que é compartilhado costuma passar despercebido:
 
 - um objeto ou dicionário criado no começo do arquivo;
 - uma fixture de escopo maior cujo valor muda;
@@ -94,11 +94,11 @@ Fixar a ordem para a suíte passar: a dependência continua lá, só que escondi
 
 ## Segurança
 
-Quando os testes dividem algo real, como um arquivo ou um banco de dados, a ordem também pode decidir o que é apagado. Isole isso primeiro.
+Quando os testes compartilham algo real, como um arquivo ou um banco de dados, a ordem também pode decidir o que é apagado. Isole isso primeiro.
 
 ## Atividade guiada
 
-Este arquivo passa na ordem dele, mas divide duas coisas entre os testes:
+Este arquivo passa na ordem dele, mas compartilha duas coisas entre os testes:
 
 ```python
 # practice/m03/isolation-and-order/start/test_orders.py
@@ -138,7 +138,7 @@ python -m pytest -q --tb=short practice/m03/isolation-and-order/start/test_order
 python practice/check.py m03/isolation-and-order
 ```
 
-Encontre as duas coisas divididas e dê a cada teste os próprios dados. Um número esperado também precisa mudar. Termine quando o verificador aceitar a suíte. Por que não basta corrigir o escopo da fixture? Compare com a [resposta](../answers/README.pt-BR.md#isolamento-e-ordem-dos-testes).
+Encontre as duas coisas compartilhadas e dê a cada teste os próprios dados. Um número esperado também precisa mudar. Termine quando o verificador aceitar a suíte. Por que não basta corrigir o escopo da fixture? Compare com a [resposta](../answers/README.pt-BR.md#isolamento-e-ordem-dos-testes).
 
 ## Resumo
 

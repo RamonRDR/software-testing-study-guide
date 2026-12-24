@@ -52,7 +52,7 @@ Cada ponto é um teste que passou. A opção `-q` encurta a saída, e o caminho 
 
 ## Erros comuns
 
-"no tests ran": o arquivo ou a função não começa com `test_`. Escrever `receive(cable, 5).quantity == 15` sem `assert`: a comparação é calculada e descartada, então o teste sempre passa. Usar `print` e olhar a tela: aí a conferência depende de você, não do teste.
+"no tests ran": o arquivo ou a função não começa com `test_`. Escrever `receive(cable, 5).quantity == 15` sem `assert`: a comparação é calculada e descartada, então o teste sempre passa. Usar `print` e olhar a tela: aí a verificação depende de você, não do teste.
 
 ## Segurança
 

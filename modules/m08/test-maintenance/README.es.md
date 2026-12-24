@@ -8,7 +8,7 @@ Decidir cuándo actualizar, unir o eliminar una prueba y explicar la decisión
 
 ## Prerrequisitos
 
-[La suite en CI](../suite-in-ci/README.es.md), con el entorno activo y la terminal en la carpeta `stockroom`.
+[La suite en la CI](../suite-in-ci/README.es.md), con el entorno activo y la terminal en la carpeta `stockroom`.
 
 ## Conceptos
 
@@ -167,4 +167,4 @@ Actualiza cuando la regla cambió, une cuando dos pruebas dicen lo mismo, elimin
 
 ## Navegación
 
-[Guía](../../../docs/localized/README.es.md) · [Anterior: La suite en CI](../suite-in-ci/README.es.md)
+[Guía](../../../docs/localized/README.es.md) · [Anterior: La suite en la CI](../suite-in-ci/README.es.md)

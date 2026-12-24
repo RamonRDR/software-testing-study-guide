@@ -132,7 +132,7 @@ def test_a_failed_alert_returns_no_sku():
 python practice/check.py m06/logs-and-captured-output
 ```
 
-Tres defectos pasan sin ser encontrados. Escribe una prueba más, para el log de una alerta que falló. Decide qué necesita encontrar ahí una persona: qué gravedad debe tener el registro, qué producto nombra y qué más. ¿Esta prueba necesita `caplog.set_level`? Compara con la [respuesta](../answers/README.es.md#logs-y-salida-capturada).
+Tres defectos quedan sin encontrar. Escribe una prueba más, para el log de una alerta que falló. Decide qué necesita encontrar ahí una persona: qué gravedad debe tener el registro, qué producto nombra y qué más. ¿Esta prueba necesita `caplog.set_level`? Compara con la [respuesta](../answers/README.es.md#logs-y-salida-capturada).
 
 ## Resumen
 

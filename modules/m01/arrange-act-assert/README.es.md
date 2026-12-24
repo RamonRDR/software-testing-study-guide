@@ -102,7 +102,7 @@ FAILED practice/m01/arrange-act-assert/example/test_two_actions.py::test_remove_
 
 ## Errores comunes
 
-Comprobar antes de la acción y no después: la prueba solo confirma la preparación. Agregar "una comprobación más" a una prueba que ya existe, con una acción nueva. Calcular el valor esperado con el código que se prueba: escribe el número que sale de la regla. Poner comentarios como `# Arrange` en cada prueba: las líneas en blanco bastan.
+Comprobar antes de la acción y no después: entonces la prueba solo confirma la preparación. Añadir "una comprobación más" a una prueba que ya existe, con una acción nueva. Calcular el valor esperado con el código que se prueba: escribe el número que sale de la regla. Poner comentarios como `# Arrange` en cada prueba: las líneas en blanco bastan.
 
 ## Seguridad
 

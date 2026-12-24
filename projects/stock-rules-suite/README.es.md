@@ -25,7 +25,7 @@ El equipo acordó estas reglas:
 - `receive` suma unidades a un producto. La cantidad es de al menos 1.
 - `remove` retira unidades de un producto. La cantidad es de al menos 1 y nunca mayor que las existencias.
 - `needs_restock` dice que sí cuando el producto está en su punto de reposición o por debajo.
-- Una cantidad menor que 1 lanza `ValueError`. Una cantidad mayor que las existencias lanza `InsufficientStock`.
+- Una cantidad menor que 1 genera `ValueError`. Una cantidad mayor que las existencias genera `InsufficientStock`.
 - Tanto `receive` como `remove` devuelven un producto en el que solo cambia la cantidad.
 
 ## Requisitos

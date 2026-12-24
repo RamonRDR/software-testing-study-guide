@@ -63,7 +63,7 @@ Um teste, 30 casos. Mas uma propriedade é mais fraca do que um exemplo em um po
 
 ## Erros comuns
 
-Repetir no teste a conta do código: aí o mesmo erro fica dos dois lados. Um laço sem valores, como `range(1, 1)`: nada é verificado, e o teste passa. Entradas aleatórias sem semente fixa: a falha some na próxima execução. Incluir entradas que a regra recusa: uma propriedade fala das válidas.
+Repetir no teste a conta do código: aí o mesmo erro fica dos dois lados. Um laço sem valores, como `range(1, 1)`: nada é verificado, e o teste passa. Entradas aleatórias sem uma semente fixa, o número de onde o gerador parte: a falha some na próxima execução. Incluir entradas que a regra recusa: uma propriedade fala das válidas.
 
 ## Segurança
 

@@ -63,7 +63,7 @@ Una prueba, 30 casos. Pero una propiedad es más débil que un ejemplo en un pun
 
 ## Errores comunes
 
-Repetir en la prueba el cálculo del código: entonces el mismo error está en los dos lados. Un bucle sin valores, como `range(1, 1)`: no se comprueba nada, y la prueba pasa. Entradas aleatorias sin una semilla fija: el fallo desaparece en la próxima ejecución. Incluir entradas que la regla rechaza: una propiedad habla de las válidas.
+Repetir en la prueba el cálculo del código: entonces el mismo error está en los dos lados. Un bucle sin valores, como `range(1, 1)`: no se comprueba nada, y la prueba pasa. Entradas aleatorias sin una semilla fija, el número del que parte el generador: el fallo desaparece en la próxima ejecución. Incluir entradas que la regla rechaza: una propiedad habla de las válidas.
 
 ## Seguridad
 
@@ -83,13 +83,13 @@ def test_receive_then_remove_gives_the_same_product():
     assert remove(receive(cable, 1), 1) == cable
 ```
 
-No encuentra los tres defectos plantados. En `practice/m02/invariants-and-properties/start/test_round_trip.py`, comprueba la propiedad para muchas existencias iniciales (`quantity`) y muchas cantidades recibidas (`amount`). Antes de elegir los intervalos, responde: ¿cuáles son las menores existencias iniciales válidas? ¿Y la menor cantidad recibida válida? Después ejecuta:
+No encuentra los tres defectos plantados. En `practice/m02/invariants-and-properties/start/test_round_trip.py`, comprueba la propiedad para muchas cantidades iniciales (`quantity`) y muchas cantidades recibidas (`amount`). Antes de elegir los intervalos, responde: ¿cuál es la menor cantidad inicial válida? ¿Y la menor cantidad recibida válida? Después ejecuta:
 
 ```bash
 python practice/check.py m02/invariants-and-properties
 ```
 
-Uno de los defectos aparece con un único valor de existencias iniciales. ¿Cuál? ¿Y qué defecto no vería nunca la ida y vuelta, por muchos casos que pruebes? Compara con la [respuesta](../answers/README.es.md#invariantes-y-razonamiento-por-propiedades).
+Uno de los defectos aparece con una única cantidad inicial. ¿Cuál? ¿Y qué defecto no vería nunca la ida y vuelta, por muchos casos que pruebes? Compara con la [respuesta](../answers/README.es.md#invariantes-y-razonamiento-por-propiedades).
 
 ## Resumen
 

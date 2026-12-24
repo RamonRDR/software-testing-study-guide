@@ -1,8 +1,8 @@
-# Contratos preliminares
+# Contratos
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Versión 0.1.0. Ninguna integración está activa.
+Ninguna integración está activa.
 
 ## Manifiesto del currículo
 
@@ -75,4 +75,4 @@ Los archivos JSON de [assessments](../../../../assessments/quizzes.json) son la 
 
 ## Learning Hub
 
-El consumidor, el lock y los casos negativos llegan en el Sprint 7.
+Un sitio usa un único commit aprobado, con un lock que guarda él mismo. El [contrato](../../../../integration/contract.json) lista los archivos de datos y las rutas congeladas, la [página de entrega](../../../learning-hub/handoff.es.md) tiene las reglas, y el [consumidor de referencia](../../../../scripts/consumer.py) las aplica. La CI comprueba que rechaza cada caso inválido.

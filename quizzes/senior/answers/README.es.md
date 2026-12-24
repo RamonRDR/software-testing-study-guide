@@ -38,7 +38,7 @@ Los nombres vienen de un conjunto, y el orden de un conjunto de textos puede cam
 
 **Respuesta:** a) Probar las cantidades en la regla, conservar una prueba con proceso y comparar defectos plantados
 
-La regla no necesita un proceso, así que sus casos pueden ejecutarse en memoria en un instante. Lo que solo existe en el proceso, el inicio del programa, necesita una prueba. Defectos plantados antes y después dan evidencia de que no se perdió protección. Con `slow`, las pruebas cuestan lo mismo, y un defecto en la regla se detecta más tarde.
+La regla no necesita un proceso, así que sus casos pueden ejecutarse en memoria en un instante. Lo que solo existe en el proceso, el inicio del programa, necesita una prueba. Defectos plantados antes y después dan evidencia de que no se perdió ninguna protección. Con `slow`, las pruebas cuestan lo mismo, y un defecto en la regla se detecta más tarde.
 
 **Lección:** [Suites lentas](../../../modules/m07/slow-suites/README.es.md), [Elegir el nivel de la prueba](../../../modules/m05/choosing-the-level/README.es.md)
 
@@ -88,7 +88,7 @@ Un producto que desaparece en silencio tiene un impacto alto, porque el inventar
 
 Con `newline="\r\n"`, cada línea termina con dos caracteres. `read_bytes` los devuelve como están, y la división en `\n` deja el `\r` al final del SKU, así que una comparación con `CAB-001` falla. `read_text` ocultaría la diferencia, porque convierte los dos finales en `\n`.
 
-**Lección:** [La suite en CI](../../../modules/m08/suite-in-ci/README.es.md)
+**Lección:** [La suite en la CI](../../../modules/m08/suite-in-ci/README.es.md)
 
 ## Pregunta 12
 

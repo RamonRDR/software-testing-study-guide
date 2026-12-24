@@ -21,7 +21,7 @@ As letras são:
 - `s` foi pulado, e `x` falhou como esperado;
 - `X` passou quando se esperava uma falha. No Stockroom isso aparece como `F`, por causa de `xfail_strict`.
 
-A opção `-ra` acrescenta ao resumo uma linha para cada teste que não passou simplesmente, com o motivo.
+A opção `-ra` acrescenta ao resumo uma linha para cada teste que não passou normalmente, com o motivo.
 
 O número é o código de saída, que todo programa deixa quando termina. Um sistema automático, como o que executa os testes de um projeto depois de cada mudança, não lê o relatório. Ele olha só esse número, em que 0 significa sucesso:
 

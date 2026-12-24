@@ -76,7 +76,7 @@ Los nombres de `test_clear.py` se pueden leer como una lista de reglas, sin abri
 
 ## Errores comunes
 
-Numerar pruebas: `test_remove_2` esconde el motivo por el que existe la segunda prueba. Copiar una prueba y olvidar cambiarle el nombre: la primera desaparece sin aviso. Nombrarla por cómo funciona el código por dentro, como `test_uses_less_or_equal`: el nombre queda mal cuando el código cambia, aunque la regla siga igual. Cambiar lo que una prueba espera y dejar el nombre antiguo.
+Numerar pruebas: `test_remove_2` esconde el motivo por el que existe la segunda prueba. Copiar una prueba y olvidar cambiarle el nombre: la primera desaparece sin aviso. Nombrar una prueba por cómo funciona el código por dentro, como `test_uses_less_or_equal`: el nombre queda mal cuando el código cambia, aunque la regla siga igual. Cambiar lo que una prueba espera y dejar el nombre antiguo.
 
 ## Seguridad
 

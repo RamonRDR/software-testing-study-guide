@@ -137,7 +137,7 @@ python -m pytest -q --tb=short practice/m07/flaky-tests/start
 Depois diga a causa de outros dois relatos e o que você faria para confirmá-la:
 
 - A. Um teste compara duas datas. Falhou uma vez, em uma execução que começou às 23:59, e a mensagem mostra dois dias seguidos.
-- B. Um teste inicia um processo com limite de 0.2 segundo. Falha com `TimeoutExpired`, só enquanto o computador executa outra tarefa pesada.
+- B. Um teste inicia um processo com limite de 0,2 segundo. Falha com `TimeoutExpired`, só enquanto o computador executa outra tarefa pesada.
 
 Compare com a [resposta](../answers/README.pt-BR.md#testes-instáveis).
 

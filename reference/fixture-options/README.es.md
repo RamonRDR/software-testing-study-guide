@@ -53,7 +53,7 @@ def test_add_to_the_database(connection, cable):
 
 ## `scope`
 
-**Finalidad:** Indica cuánto tiempo vive el valor. Amplíalo solo para datos lentos que ninguna prueba cambia. Una fixture no puede pedir otra de alcance menor.
+**Finalidad:** Indica cuánto tiempo vive el valor. Amplía el alcance solo para datos lentos que ninguna prueba cambia. Una fixture no puede pedir otra de alcance menor.
 
 **Firma:** `@pytest.fixture(scope=scope)`, `scope`: `"function"`, `"class"`, `"module"`, `"package"`, `"session"`
 

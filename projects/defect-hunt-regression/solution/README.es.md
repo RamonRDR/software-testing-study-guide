@@ -77,7 +77,7 @@ def test_a_known_sku_alone_gives_exit_code_1(import_text):
     assert errors == "CAB-001 is already in the stock\n"
 ```
 
-**Informe 1.** El caso reducido tiene dos líneas, la errónea y la buena, con el mismo SKU. Cambiar el nombre o quitar el cable no influye. Sin la línea errónea, la buena entra. El código marcaba el SKU como visto antes de saber si la línea era buena. El módulo dice que las líneas buenas se conservan, así que solo una línea buena puede marcar su SKU. En `code/importer.py`:
+**Informe 1.** El caso reducido tiene dos filas, la mala y la buena, con el mismo SKU. Cambiar el nombre o quitar el cable no influye. Sin la fila mala, la buena entra. El código marcaba el SKU como visto antes de saber si la fila era buena. El módulo dice que las filas buenas se conservan, así que solo una fila buena puede marcar su SKU. En `code/importer.py`:
 
 ```python
 # from practice/m09/defect-hunt-regression/solution/code/importer.py
@@ -154,19 +154,19 @@ El mensaje muestra el cable negro con 7 unidades en vez de 10, como en el inform
 
 **Las pruebas usan el nivel en el que ocurrió el informe, salvo una.** Los Informes 1 y 3 tratan de un comando, de su salida y de su código de salida, así que sus pruebas llaman a `main`. Para el Informe 2, una prueba con `SqliteStock` es más corta, y el mensaje muestra los dos productos uno junto al otro. La misma prueba desde la línea de comandos también estaría bien.
 
-**El caso del Informe 1 usa `x` en lugar de la celda vacía.** Cualquier cantidad no válida muestra el defecto. Una celda vacía, como en el informe, sirve igual. Lo que importa es que la línea se rechace por su propio motivo.
+**El caso del Informe 1 usa `x` en lugar de la celda vacía.** Cualquier cantidad no válida muestra el defecto. Una celda vacía, como en el informe, sirve igual. Lo que importa es que la fila se rechace por su propio motivo.
 
-**Las pruebas comparan toda la salida de errores.** Solo con el código de salida, la prueba del Informe 1 pasaría incluso con el defecto, porque el archivo tiene una línea errónea en los dos casos.
+**Las pruebas comparan todo el flujo de error.** Solo con el código de salida, la prueba del Informe 1 pasaría incluso con el defecto, porque el archivo tiene una línea errónea en los dos casos.
 
-**Descartado: quitar la comprobación de SKU repetidos.** El Informe 1 desaparecería, y dos líneas buenas con el mismo SKU entrarían en silencio. La prueba de aceptación tiene una tercera línea por este motivo.
+**Descartado: quitar la comprobación de SKU repetidos.** El Informe 1 desaparecería, y dos filas buenas con el mismo SKU entrarían en silencio. La prueba de aceptación tiene una tercera fila por este motivo.
 
 **Descartado: una condición para productos con nombres iguales.** Trataría el ejemplo y conservaría la causa, que es identificar un producto por algo que puede repetirse.
 
 ## Extensiones
 
-1. En el Informe 1, una suite con una línea buena repetida y con una línea errónea de otro SKU, pero nunca con las dos cosas en el mismo SKU. En el Informe 2, una suite en la que todos los productos tienen nombres distintos, lo que parece natural y esconde el defecto. En el Informe 3, una suite con los dos tipos de problema en la misma importación, de modo que un tipo oculta el otro. En los tres, cada condición se prueba, y falta la combinación o el caso separado.
+1. En el Informe 1, una suite con una fila buena repetida y con una fila mala de otro SKU, pero nunca con las dos cosas en el mismo SKU. En el Informe 2, una suite en la que todos los productos tienen nombres distintos, lo que parece natural y esconde el defecto. En el Informe 3, una suite con los dos tipos de problema en la misma importación, de modo que un tipo oculta el otro. En los tres, cada condición se prueba, y falta la combinación o el caso separado.
 2. En este código, `receive` y `remove` guardan con la misma función, así que una prueba ya falla si el defecto vuelve. Una segunda aportaría poco ahora. Si alguien separa después las dos operaciones, aportaría protección. Las dos decisiones son buenas cuando el motivo está escrito. Las pruebas de aceptación comprueban ambas, porque no pueden saber cómo escribiste tu código.
-3. Primero, la decisión por escrito, con quién la pidió. Después la prueba del límite, actualizada a la nueva regla y vista fallar. Después `needs_restock` y su docstring. Después los otros lugares que repiten la regla con palabras, como la documentación, y `label`, que compara los números por su cuenta y se quedaría con la regla antigua.
+3. Primero, la decisión por escrito, con quién la pidió. Después la prueba del límite, actualizada a la nueva regla, y se comprueba que falla. Después `needs_restock` y su docstring. Después los otros lugares que repiten la regla con palabras, como la documentación, y `label`, que compara los números por su cuenta y se quedaría con la regla antigua.
 
 ## Navegación
 

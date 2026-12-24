@@ -93,13 +93,18 @@ O `--lf` guarda as anotações dele na pasta `.pytest_cache`, que o Git ignora e
 Percorra o ciclo com uma mudança real. Em `stockroom/rules.py`, dentro de `remove`, troque `if amount > product.quantity:` por `if amount >= product.quantity:`. Antes de executar, anote qual teste você acha que vai falhar. Depois execute:
 
 ```bash
-python -m pytest -q -x --tb=short
+python -m pytest -q -x --tb=short tests/test_rules.py
+```
+
+Leia a falha e diga em uma frase qual regra foi quebrada. Depois desfaça a mudança, salve o arquivo e execute:
+
+```bash
 python -m pytest -q --lf
 python -m pytest -q
 git diff stockroom/rules.py
 ```
 
-Depois do primeiro comando, leia a falha e diga em uma frase qual regra foi quebrada. Desfaça a mudança e repita os outros comandos. No fim, `git diff stockroom/rules.py` não deve mostrar nada. Compare com a [resposta](../answers/README.pt-BR.md#o-ciclo-diário-de-testes).
+No fim, `git diff stockroom/rules.py` não deve mostrar nada. Compare com a [resposta](../answers/README.pt-BR.md#o-ciclo-diário-de-testes).
 
 ## Resumo
 

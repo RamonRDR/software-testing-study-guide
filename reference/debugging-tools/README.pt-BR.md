@@ -1,4 +1,4 @@
-# Ferramentas de debugging
+# Ferramentas de depuração
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 

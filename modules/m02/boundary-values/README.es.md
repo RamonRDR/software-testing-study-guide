@@ -4,7 +4,7 @@
 
 ## Objetivo
 
-Probar los valores en el límite y junto a cada límite de una regla
+Probar los valores en cada límite de una regla y junto a él
 
 ## Prerrequisitos
 
@@ -76,7 +76,7 @@ Probar solo el valor en el límite: el vecino del otro lado encuentra el error o
 
 ## Seguridad
 
-Algunos límites tienen un costo, como el tamaño de un archivo o el espacio en disco. Prueba la regla con un límite pequeño en lugar de llenar el disco.
+Algunos límites tienen un coste, como el tamaño de un archivo o el espacio en disco. Prueba la regla con un límite pequeño en lugar de llenar el disco.
 
 ## Actividad guiada
 

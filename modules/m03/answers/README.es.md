@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Respuestas de las actividades guiadas de M03. Intenta cada actividad antes. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
+Respuestas de las actividades guiadas de M03. Intenta primero cada actividad. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
 
 ## Tu primera fixture
 
@@ -74,7 +74,7 @@ Con `== 16` hay 1 fallo y 1 prueba que pasa. La primera prueba falla por el núm
 
 ## Alcance de las fixtures
 
-`restock-ignores-reorder-point` pasa sin ser encontrado. La primera prueba retira 2 de las 4 unidades, así que la segunda ve 2, y no las 4 que promete su nombre. Con 2, tanto `<` como `<=` piden reposición. Sin el alcance compartido, ve 4 y encuentra el defecto:
+`restock-ignores-reorder-point` queda sin encontrar. La primera prueba retira 2 de las 4 unidades, así que la segunda ve 2, y no las 4 que promete su nombre. Con 2, tanto `<` como `<=` piden reposición. Sin el alcance compartido, ve 4 y encuentra el defecto:
 
 ```python
 # from practice/m03/fixture-scope/solution/test_restock.py
@@ -211,7 +211,7 @@ This does not prove that the suite is complete.
 
 La primera prueba usaba 3 unidades, 10 menos 7, una por debajo del punto de reposición, donde `<` y `<=` coinciden. La segunda usaba 10 unidades y un uso diario de 2, lo que da exactamente 5 días, así que descartar la fracción no cambiaba nada.
 
-También sirven otros valores, como `quantity=5, reorder_point=5`, o 9 unidades con un uso diario de 2, que da 4,5. Una buena respuesta tiene los valores decisivos escritos en la prueba. `needs_restock(remove(make_product(), 6))` también encuentra el defecto, pero quien lee tiene que abrir la fábrica para descubrir que 4 es el punto de reposición.
+También sirven otros valores, como `quantity=5, reorder_point=5`, o 9 unidades con un uso diario de 2, que da 4.5. Una buena respuesta tiene los valores decisivos escritos en la prueba. `needs_restock(remove(make_product(), 6))` también encuentra el defecto, pero quien lee tiene que abrir la fábrica para descubrir que 4 es el punto de reposición.
 
 ## Fixtures parametrizadas
 

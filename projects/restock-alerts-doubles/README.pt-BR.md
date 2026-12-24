@@ -4,7 +4,7 @@
 
 ## Objetivo
 
-Testar o serviço de avisos de reposição com dublês e sem excesso de mocks
+Testar o serviço de alertas de reposição com dublês e sem excesso de mocks
 
 ## Nível
 
@@ -18,7 +18,7 @@ As aulas do M04, principalmente [Fakes escritos à mão](../../modules/m04/hand-
 
 Toda manhã, o Stockroom avisa o comprador sobre os produtos que precisam de reposição. No último mês houve três reclamações: um dia o comprador recebeu a mesma mensagem muitas vezes, em outro o servidor de e-mail estava fora do ar e ninguém foi avisado, e uma vez chegou uma mensagem sem nenhum produto.
 
-Em cada caso, o código foi corrigido às pressas, e em cada caso os testes passavam antes e depois. O time deixou de confiar neles. Pior: sempre que alguém arruma `stockroom/alerts.py`, os testes falham, embora o comprador receba exatamente o mesmo e-mail.
+Em cada caso, o código foi corrigido às pressas, e em cada caso os testes passavam antes e depois. A equipe deixou de confiar neles. Pior: sempre que alguém arruma `stockroom/alerts.py`, os testes falham, embora o comprador receba exatamente o mesmo e-mail.
 
 Você vai trocar essa suíte por uma que fale do comprador. Ela deve falhar quando o comprador perceberia algo, e continuar verde quando só o interior do código muda. Nenhum e-mail de verdade pode sair do computador.
 
@@ -28,7 +28,7 @@ A suíte prova que:
 
 1. O comprador recebe uma única mensagem, com todos os produtos no ponto de reposição ou abaixo dele e nenhum outro. O assunto diz quantos são, e o texto tem um SKU em cada linha.
 2. Quando nenhum produto precisa de reposição, nada é enviado.
-3. Cada produto aparece em uma mensagem uma vez por dia. Um cujo estoque fica baixo mais tarde no mesmo dia é enviado sozinho, e no dia seguinte todos os que estão com estoque baixo são enviados de novo.
+3. Cada produto aparece em uma mensagem uma vez por dia. Um produto cujo estoque fica baixo mais tarde no mesmo dia é enviado sozinho, e no dia seguinte todos os que estão com estoque baixo são enviados de novo.
 4. `notify` devolve os SKUs que estão na mensagem daquela chamada.
 5. Quando o e-mail não pode ser enviado, o programa não para, e a próxima chamada tenta de novo. Isso vale para qualquer `OSError`, como uma conexão recusada ou um tempo esgotado.
 6. `daily_alert` escreve para o comprador de `STOCKROOM_BUYER`, ou para `buyer@example.com` quando não há nenhum, e registra o alerta com a data do relógio.
@@ -75,7 +75,7 @@ def daily_alert(stock, history):
     return notify(stock, send, history, date.today())
 ```
 
-E a suíte em que o time não confia:
+E a suíte em que a equipe não confia. Nela, `ANY` é igual a qualquer valor, e `assert_called_with` verifica só a última chamada:
 
 ```python
 # practice/m09/restock-alerts-doubles/start/test_alerts.py
@@ -142,7 +142,7 @@ Se um defeito passar, pense no comprador: em que dia, e com quais produtos, essa
 O verificador não consegue ver se:
 
 - você usa mais mocks do que precisa. Uma suíte cheia deles também pode encontrar os nove defeitos;
-- os testes sobreviveriam a uma mudança que mantém o comportamento, que era a outra queixa do time. A terceira extensão testa exatamente isso;
+- os testes sobreviveriam a uma mudança que mantém o comportamento, que era a outra queixa da equipe. A terceira extensão testa exatamente isso;
 - o seu fake concorda com o histórico real.
 
 A rubrica tem uma linha para o primeiro ponto. No fim, compare com a [solução](solution/README.pt-BR.md).

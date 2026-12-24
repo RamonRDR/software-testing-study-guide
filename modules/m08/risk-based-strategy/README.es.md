@@ -19,7 +19,7 @@ Elige por el riesgo. Para cada cosa que puede salir mal, haz dos preguntas:
 - **Impacto.** Si ocurre, ¿qué se pierde, y alguien lo nota? Un resultado equivocado que nadie ve es peor que un programa que se detiene.
 - **Probabilidad.** ¿Hay algo que lo haga probable? Busca hechos: el código cambia mucho, depende de algo externo, tiene muchas condiciones o ya falló.
 
-Alto, medio y bajo son suficientes. Un número como 7,5 parecería exacto, pero seguiría siendo una opinión.
+Alto, medio y bajo son suficientes. Un número como 7.5 parecería exacto, pero seguiría siendo una opinión.
 
 Empieza por lo que es alto en los dos. Cuando los dos no coinciden, mira primero el impacto: una pérdida rara de datos merece una prueba antes que un error frecuente e inofensivo. Lo que queda fuera también necesita un motivo, escrito al lado.
 

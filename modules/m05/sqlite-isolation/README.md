@@ -8,7 +8,7 @@ Give each test its own SQLite database with a known schema and data
 
 ## Prerequisites
 
-[Files and CSV Import](../files-and-csv/README.md), with the environment active and the terminal in the `stockroom` folder.
+[Files and CSV Import](../files-and-csv/README.md), with the environment active and the terminal in the `stockroom` folder. You also need basic SQL: `SELECT`, `INSERT` and `UPDATE`.
 
 ## Concepts
 

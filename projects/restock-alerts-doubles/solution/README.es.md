@@ -183,11 +183,11 @@ This does not prove that the suite is complete.
 | `send_mail`, en `daily_alert` | Un patch con `autospec` | Llegaría a la red, y se deben respetar sus parámetros |
 | Fecha | Un mock con un día fijo | El resultado cambiaría cada día |
 
-**Los productos se eligieron para distinguir los defectos.** Hay tres productos, y dos están bajos. Con un solo producto bajo, un mensaje por producto y un registro solo del primero parecerían correctos. El cable, que no está bajo, muestra una cuenta equivocada.
+**Los productos se eligieron para distinguir los defectos.** Hay tres productos, y dos necesitan reposición. Con un solo producto por reponer, un mensaje por producto y un registro solo del primero parecerían correctos. El cable, que no la necesita, muestra una cuenta equivocada.
 
 **En la segunda llamada se ve la memoria.** La suite nunca pregunta si se llamó a `record`. Llama otra vez a `notify` y mira qué recibe el comprador. Eso detecta una alerta que no se registró, una registrada solo en parte y una registrada antes de un fallo, siempre con la misma pregunta.
 
-**Dos tipos de fallo.** `ConnectionRefusedError` y `TimeoutError` son los dos `OSError`. Solo con el tiempo agotado, el defecto `m09-alert-handles-only-timeout` pasaría, y es la conexión rechazada la que ocurre cuando el servidor está caído.
+**Dos tipos de fallo.** `ConnectionRefusedError` y `TimeoutError` son los dos `OSError`. Solo con el tiempo agotado, el defecto `m09-alert-handles-only-timeout` sobreviviría, y es la conexión rechazada la que ocurre cuando el servidor está caído.
 
 **Aquí un mock es la mejor herramienta.** `daily_alert` crea por sí misma la función `send`, así que no hay un parámetro que usar. La llamada a `send_mail` es el resultado visible: el destinatario, el asunto y el texto salen del programa allí. Por eso `assert_called_once_with` es lo correcto para esta llamada, y sería un error para `history.record`.
 
@@ -277,7 +277,7 @@ def test_an_error_that_is_not_of_the_mail_is_not_hidden():
         notify(stock, wrong_send, NothingSent(), date(2027, 1, 15))
 ```
 
-La función olvidó un parámetro, así que la llamada lanza `TypeError`. Si `notify` tuviera `except Exception`, el error se convertiría en una línea del log, el comprador no recibiría nada, y parecería un problema del servidor de correo. Los nueve defectos no incluyen este. La prueba de arriba lo detecta.
+La función olvidó un parámetro, así que la llamada genera `TypeError`. Si `notify` tuviera `except Exception`, el error se convertiría en una línea del log, el comprador no recibiría nada, y parecería un problema del servidor de correo. Los nueve defectos no incluyen este. La prueba de arriba lo detecta.
 
 **3. Un cambio que mantiene el comportamiento.** Esta es la primera línea de `notify` en el proyecto:
 

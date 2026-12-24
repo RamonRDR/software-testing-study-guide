@@ -8,7 +8,7 @@ Dar a cada teste seu próprio banco SQLite, com schema e dados conhecidos
 
 ## Pré-requisitos
 
-[Arquivos e importação de CSV](../files-and-csv/README.pt-BR.md), com o ambiente ativo e o terminal na pasta `stockroom`.
+[Arquivos e importação de CSV](../files-and-csv/README.pt-BR.md), com o ambiente ativo e o terminal na pasta `stockroom`. Você também precisa de SQL básico: `SELECT`, `INSERT` e `UPDATE`.
 
 ## Conceitos
 
@@ -94,7 +94,7 @@ O caminho do banco deve vir sempre da fixture. Nunca o leia, em um teste, da con
 
 ## Atividade guiada
 
-Estes dois testes passam, mas dividem um banco na memória:
+Estes dois testes passam, mas compartilham um banco na memória:
 
 ```python
 # practice/m05/sqlite-isolation/start/test_database.py

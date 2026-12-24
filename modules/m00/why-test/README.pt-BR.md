@@ -72,7 +72,7 @@ Para cada caso, decida se você escreveria um teste automatizado e qual defeito 
 1. Uma função que aplica desconto só a pedidos acima de certo valor.
 2. Um script que renomeia doze fotos e será apagado hoje.
 3. Um relatório que mostrou o total errado no mês passado e foi corrigido.
-4. Conferir que `len([1, 2])` retorna 2.
+4. Conferir que `len([1, 2])` devolve 2.
 
 Depois compare com a [resposta](../answers/README.pt-BR.md#por-que-testar-software).
 

@@ -14,7 +14,7 @@ Estas são as causas. A ordem é aquela em que elas costumam aparecer:
 | Acaso | `test_a_reference_has_the_date_and_a_number` espera 0791, o quarto número depois da semente de outro teste | Sozinho, o número é outro em quase toda execução | Executá-lo sozinho |
 | Relógio | `date.today()` é lido mais de uma vez na mesma verificação | Nenhuma em uma execução normal. Você a encontra lendo | Dar duas datas diferentes, como à meia-noite |
 
-O estado compartilhado escondia a ordem do conjunto. Enquanto a entrega vinha antes, só um SKU estava baixo, e um conjunto com um elemento só tem uma ordem. Com um estoque novo para cada teste, há dois SKUs, e a segunda causa aparece.
+O estado compartilhado escondia a ordem do conjunto. Enquanto a entrega vinha antes, só um SKU estava com estoque baixo, e um conjunto com um elemento só tem uma ordem. Com um estoque novo para cada teste, há dois SKUs, e a segunda causa aparece.
 
 ```python
 # practice/m09/flaky-suite-rescue/solution/test_alerts.py

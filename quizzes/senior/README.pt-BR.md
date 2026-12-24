@@ -131,7 +131,7 @@ Trinta testes conferem as quantidades que `remove` aceita. Cada um inicia `pytho
 
 - a) Testar as quantidades na regra, manter um teste com processo e comparar defeitos plantados
 - b) Marcar os trinta testes com `slow` e executá-los só antes de entregar uma versão nova
-- c) Manter os trinta testes e fazê-los dividir um banco, com uma fixture de escopo `session`
+- c) Manter os trinta testes e fazê-los compartilhar um banco, com uma fixture de escopo `session`
 - d) Manter um teste com uma quantidade válida e excluir os outros, que iniciam o mesmo processo
 
 ## Questão 6

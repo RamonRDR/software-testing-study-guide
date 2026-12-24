@@ -140,7 +140,7 @@ def test_refused_order_changes_nothing(stock):
     assert stock.products() == [CABLE, MOUSE]
 ```
 
-Ejecuta el verificador y mira qué defectos pasan sin ser encontrados:
+Ejecuta el verificador y mira qué defectos quedan sin encontrar:
 
 ```bash
 python practice/check.py m05/contract-between-layers

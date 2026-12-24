@@ -24,7 +24,7 @@ Esta é uma boa resposta, não a única. A sua pode ser diferente, se cada decis
 | O que pode dar errado | Impacto | Probabilidade | Decisão |
 |---|---|---|---|
 | Um pedido recusado tira unidades de alguns produtos no banco | Alto: o estoque fica errado por semanas | Alta: aconteceu duas vezes no mês passado | Primeiro, teste de integração com SQLite |
-| O pedido ao fornecedor tem uma caixa a menos | Alto: a embalagem para por dias | Alta: o código é novo | Primeiro, teste unitário no limite de uma caixa cheia |
+| O pedido ao fornecedor tem uma caixa a menos | Alto: a embalagem fica parada por dias | Alta: o código é novo | Primeiro, teste unitário no limite de uma caixa cheia |
 | Um pedido sem pagamento é enviado, ou as últimas unidades são recusadas | Alto: dinheiro perdido, e ninguém percebe uma venda perdida | Baixa: dois anos sem mudanças | Segundo. Os testes unitários custam pouco |
 | O novo `stock.py` muda um resultado | Médio: as pessoas veem o tablet e contam à mão | Alta: está mudando nesta semana | Segundo. Os mesmos testes valem para os dois estoques |
 | Uma etiqueta errada | Baixo: vista na hora | Baixa: código antigo | Um caso para cada tipo de etiqueta |
@@ -36,7 +36,7 @@ Esta é uma boa resposta, não a única. A sua pode ser diferente, se cada decis
 
 A suíte tem 11 casos e é executada em menos de um segundo. Retiramos nove casos que repetiam outros ou não podiam encontrar um resultado errado, e acrescentamos quatro onde uma falha custa mais.
 
-Aceitamos três riscos. A previsão não tem teste. As marcas das etiquetas para estoque baixo e vazio não têm teste, e quem está na prateleira vai notar um erro. Os pedidos que esperam a reposição não têm teste, porque a loja não informou que os usa. Se isso estiver errado, por favor, avisem a equipe.
+Aceitamos três riscos. A previsão não tem teste. As marcas das etiquetas para estoque baixo e vazio não têm teste, e quem está na prateleira vai notar um erro. Os pedidos que esperam a reposição não têm teste, porque a loja não informou que os usa. Se isso estiver errado, por favor, avisem-nos.
 
 A suíte verde não diz que a loja não tem defeitos. Olhamos de novo para esta tabela em três meses, ou antes, se um risco aceito acontecer."
 

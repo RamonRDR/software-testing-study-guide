@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Respuestas de las actividades guiadas de M06. Intenta cada actividad antes. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
+Respuestas de las actividades guiadas de M06. Intenta primero cada actividad. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
 
 ## Leer un traceback
 
@@ -31,7 +31,7 @@ FAILED practice/m06/reading-tracebacks/start/test_stock_lines.py::test_one_line_
 1 failed in 0.03s
 ```
 
-1. `UnknownProduct`, lanzada en `stockroom/stock.py`. El mensaje tiene dos espacios antes de `MOU-001`: el propio SKU empieza con un espacio.
+1. `UnknownProduct`, generada en `stockroom/stock.py`. El mensaje tiene dos espacios antes de `MOU-001`: el propio SKU empieza con un espacio.
 2. "During handling" significa que el código que trataba el producto desconocido también falló. El `TypeError` no explica el primer problema. Es otro.
 3. `read_skus` deja en el SKU el espacio que sigue a la coma. `stock_lines` une un texto y una excepción, algo que Python no permite.
 

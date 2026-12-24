@@ -15,7 +15,7 @@ Configurar un mock y verificar solo las llamadas que forman parte del contrato
 `Mock`, del módulo `unittest.mock` de la biblioteca estándar, crea un objeto que acepta cualquier llamada y la recuerda. No tienes que escribir una clase para cada doble. Configuras dos cosas:
 
 - `history.was_sent.return_value = False` elige lo que devuelve la llamada.
-- `Mock(side_effect=error)` hace que la llamada lance ese error.
+- `Mock(side_effect=error)` hace que la llamada genere ese error.
 
 Después la prueba le pregunta al mock por las llamadas. `assert_called_once_with(...)` exige exactamente una llamada con esos argumentos, y `assert_not_called()` exige que no haya ninguna.
 

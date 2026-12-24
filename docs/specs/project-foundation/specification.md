@@ -23,7 +23,7 @@ These are study goals, not a promise of a job or certification.
 - **Mid-level:** chooses the test level, isolates databases and files, uses doubles without excess, reads coverage and fixes flaky tests.
 - **Senior:** defines a risk-based strategy, reviews suites, tests legacy code, balances cost and confidence, and explains what the suite does not cover.
 
-## Planned curriculum
+## Curriculum
 
 | ID | Module | Entries |
 |---|---|---:|

@@ -84,7 +84,7 @@ As três respostas, com a evidência:
 | Pergunta | Evidência | Leitura |
 |---|---|---|
 | Defeitos | 1 de 3 encontrado | Duas regras podem quebrar sem nenhum aviso |
-| Custo | `setup` leva 0.05 s em cada teste | A fixture dorme à toa: um `Stock` está pronto assim que é criado |
+| Custo | `setup` leva 0,05 s em cada teste | A fixture dorme à toa: um `Stock` está pronto assim que é criado |
 | Confiança | `test_refused_order_changes_nothing` passa quando o pedido muda o estoque | O nome promete mais do que o teste confere |
 
 O número cinco também engana. Três dos testes são o mesmo caso com outras quantidades, então encontram os mesmos defeitos.

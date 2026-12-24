@@ -6,7 +6,7 @@
 
 Um guia gratuito e independente de testes de software com Python e pytest, em inglês, português e espanhol. Você aprende a desenhar casos, escrever e depurar testes, isolar arquivos e bancos, usar dublês com cuidado e provar que a sua suíte encontra defeitos. A prática usa o Stockroom, um estoque fictício pequeno que roda na sua própria máquina.
 
-**Estado:** em desenvolvimento. Todo o conteúdo dos módulos M00 a M11 está publicado. Os próximos passos são a revisão final, a identidade visual e a versão 1.0.0.
+**Estado:** em desenvolvimento. Todo o conteúdo dos módulos M00 a M11 está publicado. Os próximos passos são a identidade visual e a versão 1.0.0.
 
 ## Comece aqui
 
@@ -128,7 +128,7 @@ Um guia gratuito e independente de testes de software com Python e pytest, em in
 8. [Objetos mock e verificações](../../reference/mock-objects-and-checks/README.pt-BR.md)
 9. [Ferramentas de patch](../../reference/patching-tools/README.pt-BR.md)
 10. [Padrões de integração](../../reference/integration-patterns/README.pt-BR.md)
-11. [Ferramentas de debugging](../../reference/debugging-tools/README.pt-BR.md)
+11. [Ferramentas de depuração](../../reference/debugging-tools/README.pt-BR.md)
 12. [Opções de cobertura](../../reference/coverage-options/README.pt-BR.md)
 
 **M11 · Prática e entrevistas técnicas**
@@ -142,11 +142,12 @@ Um guia gratuito e independente de testes de software com Python e pytest, em in
 7. [Simulado de entrevista Mid-level](../../interviews/mocks/mid/README.pt-BR.md)
 8. [Simulado de entrevista Senior](../../interviews/mocks/senior/README.pt-BR.md)
 
-Cada aula termina com uma atividade, e as respostas ficam em um arquivo separado para cada módulo. Antes de executar os exemplos, [prepare o ambiente](../../modules/m00/python-environment/README.pt-BR.md).
+Cada aula termina com uma atividade, e as respostas ficam em um arquivo separado para cada módulo. Você precisa de funções, exceções e classes simples em Python e, para o M05, também de SQL e HTTP básicos. Antes de executar os exemplos, [prepare o ambiente](../../modules/m00/python-environment/README.pt-BR.md).
 
 ## Mais sobre o guia
 
 - [Roadmap](../roadmap.pt-BR.md)
+- [Entrega para o Learning Hub](../learning-hub/handoff.pt-BR.md)
 - [Especificação](../specs/project-foundation/specification.pt-BR.md)
 - [O que os outros guias já ensinam](../specs/project-foundation/overlap-map.pt-BR.md)
 - [Como contribuir](CONTRIBUTING.pt-BR.md)

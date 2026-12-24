@@ -109,7 +109,7 @@ Não escreva nomes de clientes, links de relatos privados nem dados reais no tes
 
 Dois relatos antigos sobre os alertas foram corrigidos no Stockroom:
 
-1. "O teclado estava baixo na sexta e recebi o alerta. No sábado ele continuava baixo, e não houve alerta."
+1. "O teclado estava com estoque baixo na sexta e recebi o alerta. No sábado ele continuava com estoque baixo, e não houve alerta."
 2. "O servidor de e-mail estava fora do ar quando o alerta foi enviado. Ele voltou no mesmo dia, mas o alerta nunca chegou."
 
 Alguém escreveu um teste para cada relato depois da correção, e nunca os viu falhar:

@@ -4,7 +4,7 @@
 
 ## Objetivo
 
-Probar y completar un importador de CSV que informa cada línea rechazada
+Probar y completar un importador de CSV que informa de cada línea rechazada
 
 ## Nivel
 

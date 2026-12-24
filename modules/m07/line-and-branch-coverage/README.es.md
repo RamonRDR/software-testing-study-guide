@@ -96,7 +96,7 @@ TOTAL                    11      0      8      2    89%
 - `6->8`: el código nunca fue de la línea 6 directamente a la línea 8. Ningún nombre era lo bastante corto para quedar entero.
 - `13->15`: el código nunca fue de la línea 13 directamente a la línea 15. Ningún producto tenía existencias suficientes.
 
-La etiqueta más común, un nombre corto con existencias suficientes, nunca se probó. Si alguien cambiara ese `elif` por `else`, todo producto con existencias quedaría marcado como bajo, y las tres pruebas seguirían pasando. Una sola prueba cubre las dos salidas:
+La etiqueta más común, un nombre corto con existencias suficientes, nunca se probó. Si alguien cambiara ese `elif` por `else`, todo producto con existencias quedaría marcado con existencias bajas, y las tres pruebas seguirían pasando. Una sola prueba cubre las dos salidas:
 
 ```python
 # practice/m07/line-and-branch-coverage/example/test_plain_label.py

@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-**Cómo usar.** Responde en voz alta, en dos o tres minutos, antes de abrir las respuestas. Después, evalúate con la rúbrica. Nadie más y ningún programa pone la nota.
+**Cómo usar.** Responde en voz alta, en dos o tres minutos, antes de abrir las respuestas. Después, evalúate con la rúbrica. Ninguna otra persona ni ningún programa te pone nota.
 
 ## Junior
 
@@ -84,7 +84,7 @@ Tus pruebas rápidas usan una base de datos fake. ¿Cómo sabes que el fake se c
 
 `question-mid-05` · Dificultad: media
 
-¿Cómo repartes las pruebas de una función nueva entre unitarias y de integración?
+¿Cómo repartes las pruebas de una funcionalidad nueva entre unitarias y de integración?
 
 ### Pregunta 14
 

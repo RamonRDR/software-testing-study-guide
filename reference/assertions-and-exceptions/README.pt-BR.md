@@ -90,7 +90,7 @@ def test_days_left_with_two_decimal_places():
 
 ## `pytest.raises`
 
-**Finalidade:** Verifica que o bloco lança esta exceção. Tipos derivados também são aceitos, por isso use o mais exato e deixe dentro do bloco só a chamada que deve falhar.
+**Finalidade:** Verifica que o bloco gera esta exceção. Tipos derivados também são aceitos, por isso use o mais exato e deixe dentro do bloco só a chamada que deve falhar.
 
 **Assinatura:** `pytest.raises(expected_exception, *, match=None, check=None)`
 

@@ -102,7 +102,7 @@ def test_refused_order_changes_nothing(stock):
 Isto é o que você descobriu ao conversar com a equipe:
 
 1. **Pedidos com vários produtos.** O programa de vendas os envia ao banco de dados, `SqliteStock`. No mês passado, dois pedidos recusados deixaram o estoque errado, e ninguém soube até a contagem, três semanas depois.
-2. **Caixas para o fornecedor.** `boxes_to_order` foi reescrita neste mês. Uma caixa a menos para a embalagem por dias. Uma caixa a mais só ocupa espaço.
+2. **Caixas para o fornecedor.** `boxes_to_order` foi reescrita neste mês. Uma caixa a menos interrompe a embalagem por dias. Uma caixa a mais só ocupa espaço.
 3. **Decisão sobre um pedido.** `decide_order` não muda há dois anos. Um pedido sem pagamento que é enviado é dinheiro perdido. Em uma promoção, a loja costuma vender as últimas unidades, e um pedido recusado por engano é uma venda que ninguém sabe que se perdeu.
 4. **Etiquetas.** O código é antigo e não muda. Quem está na prateleira vê na hora uma etiqueta errada.
 5. **Estoque em memória.** O tablet do depósito usa `Stock`. Um colega está mudando a estrutura de `stock.py` nesta semana, sem mudar o que ele faz. A nova versão está pronta, e dois testes da suíte falham com ela.

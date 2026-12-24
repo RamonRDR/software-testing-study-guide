@@ -16,7 +16,7 @@ Muitos testes começam com a mesma preparação. Quando ela é copiada de teste 
 
 Uma fixture é uma função que prepara algo para um teste. Você a marca com `@pytest.fixture`, e o teste a pede escrevendo o nome dela como parâmetro. Antes de executar o teste, o pytest chama a fixture e passa o valor devolvido para esse parâmetro.
 
-Por padrão, cada teste recebe um valor novo. Isso importa aqui, porque um `Stock` guarda vários produtos e muda no próprio lugar: `stock.receive` modifica o próprio objeto, ao contrário da função `receive` das regras.
+Por padrão, cada teste recebe um valor novo. Isso importa aqui, porque um `Stock` guarda vários produtos e ele mesmo muda: `stock.receive` modifica o próprio objeto, ao contrário da função `receive` das regras.
 
 ```pycon
 >>> from stockroom.rules import Product

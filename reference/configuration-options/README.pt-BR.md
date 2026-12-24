@@ -37,7 +37,7 @@ pythonpath = ["."]
 
 ## `addopts`
 
-**Finalidade:** Acrescenta opções a todos os comandos. Deixe aqui só o que toda execução precisa: uma opção que esconde testes os esconderia de todos.
+**Finalidade:** Acrescenta opções a todos os comandos. Deixe aqui só aquilo de que toda execução precisa: uma opção que esconde testes os esconderia de todos.
 
 **Assinatura:** `addopts = ["option", ...]`
 

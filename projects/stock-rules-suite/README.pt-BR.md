@@ -16,11 +16,11 @@ Junior. Reserve de 1 a 2 horas.
 
 ## Cenário
 
-Na semana que vem, uma pessoa do time vai mudar `stockroom/rules.py` para aceitar um novo tipo de produto. Todas as telas e comandos do Stockroom usam as funções `receive`, `remove` e `needs_restock` desse arquivo. Se uma delas começar a dar uma resposta errada, o comprador faz o pedido tarde demais, ou um cliente recebe a promessa de unidades que não existem.
+Na semana que vem, uma pessoa da equipe vai mudar `stockroom/rules.py` para aceitar um novo tipo de produto. Todas as telas e comandos do Stockroom usam as funções `receive`, `remove` e `needs_restock` desse arquivo. Se uma delas começar a dar uma resposta errada, o comprador faz o pedido tarde demais, ou um cliente recebe a promessa de unidades que não existem.
 
-O time quer uma rede de proteção antes da mudança: uma suíte de testes que falhe quando uma destas regras quebrar, e cujo relatório diga qual delas foi. Alguém a começou com três testes e depois foi para outra tarefa. Você vai terminá-la.
+A equipe quer uma rede de proteção antes da mudança: uma suíte de testes que falhe quando uma destas regras quebrar, e cujo relatório diga qual delas foi. Alguém a começou com três testes e depois foi para outra tarefa. Você vai terminá-la.
 
-O time combinou estas regras:
+A equipe combinou estas regras:
 
 - `receive` soma unidades a um produto. A quantidade é de pelo menos 1.
 - `remove` retira unidades de um produto. A quantidade é de pelo menos 1 e nunca maior que o estoque.
@@ -35,7 +35,7 @@ O time combinou estas regras:
 3. Cada limite tem os seus dois vizinhos: o último valor de um lado e o primeiro do outro.
 4. Cada recusa verifica o tipo do erro e a mensagem.
 5. Cada teste chama uma regra e tem um nome que diz a regra e o resultado esperado.
-6. Os valores esperados estão escritos por extenso, sem repetir o cálculo do código.
+6. Os valores esperados estão escritos por inteiro, sem repetir o cálculo do código.
 7. A suíte passa no código original e encontra os dez defeitos plantados.
 8. Você muda apenas os arquivos de `practice/m09/stock-rules-suite/start`.
 

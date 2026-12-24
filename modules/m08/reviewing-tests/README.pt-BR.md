@@ -65,7 +65,7 @@ $ python -m pytest -q practice/m08/reviewing-tests/example/test_nonsense.py
 
 A versão absurda também passa. O único produto tem 10 unidades e ponto de reposição 4, então a lista é vazia e o corpo do laço nunca é executado. O teste não consegue falhar enquanto `to_restock` devolve uma lista vazia, e um defeito que perde todos os produtos faz exatamente isso.
 
-O comentário da revisão: "Com este produto, `to_restock()` devolve uma lista vazia, então o `assert` nunca é executado. Troquei a comparação por `"banana"` e o teste continuou passando. Você pode incluir um produto baixo e comparar a lista inteira?"
+O comentário da revisão: "Com este produto, `to_restock()` devolve uma lista vazia, então o `assert` nunca é executado. Troquei a comparação por `"banana"` e o teste continuou passando. Você pode incluir um produto com estoque baixo e comparar a lista inteira?"
 
 Quem escreveu concorda e dá ao teste o nome da regra:
 

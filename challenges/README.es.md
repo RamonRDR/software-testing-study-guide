@@ -18,7 +18,7 @@ Prueba estas reglas:
 - Un producto por encima de su punto de reposición no está en la lista.
 - Los SKU vienen en orden, sea cual sea el orden en que se añadieron los productos.
 
-Elige un producto para cada situación que puede cambiar la respuesta. Escribe una pequeña factory, para que cada prueba muestre solo los valores que le importan.
+Elige un producto para cada situación que puede cambiar la respuesta. Escribe una pequeña fábrica de datos, para que cada prueba muestre solo los valores que le importan.
 
 Tu trabajo va en `practice/m11/restock-list/start`. Compruébalo desde la carpeta `stockroom`:
 
@@ -117,7 +117,7 @@ Prueba qué hace entonces el comando:
 - Un producto que ya existe se queda como está. Las unidades que la tienda tiene ahora valen más que las del archivo.
 - Los productos nuevos se añaden, también cuando vienen después de uno que existe.
 - El total en la pantalla cuenta solo los productos que se añadieron.
-- Cada SKU que ya existe se informa en la salida de errores, y el código de salida es 1.
+- Cada SKU que ya existe se informa en el flujo de error, y el código de salida es 1.
 
 La prueba inicial cubre solo la primera importación, en una base de datos vacía. Piensa en qué debe ocurrir entre las dos importaciones para que la prueba distinga un valor antiguo de uno nuevo.
 
@@ -131,7 +131,7 @@ python practice/check.py m11/second-import
 
 `challenge-mid-03` · Dificultad: difícil
 
-Unos 40 minutos. `send_mail` es la única función de Stockroom que habla con la red. La prueba inicial sustituye la propia función, así que ninguna de sus líneas se ejecuta.
+Unos 40 minutos. `send_mail` es la única función de Stockroom que habla con la red. La prueba inicial reemplaza la propia función, así que ninguna de sus líneas se ejecuta.
 
 Prueba estas reglas sin abrir ninguna conexión:
 
@@ -139,7 +139,7 @@ Prueba estas reglas sin abrir ninguna conexión:
 - La conexión tiene un tiempo límite, para que el programa nunca espere para siempre. El número exacto es un detalle.
 - El mensaje tiene el destinatario, el asunto y el texto, cada uno en su lugar.
 
-Lee `mail.py` y encuentra el último nombre del proyecto antes de la red. Sustituye ese nombre por un pequeño fake que guarde lo que recibe. Observa cómo usa el objeto el código: lo abre con `with`.
+Lee `mail.py` y encuentra el último nombre del proyecto antes de la red. Reemplaza ese nombre por un pequeño fake que guarde lo que recibe. Observa cómo usa el objeto el código: lo abre con `with`. Una clase funciona con `with` cuando tiene los métodos `__enter__`, que devuelve el objeto, y `__exit__`. Un `MagicMock` tiene los dos.
 
 Tu trabajo va en `practice/m11/mail-without-server/start`. Compruébalo desde la carpeta `stockroom`:
 
@@ -174,7 +174,7 @@ python practice/check.py m11/trusted-fake
 
 `challenge-senior-01` · Dificultad: fácil
 
-Unos 20 minutos. Un colega te envía este mensaje: "La prueba pasa en mi computadora y falla en CI. Ejecuté CI otra vez y sigue en rojo. ¿Podemos omitirla?"
+Unos 20 minutos. Un colega te envía este mensaje: "La prueba pasa en mi computadora y falla en la CI. Ejecuté la CI otra vez y sigue en rojo. ¿Podemos omitirla?"
 
 Ejecútala de las dos maneras y compara los mensajes:
 
@@ -182,12 +182,12 @@ Ejecútala de las dos maneras y compara los mensajes:
 python -m pytest -q practice/m11/clean-machine/start
 ```
 
-Aquí el verificador se comporta como CI: copia la suite a una carpeta nueva y la ejecuta allí. El archivo `supplier.csv` está junto a la prueba y va con ella.
+Aquí el verificador se comporta como la CI: copia la suite a una carpeta nueva y la ejecuta allí. El archivo `supplier.csv` está junto a la prueba y va con ella.
 
 Primero, explica la diferencia en una frase. Después corrige la prueba, para que pase en los dos lugares sin una copia del archivo en otra carpeta. Por último, haz que compruebe lo que el importador promete sobre este archivo:
 
 - El nombre del producto llega con sus acentos.
-- La línea con la cantidad errónea se informa con su número de línea y el nombre de la columna.
+- La fila con la cantidad errónea se informa con su número de línea y el nombre de la columna.
 
 Tu trabajo va en `practice/m11/clean-machine/start`. Compruébalo desde la carpeta `stockroom`:
 
@@ -223,7 +223,7 @@ Unos 45 minutos. En `cli.py`, las funciones `_receive` y `_remove` son casi igua
 
 Este desafío también comprueba código. Tu versión es `start/code/cli.py`, y la carpeta `stockroom/stockroom` no cambia.
 
-1. Primero escribe las pruebas que hacen segura la refactorización, en `start/test_commands.py`. Describen lo que cada comando hace hoy: el código de salida, la salida normal y la salida de errores, cuando funciona y cuando las existencias lo rechazan.
+1. Primero escribe las pruebas que hacen segura la refactorización, en `start/test_commands.py`. Describen lo que cada comando hace hoy: el código de salida, la salida normal y el flujo de error, cuando funciona y cuando el inventario lo rechaza.
 2. Después une las dos funciones en pasos pequeños. Ejecuta tu suite con tu versión después de cada uno:
 
 ```bash

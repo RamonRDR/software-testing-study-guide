@@ -6,7 +6,7 @@ Otras respuestas pueden ser igual de buenas. Usa la rúbrica para valorar lo que
 
 ## Etapa 1: Apertura (5 minutos)
 
-En un equipo anterior, pedí una prueba en cada corrección y también que cada clase tuviera su archivo de pruebas, con mocks para todo lo que la rodea. La primera regla era buena. La segunda nos costó un año. La suite era rápida y siempre estaba en verde, pero las partes no encajaban: dos defectos de la importación llegaron a clientes, porque un mock devolvía una lista donde el código real devolvía un objeto. Cada reorganización rompía decenas de pruebas. Hoy pediría pruebas de comportamiento, con objetos reales donde son rápidos, y algunas pruebas de la conexión con la base. También miraría los defectos que se escaparon cada trimestre, para que una mala regla mía se viera en tres meses, y no en doce.
+En un equipo anterior, pedí una prueba en cada corrección y también que cada clase tuviera su archivo de pruebas, con mocks para todo lo que la rodea. La primera regla era buena. La segunda nos costó un año. La suite era rápida y siempre estaba en verde, pero las partes no encajaban: dos defectos de la importación llegaron a los clientes, porque un mock devolvía una lista donde el código real devolvía un objeto. Cada reorganización rompía decenas de pruebas. Hoy pediría pruebas de comportamiento, con objetos reales donde son rápidos, y algunas pruebas de la conexión con la base. También miraría los defectos que se escaparon cada trimestre, para que una mala regla mía se viera en tres meses, y no en doce.
 
 **Rúbrica.** Da a cada línea 0 (ausente), 1 (en parte) o 2 (clara, con un motivo o un ejemplo).
 

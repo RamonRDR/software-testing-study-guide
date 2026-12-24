@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Respuestas de las actividades guiadas de M02. Intenta cada actividad antes. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
+Respuestas de las actividades guiadas de M02. Intenta primero cada actividad. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
 
 ## De la regla a los casos de prueba
 
@@ -157,7 +157,7 @@ Cada defecto mueve un límite una unidad, en una dirección, y solo una de las c
 
 ## Pruebas parametrizadas
 
-Dos funciones tienen el mismo nombre, `test_fraction_of_a_day`. En Python, la segunda definición sustituye a la primera, así que el caso con 4 unidades al día nunca se ejecuta. Nada falla: la única señal es "2 passed" en un archivo con tres funciones. El caso perdido es el único que encuentra una fracción descartada, porque 10 / 5 y 10 / 0.5 son números enteros.
+Dos funciones tienen el mismo nombre, `test_fraction_of_a_day`. En Python, la segunda definición reemplaza a la primera, así que el caso con 4 unidades al día nunca se ejecuta. Nada falla: la única señal es "2 passed" en un archivo con tres funciones. El caso perdido es el único que encuentra una fracción descartada, porque 10 / 5 y 10 / 0.5 son números enteros.
 
 ```python
 # practice/m02/parametrization/solution/test_days_left.py
@@ -348,7 +348,7 @@ El cable, que es válido, ahora va antes que el producto que falla. Con el defec
 
 ## Invariantes y razonamiento por propiedades
 
-Las menores existencias iniciales válidas son 0, y la menor cantidad recibida válida es 1:
+La menor cantidad inicial válida es 0, y la menor cantidad recibida válida es 1:
 
 ```python
 # practice/m02/invariants-and-properties/solution/test_round_trip.py
@@ -378,7 +378,7 @@ Planted defects caught: 3 of 3
 This does not prove that the suite is complete.
 ```
 
-Los bucles comprueban 21 × 20 = 420 casos. El defecto que se niega a vaciar las existencias aparece solo cuando las existencias iniciales son 0, porque solo entonces la retirada se lleva todo:
+Los bucles comprueban 21 × 20 = 420 casos. El defecto que se niega a vaciar las existencias aparece solo cuando la cantidad inicial es 0, porque solo entonces la retirada se lleva todo:
 
 ```text
 $ python practice/check.py m02/invariants-and-properties --solution --show remove-rejects-last-unit

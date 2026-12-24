@@ -151,7 +151,7 @@ A primeira linha conta os testes de aceitação no seu importador. A segunda con
 
 **`None` mostra o número errado de células.** Em uma linha curta demais, o `DictReader` preenche com `None` as células que faltam. Em uma longa demais, ele guarda as células a mais em uma lista, sob a chave `None`. Por isso uma só linha de código verifica `None in row`, as chaves, e `None in row.values()`. Na versão que você recebeu, uma linha curta encerrava o programa com um `TypeError`, e uma longa era aceita sem nenhum aviso.
 
-**O importador não repete as regras.** O formato do SKU e os limites dos números pertencem a `Product`. O importador soma só o que `Product` não tem como saber: a linha, o número de células, a conversão do texto e o SKU repetido. `int("three")` já gera `ValueError`, mas a mensagem fala em "invalid literal", o que não diz nada à pessoa da loja. `_whole_number` a troca por uma com o nome da coluna.
+**O importador não repete as regras.** O formato do SKU e os limites dos números pertencem a `Product`. O importador acrescenta só o que `Product` não tem como saber: a linha, o número de células, a conversão do texto e o SKU repetido. `int("three")` já gera `ValueError`, mas a mensagem fala em "invalid literal", o que não diz nada à pessoa da loja. `_whole_number` a troca por uma com o nome da coluna.
 
 **Só `ValueError` é capturado.** Todo problema de uma linha chega como `ValueError`. Com `except Exception`, um erro de digitação no importador viraria um "problema" de cada linha, e a loja procuraria erros em um arquivo correto.
 

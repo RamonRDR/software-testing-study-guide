@@ -8,7 +8,7 @@ Verificar que una operación fallida se revierte y que las restricciones rechaza
 
 ## Prerrequisitos
 
-[Una base SQLite aislada](../sqlite-isolation/README.es.md), con el entorno activo y la terminal en la carpeta `stockroom`.
+[Una base SQLite aislada](../sqlite-isolation/README.es.md), con el entorno activo y la terminal en la carpeta `stockroom`. También necesitas SQL básico: `SELECT`, `INSERT` y `UPDATE`.
 
 ## Conceptos
 

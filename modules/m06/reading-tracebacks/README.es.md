@@ -12,12 +12,12 @@ Localizar el origen de un fallo en un traceback con varias llamadas y causas
 
 ## Conceptos
 
-Un traceback es la lista de las llamadas que estaban abiertas cuando se lanzó una excepción. Cada paso muestra un archivo, el número de la línea y su código. El primer paso es tu prueba, el último es la línea que lanzó la excepción, y la línea con `E` dice qué ocurrió.
+Un traceback es la lista de las llamadas que estaban abiertas cuando se generó una excepción. Cada paso muestra un archivo, el número de la línea y su código. El primer paso es tu prueba, el último es la línea que generó la excepción, y la línea con `E` dice qué ocurrió.
 
-A veces hay dos excepciones, una después de otra. Esto ocurre cuando el código captura un error y se lanza otro. Una frase entre ellas dice qué relación tienen:
+A veces hay dos excepciones, una después de otra. Esto ocurre cuando el código captura un error y se genera otro. Una frase entre ellas dice qué relación tienen:
 
 - "The above exception was the direct cause of the following exception": el código escribió `raise ... from error`, para explicar el primer problema con mejores palabras.
-- "During handling of the above exception, another exception occurred": el código que trataba el primer problema lanzó un error propio. Muchas veces es un segundo defecto.
+- "During handling of the above exception, another exception occurred": el código que trataba el primer problema generó un error propio. Muchas veces es un segundo defecto.
 
 En los dos casos, la primera excepción aparece arriba, a partir del `try` que la capturó, y no de tu prueba. La última línea cuenta lo que dijo el programa al final. El origen está encima de esa frase.
 
@@ -85,13 +85,13 @@ Léelo en tres movimientos:
 
 1. **El final.** "stock.json is not a valid stock file". Es verdad, pero no dice qué está mal en el archivo.
 2. **La frase del medio.** Es una causa directa, así que el motivo está arriba.
-3. **El final de la parte de arriba.** "quantity must be a whole number", lanzada en `rules.py`, línea 38. El paso anterior muestra qué valor se estaba comprobando: `self.quantity`.
+3. **El final de la parte de arriba.** "quantity must be a whole number", generada en `rules.py`, línea 38. El paso anterior muestra qué valor se estaba comprobando: `self.quantity`.
 
-La línea que lanzó la excepción no siempre es la línea con el defecto. Aquí `rules.py` hace bien en rechazar un texto. El valor equivocado vino del archivo, que escribió `write_old_file`.
+La línea que generó la excepción no siempre es la línea con el defecto. Aquí `rules.py` hace bien en rechazar un texto. El valor equivocado vino del archivo, que escribió `write_old_file`.
 
 ## Errores comunes
 
-Leer solo la última línea y buscar el problema en `storage.py`. Cambiar la línea que lanzó la excepción solo porque el traceback la señala: primero pregunta de dónde vino el valor incorrecto. Esconder el motivo en tu propio código: una excepción nueva sin `from error` todavía muestra la primera, pero como un accidente durante el tratamiento, y no como la causa.
+Leer solo la última línea y buscar el problema en `storage.py`. Cambiar la línea que generó la excepción solo porque el traceback la señala: primero pregunta de dónde vino el valor incorrecto. Esconder el motivo en tu propio código: una excepción nueva sin `from error` todavía muestra la primera, pero como un accidente durante el tratamiento, y no como la causa.
 
 ## Seguridad
 
@@ -141,7 +141,7 @@ python -m pytest -q --tb=short practice/m06/reading-tracebacks/start
 
 Antes de cambiar nada, responde con el traceback:
 
-1. ¿Qué excepción vino primero, y en qué archivo se lanzó?
+1. ¿Qué excepción vino primero, y en qué archivo se generó?
 2. ¿Qué te dice la frase entre las dos excepciones?
 3. Hay dos defectos. ¿En qué función está cada uno?
 

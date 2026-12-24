@@ -65,7 +65,7 @@ O terceiro teste confirma que a pasta dele está vazia, embora dois testes já t
 
 ## Erros comuns
 
-Conferir só que o arquivo existe: um arquivo vazio também passaria. Comparar só o que `load` devolve: se `save` e `load` cometem o mesmo erro, ou se um desfaz o que o outro fez, o arquivo pode estar errado e o teste continua passando. Deixar de fora `encoding="utf-8"` ao ler ou gravar texto: o resultado pode depender do sistema. Montar o caminho com texto e barras: `tmp_path / "nome"` funciona em qualquer sistema.
+Conferir só que o arquivo existe: um arquivo vazio também passaria. Comparar só o que `load` devolve: se `save` e `load` cometem o mesmo erro, ou se um desfaz o que o outro fez, o arquivo pode estar errado e o teste continua passando. Deixar de fora `encoding="utf-8"` ao ler ou gravar texto: o resultado pode depender do sistema. Montar o caminho com texto e barras: `tmp_path / "name"` funciona em qualquer sistema.
 
 ## Segurança
 

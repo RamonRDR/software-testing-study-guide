@@ -70,3 +70,14 @@ Checked locally on 2026-12-24 with Python 3.12.3 and 3.12.13 on Linux:
 - The projects, challenges and assessments were written separately and then read together in English. The translations were read by sample.
 
 What the checks do not prove: the quality of an answer to a question or an interview, which depends on the rubric and on the person, and the time that a project takes, which is an estimate. The extensions of the projects are not run by CI. Not verified by this record: Windows and Codex Review, which belong to the PR.
+
+## Sprint 7
+
+Checked locally on 2026-12-24 with Python 3.12.3 and 3.12.13 on Linux:
+
+- The pages in Portuguese and Spanish were read in full by reviewers who did not write them, and the learner's path was followed in English. All the corrections were applied in the three languages where they apply.
+- The most important finding: in the first activity of the daily test loop, the command stopped at a different test from the one in the answer. The activity now runs the right file.
+- The basic SQL that M05 needs, the seed of a random generator, `ANY` and the methods behind `with` are now stated before they are used.
+- The reference consumer accepted the frozen files of this version and refused each invalid case. The file with planted code was read and never executed.
+
+What the checks do not prove: that a site shows the content correctly, because no site uses it yet, or that the translations have no remaining mistakes. Not verified by this record: Windows and Codex Review, which belong to the PR.

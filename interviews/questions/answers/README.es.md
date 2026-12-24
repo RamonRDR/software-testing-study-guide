@@ -10,7 +10,7 @@ Otras respuestas pueden ser igual de buenas. Usa la rúbrica para valorar lo que
 
 ¿Cuándo no vale la pena escribir una prueba automatizada?
 
-Pregunto qué pasaría si el código se rompiera y con qué frecuencia lo ejecutará alguien. Una prueba cuesta tiempo para escribirla, leerla y cambiarla. Vale la pena cuando el código se queda, cambia o puede fallar sin que nadie lo note. Por ejemplo, la regla de que un producto necesita reposición en su punto de reposición merece una prueba: un signo equivocado ocultaría un producto, y nadie lo vería. Un script que ejecuto una vez para renombrar diez archivos no la necesita, porque miro los diez nombres después. Tampoco probaría que Python sabe sumar dos números, porque ese código no es nuestro. Cuando decido no escribir una prueba, digo cómo comprobé el resultado, para que la decisión sea visible.
+Pregunto qué pasaría si el código se rompiera y con qué frecuencia lo ejecutará alguien. Una prueba cuesta tiempo: hay que escribirla, leerla y cambiarla. Vale la pena cuando el código se queda, cambia o puede fallar sin que nadie lo note. Por ejemplo, la regla de que un producto necesita reponerse al llegar a su punto de reposición merece una prueba: un signo equivocado ocultaría un producto, y nadie lo vería. Un script que ejecuto una vez para renombrar diez archivos no la necesita, porque miro los diez nombres después. Tampoco probaría que Python sabe sumar dos números, porque ese código no es nuestro. Cuando decido no escribir una prueba, digo cómo comprobé el resultado, para que la decisión sea visible.
 
 **Rúbrica.** Da a cada línea 0 (ausente), 1 (en parte) o 2 (clara, con un motivo o un ejemplo).
 
@@ -177,7 +177,7 @@ Sugiere que las pruebas conocen cómo funciona el código, y no solo lo que prom
 
 Tus pruebas rápidas usan una base de datos fake. ¿Cómo sabes que el fake se comporta como la real?
 
-No me fío: lo compruebo con pruebas de contrato. Un contrato es lo que el resto del código espera del almacenamiento: qué métodos existen, qué devuelven y qué errores generan. Escribo esas pruebas una vez y las ejecuto en los dos, con una fixture parametrizada que crea el fake o el almacenamiento real en SQLite. Por ejemplo, añadir el mismo SKU dos veces debe generar `ValueError`, y un SKU desconocido debe generar `UnknownProduct`. Si el fake aceptara el SKU repetido, un defecto pasaría en todas las pruebas rápidas y solo le aparecería al usuario. El contrato solo cubre lo que escribí en él. Por eso, cuando un defecto se escapa por una diferencia, añado ese caso al contrato. Lo que solo tiene la base, como guardar en un archivo y las restricciones, necesita sus propias pruebas de integración.
+No me fío: lo compruebo con pruebas de contrato. Un contrato es lo que el resto del código espera del almacenamiento: qué métodos existen, qué devuelven y qué errores generan. Escribo esas pruebas una vez y las ejecuto en los dos, con una fixture parametrizada que crea el fake o el almacenamiento real en SQLite. Por ejemplo, añadir el mismo SKU dos veces debe generar `ValueError`, y un SKU desconocido debe generar `UnknownProduct`. Si el fake aceptara el SKU repetido, un defecto quedaría sin encontrar en todas las pruebas rápidas y solo le aparecería al usuario. El contrato solo cubre lo que escribí en él. Por eso, cuando un defecto se escapa por una diferencia, añado ese caso al contrato. Lo que solo tiene la base, como guardar en un archivo y las restricciones, necesita sus propias pruebas de integración.
 
 **Rúbrica.** Da a cada línea 0 (ausente), 1 (en parte) o 2 (clara, con un motivo o un ejemplo).
 
@@ -190,7 +190,7 @@ No me fío: lo compruebo con pruebas de contrato. Un contrato es lo que el resto
 
 ### Pregunta 13
 
-¿Cómo repartes las pruebas de una función nueva entre unitarias y de integración?
+¿Cómo repartes las pruebas de una funcionalidad nueva entre unitarias y de integración?
 
 Escribo qué temo, y cada temor muestra su nivel. Imagina una ruta nueva de la API que retira unidades. La regla tiene muchos casos: 0 unidades, 1, todas las existencias, una unidad de más. Se ejecutan en memoria como pruebas unitarias, rápidas y con un fallo que señala una línea. La ruta tiene otro riesgo: la traducción. ¿Un rechazo se convierte en 409 y un producto desconocido en 404? Basta una prueba de integración para cada respuesta, sin repetir todas las cantidades. Un tercer riesgo es que el cambio no se guarde, y ahí uso un archivo de base real. Termino con muchas pruebas unitarias y pocas de integración, pero el número es un resultado, y no una meta. Si la regla fuera trivial y las consultas difíciles, tendría más pruebas de integración que unitarias.
 
@@ -254,7 +254,7 @@ Solo algunos. La mayoría de los registros son notas para quien investiga, y una
 
 Quien dirige el equipo quiere bloquear todo cambio con menos del 90% de cobertura. ¿Qué respondes?
 
-Primero preguntaría qué problema queremos resolver, probablemente defectos que llegan a los usuarios. La cobertura ayuda en una dirección: una línea que ninguna prueba ejecutó seguro que no está protegida. Lo contrario no es cierto. Puedo mostrarlo con un ejemplo pequeño: una prueba que llama a `days_left(cable, 5)` y no comprueba nada da cobertura total y sigue pasando si el resultado está mal. Con un límite fijo, la gente bajo presión escribe justo pruebas así. Entonces propondría otra cosa. Mostrar la cobertura de las líneas cambiadas en cada revisión y pedir un motivo cuando falta una rama importante. En las reglas que cuestan dinero cuando fallan, plantar algunos defectos al mes y ver cuáles sobreviven. Si aún quieren un número, aceptaría la regla de que la cobertura no baje, y evaluaría después de tres meses si se escaparon menos defectos.
+Primero preguntaría qué problema queremos resolver, probablemente defectos que llegan a los usuarios. La cobertura ayuda en una dirección: una línea que ninguna prueba ejecutó seguro que no está protegida. Lo contrario no es cierto. Puedo mostrarlo con un ejemplo pequeño: una prueba que llama a `days_left(cable, 5)` y no comprueba nada da cobertura total y sigue pasando si el resultado está mal. Con un límite fijo, la gente bajo presión escribe justo pruebas así. Entonces propondría otra cosa. Mostrar la cobertura de las líneas cambiadas en cada revisión y pedir un motivo cuando falta una rama importante. En las reglas que cuestan dinero cuando fallan, plantar algunos defectos al mes y ver cuáles sobreviven. Si quien dirige el equipo aún quiere un número, aceptaría la regla de que la cobertura no baje, y evaluaría después de tres meses si se escaparon menos defectos.
 
 **Rúbrica.** Da a cada línea 0 (ausente), 1 (en parte) o 2 (clara, con un motivo o un ejemplo).
 
@@ -329,7 +329,7 @@ Empiezo con una hora con las personas que conocen el producto, y no con el códi
 
 ¿Usas el desarrollo guiado por pruebas? ¿Cuándo ayuda y cuándo no?
 
-Lo uso cuando puedo decir el próximo resultado antes de escribir el código. Una regla de descuento es ideal: 9 unidades dan 0 por ciento, 10 dan 5. Escribo un caso, lo veo fallar por el motivo que espero, escribo el código más simple y ordeno mientras las pruebas están en verde. Me ayuda de dos formas. El paso rojo demuestra que la prueba puede fallar, y los pasos pequeños muestran pronto un caso que falta, como lo que ocurre con exactamente 50 unidades. También funciona bien para un defecto, porque la prueba viene del informe. Ayuda menos cuando estoy explorando, por ejemplo con una biblioteca que no conozco. Entonces experimento en un script pequeño, lo tiro y empiezo de nuevo con una prueba. No se lo exijo a todos. Lo que pido es que cada cambio llegue con una prueba que alguien vio fallar.
+Lo uso cuando puedo decir el próximo resultado antes de escribir el código. Una regla de descuento es ideal: 9 unidades dan 0 por ciento, 10 dan 5. Escribo un caso, lo veo fallar por el motivo que espero, escribo el código más simple y limpio el código mientras las pruebas están en verde. Me ayuda de dos formas. El paso rojo demuestra que la prueba puede fallar, y los pasos pequeños muestran pronto un caso que falta, como lo que ocurre con exactamente 50 unidades. También funciona bien para un defecto, porque la prueba viene del informe. Ayuda menos cuando estoy explorando, por ejemplo con una biblioteca que no conozco. Entonces experimento en un script pequeño, lo tiro y empiezo de nuevo con una prueba. No se lo exijo a todos. Lo que pido es que cada cambio llegue con una prueba que alguien vio fallar.
 
 **Rúbrica.** Da a cada línea 0 (ausente), 1 (en parte) o 2 (clara, con un motivo o un ejemplo).
 
@@ -344,7 +344,7 @@ Lo uso cuando puedo decir el próximo resultado antes de escribir el código. Un
 
 ¿Qué ejecutas en cada pull request y qué ejecutas con menos frecuencia?
 
-En cada pull request ejecuto lo que puede decir "no unas esto" con rapidez y fiabilidad: las pruebas unitarias, las de integración con una base local y los sistemas que atendemos. Pongo primero las rápidas y quiero una respuesta en unos diez minutos, porque después la gente deja de esperar. Todo en esa ejecución debe ser repetible. Una prueba que llama a un servicio en internet no cabe aquí, porque su fallo no dice nada sobre el cambio. Con menos frecuencia, por ejemplo cada noche, ejecuto lo que es lento o depende de otros: defectos plantados por una herramienta, la suite en orden inverso, una llamada real al proveedor. Alguien debe leer el resultado de esas ejecuciones, o no sirven para nada. Si una ejecución nocturna detecta dos defectos en la misma área, busco una prueba más rápida que los detecte en el pull request.
+En cada pull request ejecuto lo que puede decir "no unas esto" con rapidez y fiabilidad: las pruebas unitarias, las de integración con una base local y los sistemas operativos que admitimos. Pongo primero las rápidas y quiero una respuesta en unos diez minutos, porque después la gente deja de esperar. Todo en esa ejecución debe ser repetible. Una prueba que llama a un servicio en internet no cabe aquí, porque su fallo no dice nada sobre el cambio. Con menos frecuencia, por ejemplo cada noche, ejecuto lo que es lento o depende de otros: defectos plantados por una herramienta, la suite en orden inverso, una llamada real al proveedor. Alguien debe leer el resultado de esas ejecuciones, o no sirven para nada. Si una ejecución nocturna detecta dos veces un defecto en la misma área, busco una prueba más rápida que lo detecte en el pull request.
 
 **Rúbrica.** Da a cada línea 0 (ausente), 1 (en parte) o 2 (clara, con un motivo o un ejemplo).
 
@@ -353,7 +353,7 @@ En cada pull request ejecuto lo que puede decir "no unas esto" con rapidez y fia
 - Da ejemplos para la ejecución menos frecuente y dice quién lee el resultado
 - Considera el tiempo que la gente espera
 
-**Lección:** [La suite en CI](../../../modules/m08/suite-in-ci/README.es.md), [Pruebas de integración rápidas y fiables](../../../modules/m05/reliable-integration/README.es.md)
+**Lección:** [La suite en la CI](../../../modules/m08/suite-in-ci/README.es.md), [Pruebas de integración rápidas y fiables](../../../modules/m05/reliable-integration/README.es.md)
 
 ### Pregunta 24
 

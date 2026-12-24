@@ -105,7 +105,7 @@ Al final, compara con la [solución](solution/README.es.md).
 | Criterio | Por mejorar | Bien | Excelente |
 |---|---|---|---|
 | Aislamiento | Las pruebas comparten una conexión o necesitan un orden | Un archivo y una conexión para cada prueba, cerrada por la fixture | Cada fixture tiene una tarea, y las pruebas piden solo lo que usan |
-| Prueba de que los datos se guardaron | El resultado se lee por la misma conexión | Otra conexión lee el archivo | Una prueba cierra la primera conexión antes de abrir la segunda, como en el uso real |
+| Demostración de que los datos se guardaron | El resultado se lee por la misma conexión | Otra conexión lee el archivo | Una prueba cierra la primera conexión antes de abrir la segunda, como en el uso real |
 | Rollback | La operación falla en su primer paso | Un producto cambia antes del error, y se comprueba su cantidad | La prueba mira la conexión que falló y otra más, y puede decir qué ve cada una |
 | Restricciones | El valor incorrecto se detiene en `Product` | El valor llega a la tabla por SQL, y se comprueba el mensaje | Cada caso rompe una sola restricción |
 | Nivel de las pruebas | La suite repite con una base de datos todos los casos de `tests/test_rules.py` | Aquí solo se prueba lo que la base de datos puede romper | Quien la escribió puede decir, para cada prueba, qué riesgo necesita un archivo real |

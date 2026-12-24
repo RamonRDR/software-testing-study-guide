@@ -8,7 +8,7 @@ Dar a cada prueba su propia base SQLite, con esquema y datos conocidos
 
 ## Prerrequisitos
 
-[Archivos e importación de CSV](../files-and-csv/README.es.md), con el entorno activo y la terminal en la carpeta `stockroom`.
+[Archivos e importación de CSV](../files-and-csv/README.es.md), con el entorno activo y la terminal en la carpeta `stockroom`. También necesitas SQL básico: `SELECT`, `INSERT` y `UPDATE`.
 
 ## Conceptos
 
@@ -16,7 +16,7 @@ SQLite guarda una base de datos entera en un archivo, y Python la usa sin instal
 
 Da a cada prueba su propia base, con dos cosas conocidas de antemano:
 
-- El esquema, que es la definición de las tablas. `SqliteStock(connection)` crea las tablas que faltan. Deja que lo haga también en las pruebas. Una copia del esquema en la prueba acabaría siendo distinta del verdadero.
+- El esquema, que es la definición de las tablas. `SqliteStock(connection)` crea las tablas que faltan. Deja que lo haga también en las pruebas. Una copia del esquema en la prueba acabaría siendo distinta del real.
 - Los datos. La fixture añade unos pocos productos, y no hay nada más.
 
 Con `tmp_path`, la base es un archivo nuevo para cada prueba. También existe el nombre especial `":memory:"`, que crea una base en memoria que desaparece cuando se cierra la conexión. Es práctico, pero cada conexión a `":memory:"` recibe una base distinta.
@@ -136,11 +136,11 @@ Ejecuta el verificador, que aquí también ejecuta las pruebas en orden inverso:
 python practice/check.py m05/sqlite-isolation
 ```
 
-Primero, da a cada prueba su propia base y ejecuta de nuevo el verificador. Un defecto sigue pasando sin ser encontrado: las unidades recibidas no se guardan. ¿Por qué la prueba no lo ve, si lee la cantidad después de `receive`? Cambia lo necesario para encontrarlo. Compara con la [respuesta](../answers/README.es.md#una-base-sqlite-aislada).
+Primero, da a cada prueba su propia base y ejecuta de nuevo el verificador. Un defecto sigue sin encontrarse: las unidades recibidas no se guardan. ¿Por qué la prueba no lo ve, si lee la cantidad después de `receive`? Cambia lo necesario para encontrarlo. Compara con la [respuesta](../answers/README.es.md#una-base-sqlite-aislada).
 
 ## Resumen
 
-Cada prueba crea su base, con el esquema verdadero y unos pocos productos conocidos, y la cierra al final. Para demostrar que algo se guardó, léelo con otra conexión.
+Cada prueba crea su base, con el esquema real y unos pocos productos conocidos, y la cierra al final. Para demostrar que algo se guardó, léelo con otra conexión.
 
 ## Navegación
 

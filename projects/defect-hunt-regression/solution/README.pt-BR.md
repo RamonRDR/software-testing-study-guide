@@ -156,7 +156,7 @@ A mensagem mostra o cabo preto com 7 unidades em vez de 10, como no relato: um p
 
 **O caso do Relato 1 usa `x` no lugar da célula vazia.** Qualquer quantidade inválida mostra o defeito. Uma célula vazia, como no relato, serve do mesmo jeito. O que importa é que a linha seja recusada pelo seu próprio motivo.
 
-**Os testes comparam toda a saída de erros.** Só com o código de saída, o teste do Relato 1 passaria mesmo com o defeito, porque o arquivo tem uma linha errada nos dois casos.
+**Os testes comparam todo o fluxo de erro.** Só com o código de saída, o teste do Relato 1 passaria mesmo com o defeito, porque o arquivo tem uma linha errada nos dois casos.
 
 **Recusado: retirar a verificação de SKUs repetidos.** O Relato 1 desapareceria, e duas linhas boas com o mesmo SKU entrariam em silêncio. O teste de aceitação tem uma terceira linha por esse motivo.
 

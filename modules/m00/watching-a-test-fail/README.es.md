@@ -19,7 +19,7 @@ Hay dos maneras:
 - **Cambiar la expectativa.** Es rápido, y muestra que el `assert` se ejecuta y que sabes leer el mensaje.
 - **Romper el código.** Es más fuerte, porque muestra que la prueba encuentra un defecto real en la regla.
 
-Después de cualquiera de las dos, deshaz el cambio y mira la prueba pasar de nuevo.
+Después de cualquiera de las dos, deshaz el cambio y comprueba que la prueba vuelve a pasar.
 
 ## Ejemplos
 
@@ -35,7 +35,7 @@ def test_remove_takes_units():
     assert remove(cable, 3).quantity == 8
 ```
 
-El segundo comando rompe el código. Planta un defecto en una copia, donde `remove` siempre quita una unidad, y ejecuta contra ella las pruebas de las reglas del propio proyecto:
+El segundo comando, en cambio, rompe el código. Planta un defecto en una copia, donde `remove` siempre quita una unidad, y ejecuta contra ella las pruebas de las reglas del propio proyecto:
 
 ```bash
 python -m pytest -q practice/m00/watching-a-test-fail/example

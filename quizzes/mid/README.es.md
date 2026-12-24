@@ -255,7 +255,7 @@ Vas a ejecutar `git bisect run` con una prueba nueva como comprobación. ¿Por q
 
 `quiz-mid-12` · Dificultad: difícil
 
-Una versión antigua de `remove_all` retiraba las unidades de un producto cada vez, en el orden del diccionario, y se detenía en el primer rechazo. Esta prueba de regresión falla en esa versión.
+Una versión antigua de `remove_all` retiraba las unidades producto por producto, en el orden del diccionario, y se detenía en el primer rechazo. Esta prueba de regresión falla en esa versión.
 
 ```python
 def test_a_refused_order_changes_nothing():

@@ -25,7 +25,7 @@ Para encontrar la otra prueba, ejecuta la que está en rojo después de la mitad
 
 ## Ejemplos
 
-Estas tres pruebas comprueban el mensaje que envía `daily_alert`. La fixture `send_alert`, al principio del archivo, sustituye la función de correo y devuelve el destinatario y el asunto:
+Estas tres pruebas comprueban el mensaje que envía `daily_alert`. La fixture `send_alert`, al principio del archivo, reemplaza la función de correo y devuelve el destinatario y el asunto:
 
 ```python
 # from practice/m07/order-dependence/example/test_buyer.py

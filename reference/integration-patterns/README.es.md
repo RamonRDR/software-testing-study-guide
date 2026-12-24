@@ -94,7 +94,7 @@ def test_a_bad_row_is_reported(tmp_path):
 
 ## Un comando en el mismo proceso
 
-**Finalidad:** Llama al comando como una función y comprueba el código de salida, la salida y la salida de errores. Ante un uso incorrecto, `argparse` lanza `SystemExit` en lugar de devolver un valor.
+**Finalidad:** Llama al comando como una función y comprueba el código de salida, la salida y el flujo de error. Ante un uso incorrecto, `argparse` genera `SystemExit` en lugar de devolver un valor.
 
 **Firma:** `main(arguments=None)`
 

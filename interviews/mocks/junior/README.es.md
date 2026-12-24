@@ -14,7 +14,7 @@ Háblame de una prueba que escribiste, en el trabajo o estudiando. ¿Qué regla 
 
 ## Etapa 2: Conceptos (6 minutos)
 
-Responde cada pregunta en unos dos minutos. Uno: en un informe de pytest, ¿qué diferencia hay entre `F` y `E`? Dos: ¿qué diferencia hay entre `skip` y `xfail`? Tres: una función rechaza un pedido no válido con el error correcto. ¿Qué más puede estar mal?
+Responde a cada pregunta en unos dos minutos. Uno: en un informe de pytest, ¿qué diferencia hay entre `F` y `E`? Dos: ¿qué diferencia hay entre `skip` y `xfail`? Tres: una función rechaza un pedido no válido con el error correcto. ¿Qué más puede estar mal?
 
 ## Etapa 3: Lectura de una prueba (7 minutos)
 

@@ -116,7 +116,7 @@ def test_the_last_box_is_not_full():
 
 ## Ejecutar los ejemplos
 
-Las pruebas de esta página dejan fuera dos líneas de `purchasing.py`: el rechazo de una cantidad deseada demasiado baja, en la línea 13, y el producto que no necesita pedido, en la línea 15:
+Las pruebas de esta página dejan fuera dos líneas de `purchasing.py`: el rechazo de un objetivo demasiado bajo, en la línea 13, y el producto que no necesita pedido, en la línea 15:
 
 ```text
 $ python -m pytest -q --cov=stockroom.purchasing --cov-branch --cov-report= practice/m10/coverage-options

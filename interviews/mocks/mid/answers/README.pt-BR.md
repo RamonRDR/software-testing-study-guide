@@ -70,7 +70,7 @@ A data ainda vem do relógio, mas não muda este resultado, porque o banco está
 
 ## Etapa 4: Testes no papel (14 minutos)
 
-Meus casos, com ponto de reposição 4: de 10 para 4 avisa, porque o próprio ponto já é baixo. De 6 para 5 não avisa. De 4 para 3 também não, porque o produto já estava baixo. Uma recusa não avisa ninguém e não muda nada. Um aviso que falha devolve `False`, e as unidades saem mesmo assim. O estoque é o real, porque é rápido. Só `send` precisa de um dublê: o método `append` de uma lista, ou uma função que gera `OSError`.
+Meus casos, com ponto de reposição 4: de 10 para 4 avisa, porque o próprio ponto já conta como estoque baixo. De 6 para 5 não avisa. De 4 para 3 também não, porque o estoque já estava baixo. Uma recusa não avisa ninguém e não muda nada. Um aviso que falha devolve `False`, e as unidades saem mesmo assim. O estoque é o real, porque é rápido. Só `send` precisa de um dublê: o método `append` de uma lista, ou uma função que gera `OSError`.
 
 ```python
 import pytest
@@ -119,11 +119,11 @@ def test_the_units_leave_even_if_the_warning_fails():
     assert stock.get("CAB-001").quantity == 4
 ```
 
-O caso do produto que já estava baixo é o mais fácil de esquecer. Sem ele, uma função que avisa a cada retirada passaria.
+O caso do produto que já estava com estoque baixo é o mais fácil de esquecer. Sem ele, uma função que avisa a cada retirada passaria.
 
 **Rubrica.** Dê a cada linha 0 (ausente), 1 (em parte) ou 2 (clara, com um motivo ou um exemplo).
 
-- Cobre os três pontos de partida: fica baixo, continua acima, já estava baixo
+- Cobre os três pontos de partida: o estoque fica baixo, continua acima, já estava baixo
 - Testa a recusa, sem aviso e sem mudança
 - Testa a entrega que falha, e confere as unidades e o valor devolvido
 - Usa o estoque real, e um dublê só para `send`

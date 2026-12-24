@@ -94,7 +94,7 @@ def test_a_bad_row_is_reported(tmp_path):
 
 ## Um comando no mesmo processo
 
-**Finalidade:** Chama o comando como uma função e verifica o código de saída, a saída e a saída de erros. Em caso de uso errado, `argparse` lança `SystemExit` em vez de retornar.
+**Finalidade:** Chama o comando como uma função e verifica o código de saída, a saída normal e o fluxo de erro. Em caso de uso errado, `argparse` gera `SystemExit` em vez de devolver um valor.
 
 **Assinatura:** `main(arguments=None)`
 
@@ -189,4 +189,4 @@ $ python -m pytest -q practice/m10/integration-patterns
 
 ## Navegação
 
-[Guia](../../docs/localized/README.pt-BR.md) · [Anterior: Ferramentas de patch](../patching-tools/README.pt-BR.md) · [Próxima: Ferramentas de debugging](../debugging-tools/README.pt-BR.md)
+[Guia](../../docs/localized/README.pt-BR.md) · [Anterior: Ferramentas de patch](../patching-tools/README.pt-BR.md) · [Próxima: Ferramentas de depuração](../debugging-tools/README.pt-BR.md)

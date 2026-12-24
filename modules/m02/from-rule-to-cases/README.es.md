@@ -19,7 +19,7 @@ Para ir de la regla a los casos:
 1. Copia la regla con palabras, de la documentación o de quien decide.
 2. Divídela en partes. Cada parte es algo que podría romperse por separado.
 3. Para cada parte, escribe las entradas y el resultado esperado, con valores reales.
-4. Pregunta qué defecto encontraría cada caso. Un caso sin respuesta puede salir.
+4. Pregunta qué defecto encontraría cada caso. Un caso sin respuesta sobra.
 
 Si no puedes completar el resultado esperado, la regla está incompleta. No ejecutes el código para averiguarlo: quizá el equivocado sea él. Pregunta a quien decide la regla.
 
@@ -111,7 +111,7 @@ def test_to_restock():
     assert stock.to_restock() == ["MOU-001"]
 ```
 
-Primero, divide la frase y escribe una tabla como la de arriba. Después, en `practice/m02/from-rule-to-cases/start/test_to_restock.py`, cambia la prueba por una prueba para cada caso y ejecuta:
+Primero, divide la frase y escribe una tabla como la de arriba. Después, en `practice/m02/from-rule-to-cases/start/test_to_restock.py`, reemplaza la prueba por una para cada caso y ejecuta:
 
 ```bash
 python -m pytest -q practice/m02/from-rule-to-cases/start

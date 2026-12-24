@@ -45,7 +45,7 @@ def label(p, w=20, f=0):
     return p.sku[4:] + " " + s
 ```
 
-Vamos a mover la parte que marca los productos bajos y agotados a una función propia. El cambio solo toca las etiquetas de estante, así que estas tres pruebas son la protección que necesitamos:
+Vamos a mover la parte que marca los productos con pocas unidades y los agotados a una función propia. El cambio solo toca las etiquetas de estante, así que estas tres pruebas son la protección que necesitamos:
 
 ```python
 # practice/m08/refactoring-with-tests/example/test_1_before.py
@@ -192,7 +192,7 @@ python -m pytest -q practice/m08/refactoring-with-tests/start
 ```
 
 1. Refactorízala en al menos tres pasos pequeños. Sugerencias: usar `needs_restock`, dar un nombre al cálculo, mover la línea de un producto a una función. Ejecuta las pruebas después de cada paso, sin cambiarlas.
-2. ¿Cuáles de estos cambios son refactorizaciones y cuáles cambian el comportamiento? (a) `t` pasa a llamarse `text`. (b) Las líneas salen en orden alfabético. (c) El bucle se convierte en un `join`. (d) Una lista vacía de productos lanza `ValueError`.
+2. ¿Cuáles de estos cambios son refactorizaciones y cuáles cambian el comportamiento? (a) `t` pasa a llamarse `text`. (b) Las líneas salen en orden alfabético. (c) El bucle se convierte en un `join`. (d) Una lista vacía de productos genera `ValueError`.
 3. Un producto con 0 unidades y punto de reposición 0 produce la línea `CAB-001: 0 units`. Ninguna prueba lo muestra. ¿Qué haces con eso durante la refactorización?
 
 Compara con la [respuesta](../answers/README.es.md#refactorizar-con-pruebas).

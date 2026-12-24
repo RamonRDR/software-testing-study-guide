@@ -126,7 +126,7 @@ def test_target_as_text_is_refused(cable):
 
 Os três arquivos estragados param em três passos diferentes, então são três tipos de entrada, e não três exemplos de um só.
 
-`{}` é um JSON válido, mas não é uma lista. Um `load` que esquece essa verificação percorre um objeto sem elementos e devolve um estoque vazio, sem nenhum erro. Este é o pior resultado: a loja abre sem produtos e ninguém sabe por quê. O produto que só tem um SKU falha com `TypeError` dentro de `load`. A regra promete `ValueError`, então quem chama esperando um pararia com o outro. O nome do arquivo está em `match`, e não é um nome fixo do código, então só pode vir do caminho.
+`{}` é um JSON válido, mas não é uma lista. Um `load` que esquece essa verificação percorre um objeto sem elementos e devolve um estoque vazio, sem nenhum erro. Este é o pior resultado: a loja abre sem produtos e ninguém sabe por quê. O produto que só tem um SKU falha com `TypeError` dentro de `load`. A regra promete `ValueError`, então quem chama esperando um pararia com o outro. O nome do arquivo está em `match`, e não é o nome usado nos exemplos da documentação, então só pode vir do caminho.
 
 O último teste protege o outro lado: uma regra que recusa demais fecharia a loja no primeiro dia. A suíte não testa um SKU repetido, uma quantidade negativa nem um arquivo que não existe.
 
@@ -163,7 +163,7 @@ def test_empty_list_is_a_valid_file(tmp_path):
 
 Um status 200 diz que a requisição foi aceita, não que a resposta está certa. A comparação do corpo inteiro percebe uma quantidade de antes da retirada, e também perceberia um campo que muda de nome, o que quebra o outro programa do mesmo jeito.
 
-O SKU desconhecido tem um status documentado e um motivo. Se a aplicação deixar de tratar esse caso, o erro sai da aplicação e o cliente de teste o lança dentro do teste, onde um servidor real responderia 500. O terceiro teste precisa das duas partes. O status mostra que o texto foi recusado, e a segunda requisição mostra que nada saiu do estoque.
+O SKU desconhecido tem um status documentado e um motivo. Se a aplicação deixar de tratar esse caso, o erro sai da aplicação e o cliente de teste o gera dentro do teste, onde um servidor real responderia 500. O terceiro teste precisa das duas partes. O status mostra que o texto foi recusado, e a segunda requisição mostra que nada saiu do estoque.
 
 A suíte não diz nada sobre dois programas que retiram ao mesmo tempo, nem sobre o que acontece na rede. As outras rotas e a recusa acima do estoque precisariam de testes próprios.
 
@@ -392,7 +392,7 @@ O teste procurava o arquivo a partir da pasta em que o comando foi iniciado, e n
 
 Pular o teste esconderia um fato: o teste nunca disse onde estavam os seus dados. Executar de novo não podia ajudar, porque a falha acontece sempre em uma pasta nova.
 
-O teste inicial contava os produtos e os problemas, então não podia ver um nome estragado nem uma mensagem sem a coluna. As comparações com o produto inteiro e com a mensagem inteira podem.
+O teste inicial contava os produtos e os problemas, então não podia ver um nome estragado nem uma mensagem sem a coluna. As comparações com o produto inteiro e com a mensagem inteira mostram os dois.
 
 Agora a suíte não depende da pasta. Isso não prova que ela não dependa de mais nada em uma máquina, como a versão do Python, o sistema operacional ou as variáveis de ambiente.
 
@@ -419,9 +419,9 @@ def test_the_problem_says_the_line_and_the_column():
 
 ### 10. Testes que não podem falhar
 
-O primeiro teste tem o `assert` dentro de um laço, e nenhum produto da fixture está baixo. A lista é vazia, então o laço nunca é executado. Mesmo com um produto baixo, ele aceitaria uma lista sempre vazia. O teste corrigido leva o mouse a exatamente 5 unidades e diz quais SKUs espera.
+O primeiro teste tem o `assert` dentro de um laço, e nenhum produto da fixture está com estoque baixo. A lista é vazia, então o laço nunca é executado. Mesmo com um produto com estoque baixo, ele aceitaria uma lista sempre vazia. O teste corrigido leva o mouse a exatamente 5 unidades e diz quais SKUs espera.
 
-O segundo aceita qualquer exceção. A chamada não tem a quantidade, então o Python lança `TypeError` antes que o Stockroom faça alguma coisa. O teste passaria com qualquer regra. `pytest.raises` precisa da exceção documentada, e `match` mostra que a recusa tem o motivo certo.
+O segundo aceita qualquer exceção. A chamada não tem a quantidade, então o Python gera `TypeError` antes que o Stockroom faça alguma coisa. O teste passaria com qualquer regra. `pytest.raises` precisa da exceção documentada, e `match` mostra que a recusa tem o motivo certo.
 
 O terceiro ordena a lista antes de compará-la. O teste faz o trabalho do código e depois confere o próprio trabalho.
 
@@ -470,7 +470,7 @@ def test_products_come_in_sku_order(stock):
 
 Quando duas funções viram uma, os erros de sempre são três. Os dois comandos podem acabar com a mesma operação: os testes usam quantidades e resultados diferentes, 15 e 7, então uma operação errada muda o número. A mensagem pode mostrar a quantidade pedida, e não o total: 5 e 15 são diferentes de propósito. A mensagem também pode ser escrita antes da operação: quando funciona, ninguém vê, mas uma retirada recusada passa a escrever uma quantidade que não existe. Só a comparação da saída vazia na recusa mostra isso.
 
-Os testes são os mesmos antes e depois da mudança, e é isso que os torna úteis. Eles não chamam `_receive`, `_remove` nem `_change`. Um teste preso a esses nomes teria de mudar junto com o código e não poderia dizer se o comportamento ficou.
+Os testes são os mesmos antes e depois da mudança, e é isso que os torna úteis. Eles não chamam `_receive`, `_remove` nem `_change`. Um teste preso a esses nomes teria de mudar junto com o código e não poderia dizer se o comportamento continuou o mesmo.
 
 O teste fixo que conta `now has` é uma regra deste exercício, não um exemplo para a sua suíte. Ele lê o texto do código. E os testes não cobrem `list`, `import` nem uma quantidade que não é um número.
 

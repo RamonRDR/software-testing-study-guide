@@ -82,7 +82,7 @@ Un objetivo de 4, igual al punto de reposición, es el primer valor que debe rec
 
 Una caja de 0 unidades muestra por qué importan el tipo y el mensaje. Sin su comprobación, la división también detendría el programa, pero con `ZeroDivisionError`, que no le dice nada a la persona sobre la caja. `match` asegura que el rechazo viene de la regla correcta: aquí el objetivo de 20 es válido, así que solo la caja puede ser el motivo.
 
-El objetivo como texto podría convertirlo en 20 un código que intenta ayudar. La regla dice que se rechaza, y la prueba guarda esa decisión. La prueba de texto cubre solo el objetivo: el mismo error en la caja pasaría. Los números negativos tampoco tienen prueba, porque están en el mismo grupo que el 0.
+Un código que intenta ayudar podría convertir en 20 el objetivo escrito como texto. La regla dice que se rechaza, y la prueba guarda esa decisión. La prueba de texto cubre solo el objetivo: el mismo error en la caja quedaría sin encontrar. Los números negativos tampoco tienen prueba, porque están en el mismo grupo que el 0.
 
 ```python
 # practice/m11/impossible-orders/solution/test_impossible_orders.py
@@ -126,7 +126,7 @@ def test_target_as_text_is_refused(cable):
 
 Los tres archivos estropeados se detienen en tres pasos distintos, así que son tres tipos de entrada y no tres ejemplos de uno solo.
 
-`{}` es un JSON válido, pero no es una lista. Un `load` que olvida esa comprobación recorre un objeto sin elementos y devuelve un inventario vacío, sin ningún error. Este es el peor resultado: la tienda abre sin productos y nadie sabe por qué. El producto que solo tiene un SKU falla con `TypeError` dentro de `load`. La regla promete `ValueError`, así que quien llama esperando uno se detendría con el otro. El nombre del archivo está en `match`, y no es un nombre fijo del código, así que solo puede venir de la ruta.
+`{}` es un JSON válido, pero no es una lista. Un `load` que olvida esa comprobación recorre un objeto sin elementos y devuelve un inventario vacío, sin ningún error. Este es el peor resultado: la tienda abre sin productos y nadie sabe por qué. El producto que solo tiene un SKU falla con `TypeError` dentro de `load`. La regla promete `ValueError`, así que quien llama esperando uno se detendría con el otro. El nombre del archivo está en `match`, y no es el nombre de los ejemplos de la documentación, así que solo puede venir de la ruta.
 
 La última prueba protege el otro lado: una regla que rechaza demasiado cerraría la tienda el primer día. La suite no prueba un SKU repetido, una cantidad negativa ni un archivo que no existe.
 
@@ -163,7 +163,7 @@ def test_empty_list_is_a_valid_file(tmp_path):
 
 Un estado 200 dice que la petición fue aceptada, no que la respuesta sea correcta. La comparación del cuerpo entero nota una cantidad de antes de la retirada, y también notaría un campo que cambia de nombre, lo que rompe el otro programa de la misma manera.
 
-El SKU desconocido tiene un estado documentado y un motivo. Si la aplicación deja de tratar ese caso, el error sale de la aplicación y el cliente de pruebas lo lanza dentro de la prueba, donde un servidor real respondería 500. La tercera prueba necesita las dos partes. El estado muestra que el texto fue rechazado, y la segunda petición muestra que nada salió de las existencias.
+El SKU desconocido tiene un estado documentado y un motivo. Si la aplicación deja de tratar ese caso, el error sale de la aplicación y el cliente de pruebas lo genera dentro de la prueba, donde un servidor real respondería 500. La tercera prueba necesita las dos partes. El estado muestra que el texto fue rechazado, y la segunda petición muestra que nada salió de las existencias.
 
 La suite no dice nada sobre dos programas que retiran al mismo tiempo, ni sobre lo que ocurre en la red. Las otras rutas y el rechazo por encima de las existencias necesitarían sus propias pruebas.
 
@@ -208,9 +208,9 @@ def test_amount_as_text_is_refused_and_changes_nothing(client):
 
 La retirada entre las dos importaciones es el paso importante. Sin ella, la tienda y el archivo tienen 10 cables, y una segunda importación que sobrescribe el producto dejaría el mismo número. Con 7 en la tienda y 10 en el archivo, la lista muestra cuál se quedó.
 
-El orden de las líneas también está elegido. El ratón viene después del cable que existe, así que una importación que se detiene en el primer rechazo lo pierde. El total es 1 mientras el archivo tiene 2 productos, así que las dos formas de contar dan números distintos.
+El orden de las filas también es deliberado. El ratón viene después del cable que existe, así que una importación que se detiene en el primer rechazo lo pierde. El total es 1 mientras el archivo tiene 2 productos, así que las dos formas de contar dan números distintos.
 
-Una sola prueba tiene varias comprobaciones, y aquí está bien: describen un único suceso tal como lo ve la persona. Pasa por `main` porque la regla une el archivo, la base de datos y la salida. La suite no cubre un archivo con líneas erróneas en la misma importación, ni una base de datos que otro programa está usando.
+Una sola prueba tiene varias comprobaciones, y aquí está bien: describen un único suceso tal como lo ve la persona. Pasa por `main` porque la regla une el archivo, la base de datos y la salida. La suite no cubre un archivo con filas erróneas en la misma importación, ni una base de datos que otro programa está usando.
 
 ```python
 # practice/m11/second-import/solution/test_second_import.py
@@ -415,13 +415,13 @@ def test_the_problem_says_the_line_and_the_column():
     assert read_products(FILE).problems == ["line 3: quantity must be a whole number"]
 ```
 
-**Lección:** [La suite en CI](../../modules/m08/suite-in-ci/README.es.md), [Archivos temporales con tmp_path](../../modules/m03/tmp-path/README.es.md)
+**Lección:** [La suite en la CI](../../modules/m08/suite-in-ci/README.es.md), [Archivos temporales con tmp_path](../../modules/m03/tmp-path/README.es.md)
 
 ### 10. Pruebas que no pueden fallar
 
-La primera prueba tiene su `assert` dentro de un bucle, y ningún producto de la fixture está bajo. La lista está vacía, así que el bucle nunca se ejecuta. Incluso con un producto bajo, aceptaría una lista siempre vacía. La prueba corregida lleva el ratón a exactamente 5 unidades y dice qué SKU espera.
+La primera prueba tiene su `assert` dentro de un bucle, y ningún producto de la fixture necesita reposición. La lista está vacía, así que el bucle nunca se ejecuta. Incluso con un producto que la necesitara, aceptaría una lista siempre vacía. La prueba corregida lleva el ratón a exactamente 5 unidades y dice qué SKU espera.
 
-La segunda acepta cualquier excepción. La llamada no tiene la cantidad, así que Python lanza `TypeError` antes de que Stockroom haga nada. La prueba pasaría con cualquier regla. `pytest.raises` necesita la excepción documentada, y `match` muestra que el rechazo tiene el motivo correcto.
+La segunda acepta cualquier excepción. La llamada no tiene la cantidad, así que Python genera `TypeError` antes de que Stockroom haga nada. La prueba pasaría con cualquier regla. `pytest.raises` necesita la excepción documentada, y `match` muestra que el rechazo tiene el motivo correcto.
 
 La tercera ordena la lista antes de compararla. La prueba hace el trabajo del código y después comprueba su propio trabajo.
 
@@ -468,7 +468,7 @@ def test_products_come_in_sku_order(stock):
 
 `_change` recibe la operación en `options.change`, y el parser decide cuál es. Las dos funciones antiguas desaparecen, y la diferencia entre los comandos queda en un solo lugar. Otra buena respuesta conserva el nombre de la operación y usa una condición.
 
-Cuando dos funciones se convierten en una, los errores habituales son tres. Los dos comandos pueden acabar con la misma operación: las pruebas usan cantidades y resultados distintos, 15 y 7, así que una operación equivocada cambia el número. El mensaje puede mostrar la cantidad pedida y no el total: 5 y 15 son distintos a propósito. El mensaje también puede escribirse antes de la operación: cuando funciona nadie lo ve, pero una retirada rechazada pasa a escribir una cantidad que no existe. Solo la comparación de la salida vacía en el rechazo lo muestra.
+Cuando dos funciones se convierten en una, los errores habituales son tres. Los dos comandos pueden acabar con la misma operación: las pruebas usan cantidades y resultados distintos, 15 y 7, así que una operación equivocada cambia el número. El mensaje puede mostrar la cantidad pedida y no el total: 5 y 15 son distintos a propósito. El mensaje también puede escribirse antes de la operación: cuando funciona nadie lo ve, pero una retirada rechazada escribe entonces una cantidad que no existe. Solo la comparación de la salida vacía en el rechazo lo muestra.
 
 Las pruebas son las mismas antes y después del cambio, y eso es lo que las hace útiles. No llaman a `_receive`, `_remove` ni `_change`. Una prueba atada a esos nombres tendría que cambiar junto con el código y no podría decir si el comportamiento se mantuvo.
 
@@ -595,7 +595,7 @@ Cada defecto plantado necesita una situación a la que los ejemplos pequeños ra
 
 `random.Random(seed)` hace iguales las ejecuciones. Sin eso, esta sería una prueba inestable: un defecto real aparecería un día y se escondería al siguiente. Las cinco semillas son cinco días distintos, siempre los mismos.
 
-Hay tres límites. Si los dos inventarios tienen el mismo error, coinciden y la prueba queda en verde. Es un riesgo real aquí, porque los dos usan `rules.py`, así que las reglas necesitan sus propios ejemplos. Las cantidades y las semillas elegidas también deciden qué se alcanza: un problema por encima de 1.000 unidades seguiría escondido. Y un fallo aquí es un comienzo: redúcelo y escribe una pequeña prueba de regresión con un nombre.
+Hay tres límites. Si los dos inventarios tienen el mismo error, coinciden y la prueba queda en verde. Es un riesgo real aquí, porque los dos usan `rules.py`, así que las reglas necesitan sus propios ejemplos. Las cantidades y las semillas elegidas también deciden qué se alcanza: un problema por encima de 1000 unidades seguiría escondido. Y un fallo aquí es un comienzo: redúcelo y escribe una pequeña prueba de regresión con un nombre.
 
 ```python
 # practice/m11/random-operations/solution/test_two_stocks.py

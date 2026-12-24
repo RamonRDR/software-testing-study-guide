@@ -75,17 +75,19 @@ class PracticeCheckTests(unittest.TestCase):
                 self.assertIn(CATALOG["exercises"][exercise]["start"], output)
 
     def test_project_suite_catches_every_defect(self):
-        """Try the tests of the changed file first, and the whole suite only if they miss it."""
-        def caught_by_its_file(defect):
-            suite = PROJECT / "tests" / ("test_" + Path(checker.target(defect)).name)
-            if not suite.exists():
-                return False
-            process, outcomes = checker.run_suite(PROJECT, suite, defect)
-            return process.returncode == 1 and "failed" in outcomes
+        """Try the tests of the changed file first, then the details, and only then the whole suite."""
+        def caught_by_one_file(defect):
+            for name in ("test_" + Path(checker.target(defect)).name, "test_details.py"):
+                suite = PROJECT / "tests" / name
+                if suite.exists():
+                    process, outcomes = checker.run_suite(PROJECT, suite, defect)
+                    if process.returncode == 1 and "failed" in outcomes:
+                        return True
+            return False
 
         defects = CATALOG["defects"]
         with ThreadPoolExecutor(checker.WORKERS) as pool:
-            caught = dict(zip(defects, pool.map(caught_by_its_file, defects.values())))
+            caught = dict(zip(defects, pool.map(caught_by_one_file, defects.values())))
         left = [name for name, found in caught.items() if not found]
         self.assertLess(len(left), len(defects))
         _, found = checker.check(PROJECT / "tests", left)

@@ -8,7 +8,7 @@ Verificar que uma operação com falha é revertida e que as restrições recusa
 
 ## Pré-requisitos
 
-[Um banco SQLite isolado](../sqlite-isolation/README.pt-BR.md), com o ambiente ativo e o terminal na pasta `stockroom`.
+[Um banco SQLite isolado](../sqlite-isolation/README.pt-BR.md), com o ambiente ativo e o terminal na pasta `stockroom`. Você também precisa de SQL básico: `SELECT`, `INSERT` e `UPDATE`.
 
 ## Conceitos
 

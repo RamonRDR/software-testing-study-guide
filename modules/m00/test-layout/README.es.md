@@ -49,7 +49,7 @@ markers = ["slow: takes longer than the others"]
 ```
 
 - `testpaths`: dónde buscar cuando no indicas una ruta. Por eso `practice`, con pruebas que fallan a propósito, no entra en la ejecución normal.
-- `pythonpath`: añade esta carpeta a la ruta de import, para que `from stockroom.rules import ...` funcione.
+- `pythonpath`: añade esta carpeta a la ruta de importación, para que `from stockroom.rules import ...` funcione.
 - `--import-mode=importlib`: permite que dos carpetas tengan archivos de prueba con el mismo nombre.
 - Las dos opciones `--strict` convierten en error las faltas de escritura en marcadores y configuración. `xfail_strict` trata de las pruebas marcadas como fallo esperado. `markers` enumera los marcadores que el proyecto acepta. El módulo M01 vuelve a ellos.
 

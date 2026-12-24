@@ -14,7 +14,7 @@ Registrar marcadores y usar skip y xfail sin ocultar fallos reales
 
 Un marcador es una etiqueta en una prueba, escrita en la línea de arriba como `@pytest.mark.name`.
 
-Un marcador tuyo agrupa pruebas. Stockroom registra uno, `slow` ("lento"), en la lista `markers` de `pyproject.toml`. Con `-m slow` ejecutas solo esas pruebas, y con `-m "not slow"` las dejas fuera. Para crear otro, agrega una línea a esa lista. Por `--strict-markers`, un nombre que no está en la lista detiene la ejecución.
+Un marcador tuyo agrupa pruebas. Stockroom registra uno, `slow` ("lento"), en la lista `markers` de `pyproject.toml`. Con `-m slow` ejecutas solo esas pruebas, y con `-m "not slow"` las dejas fuera. Para crear otro, añade una línea a esa lista. Por `--strict-markers`, un nombre que no está en la lista detiene la ejecución.
 
 Dos marcadores de pytest cambian lo que pasa con la prueba:
 

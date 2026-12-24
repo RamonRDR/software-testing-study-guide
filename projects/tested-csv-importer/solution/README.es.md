@@ -151,11 +151,11 @@ La primera línea cuenta las pruebas de aceptación con tu importador. La segund
 
 **`None` muestra el número equivocado de celdas.** En una fila demasiado corta, `DictReader` rellena con `None` las celdas que faltan. En una demasiado larga, guarda las celdas de más en una lista, bajo la clave `None`. Por eso una sola línea de código comprueba `None in row`, las claves, y `None in row.values()`. En la versión que recibiste, una fila corta terminaba el programa con un `TypeError`, y una larga se aceptaba sin ningún aviso.
 
-**El importador no repite las reglas.** El formato del SKU y los límites de los números pertenecen a `Product`. El importador añade solo lo que `Product` no puede saber: la línea, el número de celdas, la conversión del texto y el SKU repetido. `int("three")` ya lanza `ValueError`, pero su mensaje habla de "invalid literal", que no le dice nada a la persona de la tienda. `_whole_number` lo cambia por uno con el nombre de la columna.
+**El importador no repite las reglas.** El formato del SKU y los límites de los números pertenecen a `Product`. El importador añade solo lo que `Product` no puede saber: la línea, el número de celdas, la conversión del texto y el SKU repetido. `int("three")` ya genera `ValueError`, pero su mensaje habla de "invalid literal", que no le dice nada a la persona de la tienda. `_whole_number` lo cambia por uno con el nombre de la columna.
 
 **Solo se captura `ValueError`.** Todo problema de una fila llega como `ValueError`. Con `except Exception`, un error de escritura en el importador se convertiría en un "problema" de cada fila, y la tienda buscaría errores en un archivo correcto.
 
-**La fila incorrecta está entre dos correctas.** Con la fila incorrecta al final, el defecto `import-stops-at-first-problem` pasaría. La fila anterior también es necesaria: hace posible un SKU repetido y muestra que los productos ya aceptados se quedan.
+**La fila incorrecta está entre dos correctas.** Con la fila incorrecta al final, el defecto `import-stops-at-first-problem` sobreviviría. La fila anterior también es necesaria: hace posible un SKU repetido y muestra que los productos ya aceptados se quedan.
 
 **Alternativas rechazadas:**
 
@@ -201,9 +201,9 @@ def test_a_row_with_two_problems_reports_the_first(path):
 
 **1. Un nombre con un salto de línea.** La fila empieza en la línea 2 y termina en la línea 3. `line_num` da la última línea leída, así que el problema dice línea 3. La persona llega al registro correcto, una línea por debajo de su comienzo. Para esta tienda, eso basta. Si los nombres con saltos de línea fueran comunes, el importador podría recordar la línea en la que empieza cada fila.
 
-**2. Una fila rechazada no reserva su SKU.** La solución añade un SKU a `seen` solo cuando el producto se acepta. El texto del requisito 4 dice "una fila correcta con el mismo SKU", así que la segunda fila entra. La decisión contraria informaría dos problemas, y el segundo desaparecería en cuanto se corrigiera el primero.
+**2. Una fila rechazada no reserva su SKU.** La solución añade un SKU a `seen` solo cuando el producto se acepta. El texto del requisito 4 dice "una fila correcta con el mismo SKU", así que la segunda fila entra. La decisión contraria informaría de dos problemas, y el segundo desaparecería en cuanto se corrigiera el primero.
 
-**3. Un problema por fila.** El primer error interrumpe la creación del producto, así que la lista tiene un problema, el de la cantidad. Después de la corrección, la próxima ejecución muestra el otro. Para informar los dos, el importador tendría que convertir las dos celdas, guardar los errores y solo entonces crear el producto. `Product` también tendría que informar más de una regla a la vez. Es una petición justa, pero es un requisito nuevo: primero cambia las pruebas de aceptación con el equipo, y después el código.
+**3. Un problema por fila.** El primer error interrumpe la creación del producto, así que la lista tiene un problema, el de la cantidad. Después de la corrección, la próxima ejecución muestra el otro. Para informar de los dos, el importador tendría que convertir las dos celdas, guardar los errores y solo entonces crear el producto. `Product` también tendría que informar de más de una regla a la vez. Es una petición justa, pero es un requisito nuevo: primero cambia las pruebas de aceptación con el equipo, y después el código.
 
 ## Navegación
 

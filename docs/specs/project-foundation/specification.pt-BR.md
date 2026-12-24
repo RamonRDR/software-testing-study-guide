@@ -23,7 +23,7 @@ São metas de estudo, sem promessa de cargo ou certificação.
 - **Mid-level:** escolhe o nível do teste, isola bancos e arquivos, usa dublês sem excesso, lê a cobertura e corrige testes instáveis.
 - **Senior:** define uma estratégia por risco, revisa suítes, testa código legado, equilibra custo e confiança e explica o que a suíte não cobre.
 
-## Currículo planejado
+## Currículo
 
 | ID | Módulo | Entradas |
 |---|---|---:|
@@ -48,7 +48,7 @@ Total: 96 entradas (68 aulas, 8 projetos, 12 categorias de referência, 8 capít
 - Junior: Validation & Negative Cases. Cobrir a validação de produtos com partições, limites e casos negativos.
 - Junior: Tested CSV Importer. Testar e completar um importador de CSV que informa cada linha recusada.
 - Mid-level: Isolated SQLite Persistence. Testar a persistência em SQLite com banco isolado, restrições e rollback.
-- Mid-level: Restock Alerts with Test Doubles. Testar o serviço de avisos de reposição com dublês e sem excesso de mocks.
+- Mid-level: Restock Alerts with Test Doubles. Testar o serviço de alertas de reposição com dublês e sem excesso de mocks.
 - Mid-level: Defect Hunt & Regression. Reproduzir, reduzir e corrigir defeitos relatados, cada um com um teste de regressão.
 - Senior: Flaky Suite Rescue. Tornar uma suíte instável repetível em qualquer ordem e explicar cada causa.
 - Senior: Risk-Based Suite Review. Revisar uma suíte e defender uma estratégia de testes baseada em risco e custo.

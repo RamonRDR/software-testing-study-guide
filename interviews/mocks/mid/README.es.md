@@ -14,7 +14,7 @@ Háblame de un defecto difícil de encontrar. ¿Cómo llegaste a la causa, y qu�
 
 ## Etapa 2: Conceptos (8 minutos)
 
-Responde cada pregunta en dos o tres minutos. Uno: ¿por qué usar `monkeypatch.setenv` en lugar de escribir en `os.environ` en la prueba? Dos: ¿de qué te protege `autospec=True`? Tres: ¿cuándo abres el depurador `pdb` en lugar de leer el traceback?
+Responde a cada pregunta en dos o tres minutos. Uno: ¿por qué usar `monkeypatch.setenv` en lugar de escribir en `os.environ` en la prueba? Dos: ¿de qué te protege `autospec=True`? Tres: ¿cuándo abres el depurador `pdb` en lugar de leer el traceback?
 
 ## Etapa 3: Lectura de una prueba que falla (10 minutos)
 

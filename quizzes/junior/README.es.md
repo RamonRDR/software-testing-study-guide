@@ -146,7 +146,7 @@ def test_remove_takes_the_units():
 
 `quiz-junior-08` · Dificultad: difícil
 
-`boxes_to_order` devuelve las cajas enteras que llevan un producto a al menos `target` unidades. `missing` es la meta menos la cantidad, y el teclado tiene 4 unidades. ¿Qué meta revela el defecto del comentario?
+`boxes_to_order` devuelve las cajas enteras que llevan un producto a al menos `target` unidades. `missing` es el objetivo menos la cantidad, y el teclado tiene 4 unidades. ¿Qué objetivo revela el defecto del comentario?
 
 ```python
 from stockroom.purchasing import boxes_to_order

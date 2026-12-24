@@ -21,7 +21,7 @@ Há duas formas de parar:
 
 Cinco comandos bastam para começar:
 
-- `p expressão` mostra um valor.
+- `p expression` mostra um valor.
 - `n` executa a linha atual e para na seguinte.
 - `s` faz o mesmo, mas, quando a linha chama uma função, entra nela.
 - `c` continua até a próxima parada.
@@ -31,7 +31,7 @@ Antes de olhar um valor, diga o que espera ver. O defeito está perto do primeir
 
 ## Exemplos
 
-Cada produto baixo deve ser pedido até o dobro do ponto de reposição. O mouse tem 3 unidades e ponto de reposição 5, então o pedido deveria ser 7:
+Cada produto com estoque baixo deve ser pedido até o dobro do ponto de reposição. O mouse tem 3 unidades e ponto de reposição 5, então o pedido deveria ser 7:
 
 ```python
 # practice/m06/debugging-with-pdb/example/test_orders.py

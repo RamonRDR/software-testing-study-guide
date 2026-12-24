@@ -161,7 +161,7 @@ Fallan dos pruebas: esta y la del pedido rechazado. En la segunda, los productos
 
 **El pedido rechazado se comprueba desde los dos lados.** Dos errores distintos llevan a un pedido a medias:
 
-- Si el cambio de cada producto se guarda en el momento, las dos conexiones ven 6 cables en lugar de 10.
+- Si el cambio de cada producto se guarda de inmediato, las dos conexiones ven 6 cables en lugar de 10.
 - Si no hay ninguna transacción, el cambio queda pendiente. La conexión que falló ve 6, y las demás todavía ven 10. La siguiente operación correcta lo guardaría, sin que nadie lo pidiera.
 
 El verificador planta solo el primero. El segundo lo detecta la línea que usa `stock.products()`.
@@ -205,7 +205,7 @@ def test_an_alert_is_remembered_by_the_next_connection(connection, path):
 
 Para saber que puede fallar, planta el defecto a mano en una copia del proyecto: en `record`, cambia `with self._connection:` por `if True:`. La inserción se sigue haciendo, pero nadie la guarda, y la segunda conexión no encuentra la alerta. En el uso real, el comprador recibiría la misma alerta otra vez en cada reinicio.
 
-**3. Dos programas a la vez.** SQLite permite un solo programa escribiendo a la vez. Normalmente, el segundo espera hasta cinco segundos y después falla con `database is locked`. La fixture de esta extensión pide una espera de cero:
+**3. Dos programas a la vez.** SQLite permite que escriba un solo programa a la vez. Normalmente, el segundo espera hasta cinco segundos y después falla con `database is locked`. La fixture de esta extensión pide una espera de cero:
 
 ```python
 # from practice/m09/isolated-sqlite-persistence/extension/test_other_failures.py
@@ -215,7 +215,7 @@ def connection(path):
         yield connection
 ```
 
-La prueba ocupa el lugar de la tableta y empieza a escribir con `BEGIN IMMEDIATE`, un comando que reserva en el momento el derecho a escribir. Todo ocurre en un solo hilo, en un orden fijo, así que la suerte no interviene:
+La prueba ocupa el lugar de la tableta y empieza a escribir con `BEGIN IMMEDIATE`, un comando que reserva de inmediato el derecho a escribir. Todo ocurre en un solo hilo, en un orden fijo, así que la suerte no interviene:
 
 ```python
 # from practice/m09/isolated-sqlite-persistence/extension/test_other_failures.py

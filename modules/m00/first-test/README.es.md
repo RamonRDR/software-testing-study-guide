@@ -34,7 +34,7 @@ def test_receive_adds_units():
     assert receive(cable, 5).quantity == 15
 ```
 
-Lee de arriba abajo. El import trae el código que se va a probar. La primera línea de la función prepara un producto. La segunda llama a la regla y compara el resultado con 15, un número que salió de la regla, y no de ejecutar el código.
+Léela de arriba abajo. El import trae el código que se va a probar. La primera línea de la función prepara un producto. La segunda llama a la regla y compara el resultado con 15, un número que salió de la regla, y no de ejecutar el código.
 
 ```bash
 python -m pytest -q practice/m00/first-test/example

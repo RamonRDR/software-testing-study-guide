@@ -146,11 +146,11 @@ Planted defects caught: 3 of 3
 This does not prove that the suite is complete.
 ```
 
-1. Com `w=9`, "USB cable" tem exatamente 9 letras e não é cortado.
-2. Não. A etiqueta de caixa de um produto baixo mostra só as unidades. Pode ser de propósito ou não. O teste registra, e uma pessoa decide.
+1. Com `w=9`, "USB cable" tem exatamente 9 caracteres, contando o espaço, e não é cortado.
+2. Não. A etiqueta de caixa de um produto com estoque baixo mostra só as unidades. Pode ser de propósito ou não. O teste registra, e uma pessoa decide.
 3. Os espaços são removidos.
 
-`tests/test_labels.py` também registra que a marca não conta na largura: com `w=9`, um produto baixo dá `001 * USB CABLE`, que tem mais de 9 letras. Registra ainda a etiqueta de prateleira e a de caixa com 0 unidades. Uma boa resposta cita pelo menos um ponto que os seus testes não registram e diz se uma mudança ali seria percebida.
+`tests/test_labels.py` também registra que a marca não conta na largura: com `w=9`, um produto com estoque baixo dá `001 * USB CABLE`, que tem mais de 9 caracteres. Registra ainda a etiqueta de prateleira e a de caixa com 0 unidades. Uma boa resposta cita pelo menos um ponto que os seus testes não registram e diz se uma mudança ali seria percebida.
 
 ## Uma estratégia de testes por risco
 
@@ -174,7 +174,7 @@ O comando mostra que `tests/test_alerts.py` falha com o defeito plantado: um ale
 
 2. Comentários possíveis:
 
-- `test_remove_all`: "O último `assert` está dentro do bloco `with`, depois da linha que lança a exceção, então nunca é executado. Se uma retirada recusada mudasse o primeiro produto, o teste continuaria passando. Você pode tirá-lo do bloco e pôr a regra no nome?"
+- `test_remove_all`: "O último `assert` está dentro do bloco `with`, depois da linha que gera a exceção, então nunca é executado. Se uma retirada recusada mudasse o primeiro produto, o teste continuaria passando. Você pode tirá-lo do bloco e pôr a regra no nome?"
 - `test_to_restock`: "A lista esperada é calculada com `needs_restock`, a mesma função que o código usa. Se essa regra estiver errada, os dois lados erram juntos. Você pode escrever os SKUs à mão? O teclado está exatamente no ponto de reposição, então é um bom caso."
 - `test_days_left`: "Sem uma comparação, qualquer número diferente de 0 passa. 10 unidades a 4 por dia duram 2,5 dias, e um resultado de 2 não seria percebido. Você pode comparar com 2.5?"
 
@@ -218,7 +218,7 @@ This does not prove that the suite is complete.
 
 **Parte 2**
 
-1. `test_an_accent_is_kept` falha. Com `encoding="cp1252"` em `write_text`, o `ç` é escrito como um byte que não é UTF-8 válido, e `read_products` lança `UnicodeDecodeError`. `test_a_good_row_is_imported` passa porque as letras dele têm os mesmos bytes nas duas codificações.
+1. `test_an_accent_is_kept` falha. Com `encoding="cp1252"` em `write_text`, o `ç` é escrito como um byte que não é UTF-8 válido, e `read_products` gera `UnicodeDecodeError`. `test_a_good_row_is_imported` passa porque as letras dele têm os mesmos bytes nas duas codificações.
 
 2. A busca faz os dois testes falharem, porque os dois arquivos são escritos sem codificação. O que hoje passa no CI falharia no dia em que alguém pusesse um acento nele. A correção é a mesma nos dois. Este é o segundo teste:
 

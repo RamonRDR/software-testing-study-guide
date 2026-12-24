@@ -30,7 +30,7 @@ Três: a função pode ter mudado os dados antes de recusar. O usuário vê um e
 
 ## Etapa 3: Leitura de um teste (7 minutos)
 
-O nome não diz qual regra quebrou. Há três situações em um teste, então a primeira falha esconde as outras. `"MOU-001" in result` também passaria se a lista tivesse o cabo, que não está baixo. E o último passo retira 5 cabos, o que deixa 5 com ponto de reposição 4: ele nunca testa a passagem de normal para baixo. Eu escreveria três testes com uma fixture e compararia a lista completa:
+O nome não diz qual regra quebrou. Há três situações em um teste, então a primeira falha esconde as outras. `"MOU-001" in result` também passaria se a lista tivesse o cabo, que não está com estoque baixo. E o último passo retira 5 cabos, o que deixa 5 com ponto de reposição 4: ele nunca testa a passagem do estoque normal para o estoque baixo. Eu escreveria três testes com uma fixture e compararia a lista completa:
 
 ```python
 import pytest

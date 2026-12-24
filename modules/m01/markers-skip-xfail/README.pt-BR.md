@@ -21,7 +21,7 @@ Dois marcadores do pytest mudam o que acontece com o teste:
 - `skip` não o executa. Use quando o teste não pode ser executado aqui, por exemplo porque a funcionalidade ainda não existe. `skipif` faz o mesmo só quando uma condição é verdadeira, como outro sistema operacional.
 - `xfail` o executa e espera que ele falhe. Use para um problema conhecido que ninguém corrigiu ainda. O Stockroom define `xfail_strict = true`: se o teste começa a passar, a execução falha, para que você se lembre de tirar o marcador.
 
-Os dois precisam de um motivo, em `reason`. Nenhum é um jeito de fazer uma falha sumir: uma falha que você não entendeu é uma informação, e um marcador a esconderia.
+Os dois precisam de um motivo, em `reason`. Nenhum dos dois é um jeito de fazer uma falha sumir: uma falha que você não entendeu é uma informação, e um marcador a esconderia.
 
 ## Exemplos
 

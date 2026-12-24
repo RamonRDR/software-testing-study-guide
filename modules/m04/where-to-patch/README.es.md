@@ -22,7 +22,7 @@ from stockroom.mail import send_mail
 
 Crea un segundo nombre, `stockroom.alerts.send_mail`, para la misma función. Ese es el nombre que usa `daily_alert`. Si reemplazas el nombre en `stockroom.mail`, el de `stockroom.alerts` sigue refiriéndose a la función real. La regla es aplicar el patch en el nombre del módulo que lo usa.
 
-Hay una segunda trampa. Un mock común acepta cualquier argumento, incluso los que la función real rechazaría. Con `autospec=True`, el mock copia los parámetros de la función real y lanza `TypeError` ante una llamada que no encaja.
+Hay una segunda trampa. Un mock común acepta cualquier argumento, incluso los que la función real rechazaría. Con `autospec=True`, el mock copia los parámetros de la función real y genera `TypeError` ante una llamada que no encaja.
 
 ## Ejemplos
 
@@ -111,11 +111,11 @@ $ python -m pytest -q --tb=short practice/m04/where-to-patch/example/test_autosp
 
 ## Errores comunes
 
-Aplicar el patch en el módulo que define la función, aunque otro haya importado el nombre: se ejecuta la función real. Renunciar a `autospec` porque lanza `TypeError`: lee primero el mensaje, ya que la llamada puede estar mal de verdad. Usar `patch` cuando el código recibe la dependencia como parámetro: pasa el doble. Esperar demasiado de `autospec`: comprueba los parámetros, no si los valores tienen sentido.
+Aplicar el patch en el módulo que define la función, aunque otro haya importado el nombre: se ejecuta la función real. Renunciar a `autospec` porque genera `TypeError`: lee primero el mensaje, ya que la llamada puede estar mal de verdad. Usar `patch` cuando el código recibe la dependencia como parámetro: pasa el doble. Esperar demasiado de `autospec`: comprueba los parámetros, no si los valores tienen sentido.
 
 ## Seguridad
 
-Un patch en el lugar equivocado ejecuta la cosa real. Antes de aplicar un patch en algo que envía, paga o borra, asegúrate de que el entorno de prueba no tenga direcciones ni contraseñas reales, como hace la fixture `no_mail_server`.
+Un patch en el lugar equivocado ejecuta la función real. Antes de aplicar un patch en algo que envía, paga o borra, asegúrate de que el entorno de prueba no tenga direcciones ni contraseñas reales, como hace la fixture `no_mail_server`.
 
 ## Actividad guiada
 
@@ -138,7 +138,7 @@ python practice/check.py m04/where-to-patch
 
 Después trabaja en dos pasos, con el verificador después de cada uno:
 
-1. Corrige el lugar del patch. ¿Qué defecto sigue sin ser encontrado, y qué pasaría en producción?
+1. Corrige el lugar del patch. ¿Qué defecto sigue sin encontrarse, y qué pasaría en producción?
 2. Añade `autospec=True`.
 
 Compara con la [respuesta](../answers/README.es.md#dónde-aplicar-el-patch-y-autospec).

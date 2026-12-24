@@ -18,9 +18,9 @@ Junior. Reserve de 2 a 4 horas.
 
 Uma loja está passando o estoque para o Stockroom e manda os produtos em um arquivo CSV com 800 linhas, digitadas por várias pessoas ao longo dos anos. A primeira versão do importador parava no meio, com um erro que não dizia onde. A pessoa da loja abria o arquivo, corrigia uma linha qualquer e tentava de novo, muitas vezes.
 
-O que essa pessoa precisa é de uma lista: linha 14, este problema; linha 230, aquele problema. Com ela, uma tarde basta para corrigir o arquivo.
+Essa pessoa precisa de uma lista: linha 14, este problema; linha 230, aquele problema. Com ela, uma tarde basta para corrigir o arquivo.
 
-Alguém do time começou a versão que faz isso. Ela funciona para alguns problemas e não para outros, e tem um só teste. Você vai completar o importador e deixá-lo com uma suíte que o mantenha funcionando.
+Alguém da equipe começou a versão que faz isso. Ela funciona para alguns problemas e não para outros, e tem um só teste. Você vai completar o importador e deixá-lo com uma suíte que o mantenha funcionando.
 
 Neste projeto você muda código além de testes. O importador do pacote, `stockroom/importer.py`, já está completo, porque as aulas o usam. Não o abra antes de terminar: trabalhe na sua versão, na pasta `start/code`.
 
@@ -110,7 +110,7 @@ def test_import(tmp_path):
 python practice/check.py m09/tested-csv-importer --run
 ```
 
-2. Leia os testes fixos em `practice/m09/tested-csv-importer/acceptance`. Eles são o acordo entre você e o time sobre o comportamento do importador. Este é um deles:
+2. Leia os testes fixos em `practice/m09/tested-csv-importer/acceptance`. Eles são o acordo entre você e a equipe sobre o comportamento do importador. Este é um deles:
 
 ```python
 # from practice/m09/tested-csv-importer/acceptance/test_acceptance.py
@@ -144,7 +144,7 @@ O verificador trabalha em três etapas e para na primeira que falha:
 - Executa a sua suíte no seu importador, e depois no do pacote.
 - Planta oito defeitos no importador do pacote, um de cada vez, e executa a sua suíte em cada um.
 
-No começo, a primeira etapa falha, e a mensagem mostra quais testes de aceitação faltam. O verificador não sabe dizer se a sua suíte percebe todos os erros da versão que você recebeu, porque alguns só os testes de aceitação procuram. Para cada requisito do importador, confira se você tem um teste seu. O verificador também não consegue ver se os motivos ajudam alguém que não programa. Leia-os como se você fosse a pessoa da loja.
+No começo, a primeira etapa falha, e a mensagem mostra quais testes de aceitação faltam. O verificador não sabe dizer se a sua suíte percebe todos os erros da versão que você recebeu, porque só os testes de aceitação procuram alguns deles. Para cada requisito do importador, confira se você tem um teste seu. O verificador também não consegue ver se os motivos ajudam alguém que não programa. Leia-os como se você fosse a pessoa da loja.
 
 Quando tudo for encontrado, compare com a [solução](solution/README.pt-BR.md).
 
