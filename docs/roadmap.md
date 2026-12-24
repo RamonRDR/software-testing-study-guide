@@ -16,4 +16,4 @@ Each sprint is one PR with its own review and squash authorization.
 | 8 | Visual identity and README | Done |
 | 9 | Release v1.0.0 | Done |
 
-Integration with the Learning Hub comes after the release and needs separate approval.
+After the release, the guide was registered in the Learning Hub. Its use by a site needs separate approval.

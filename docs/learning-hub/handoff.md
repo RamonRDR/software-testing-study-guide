@@ -2,7 +2,7 @@
 
 [English](handoff.md) · [Português](handoff.pt-BR.md) · [Español](handoff.es.md)
 
-This page tells a site how to use the content of this guide safely. **State: not integrated.** No site uses this content yet, and there is no approved commit. The first one can be chosen only after version 1.0.0 is published.
+This page tells a site how to use the content of this guide safely. **State: registered in the Learning Hub.** Its [catalog](https://github.com/RamonRDR/learning-hub/blob/main/catalog/technologies.json) records version 1.0.0 with the full commit and the lock. No site uses this content yet.
 
 ## What the site receives
 

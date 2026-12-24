@@ -17,9 +17,7 @@
 
 <!-- learning-hub:start -->
 <p align="center"><strong>Ramon Rodriguez Learning Hub</strong><br/><sub>Estudia. Comprende. Practica.</sub></p>
-<p align="center">
-  <a href="https://github.com/RamonRDR/learning-hub/blob/main/docs/localized/README.es.md"><img src="../assets/learning-hub/badge-es.svg" alt="Explora Learning Hub" width="207" height="34" /></a>
-</p>
+<p align="center"><a href="https://github.com/RamonRDR/learning-hub/blob/main/docs/localized/README.es.md"><img src="../assets/learning-hub/badge-es.svg" alt="Explora Learning Hub" width="207" height="34" /></a></p>
 <p align="center">
   <a href="https://github.com/RamonRDR/python-study-guide/blob/main/docs/localized/README.es.md"><img src="../assets/learning-hub/study-python-es.svg" alt="Estudia Python" width="207" height="34" /></a>
   <a href="https://github.com/RamonRDR/git-study-guide/blob/main/docs/localized/README.es.md"><img src="../assets/learning-hub/study-git-es.svg" alt="Estudia Git" width="207" height="34" /></a>
@@ -30,9 +28,7 @@
   <a href="README.es.md" title="Guía actual"><img src="../assets/learning-hub/study-software-testing-es.svg" alt="Estudia Software Testing (Guía actual)" width="207" height="34" /></a>
   <br/><sub>Guía actual: Software Testing</sub>
 </p>
-<p align="center">
-  <a href="../specs/project-foundation/overlap-map.es.md">Lo que ya enseñan las otras guías sobre pruebas</a>
-</p>
+<p align="center"><a href="../specs/project-foundation/related-guides.es.md">Temas de estudio relacionados: Software Testing, Python, Git, SQL, Terminal, HTTP &amp; API y FastAPI</a></p>
 <!-- learning-hub:end -->
 
 <p align="center"><sub>Creado y mantenido por Ramon Rodriguez</sub></p>

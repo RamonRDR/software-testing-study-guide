@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ROOT_DOCS = ("README", "AGENTS", "AUTHORS", "CHANGELOG", "CODE_OF_CONDUCT",
              "CONTRIBUTING", "SECURITY", "SUPPORT")
 SPEC_DOCS = ("constitution", "specification", "implementation-plan",
-             "acceptance-criteria", "audit", "overlap-map")
+             "acceptance-criteria", "audit", "overlap-map", "related-guides")
 LOCALES = (".pt-BR", ".es")
 ADR_SLUGS = (
     "independent-guide", "localization", "dependency-policy",

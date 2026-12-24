@@ -16,4 +16,4 @@ Cada sprint es un PR, con su propia revisión y autorización de squash.
 | 8 | Identidad visual y README | Completado |
 | 9 | Release v1.0.0 | Completado |
 
-La integración con Learning Hub llega después de la release y exige una aprobación aparte.
+Después de la release, la guía se registró en Learning Hub. Su uso por un sitio exige una aprobación aparte.
