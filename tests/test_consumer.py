@@ -13,12 +13,13 @@ from scripts import consumer
 from scripts.validate import ROOT, tracked_regular_files
 
 MANIFEST = "curriculum/manifest.json"
-AUTHOR = ("-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "core.autocrlf=false",
-          "-c", "commit.gpgsign=false")
+# Git for Windows refuses to write unsafe paths by itself. The tests need them in a commit.
+OPTIONS = ("-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "core.autocrlf=false",
+           "-c", "commit.gpgsign=false", "-c", "core.protectNTFS=false")
 
 
 def git(repository, *arguments, text=None):
-    return subprocess.run(["git", "-C", str(repository), *AUTHOR, *arguments], check=True,
+    return subprocess.run(["git", "-C", str(repository), *OPTIONS, *arguments], check=True,
                           capture_output=True, text=True, input=text).stdout.strip()
 
 
