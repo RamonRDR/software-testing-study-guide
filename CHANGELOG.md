@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) · [Português](docs/localized/CHANGELOG.pt-BR.md) · [Español](docs/localized/CHANGELOG.es.md)
 
+## Unreleased
+
+- Learning Hub integration: the guide is registered in the Learning Hub. The README links to a new [related guides register](docs/specs/project-foundation/related-guides.md), which maps its topics to the other six guides. Lessons, assessments, the tag and the release are unchanged.
+
 ## 1.0.0
 
 [Release notes](docs/releases/v1.0.0.md)
