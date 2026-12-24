@@ -92,7 +92,7 @@ Un elemento marcado tiene evidencia en el repositorio o en el PR; los demás dep
 - [x] AC-07.05 · El consumidor no ejecuta nada del snapshot, y la vuelta al snapshot anterior se prueba
 - [x] AC-07.06 · CI pasa en Ubuntu y Windows, con logs leídos
 - [x] AC-07.07 · Codex Review y auditoría separada en el HEAD exacto
-- [x] AC-07.08 · Squash autorizado y verificación de main después del merge
+- [ ] AC-07.08 · Squash autorizado y verificación de main después del merge
 
 ## Sprint 8
 

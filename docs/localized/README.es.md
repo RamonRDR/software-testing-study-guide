@@ -68,9 +68,9 @@
 
 <p align="center"><strong>Pruebas y ejecución</strong></p>
 <p align="center">
-  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51609142381"><img alt="Repository tests 89 PASS" src="https://img.shields.io/badge/Repository%20tests-89%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51609142381"><img alt="Runtime tests 29 PASS" src="https://img.shields.io/badge/Runtime%20tests-29%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51609142381"><img alt="Stockroom suite 145 PASS" src="https://img.shields.io/badge/Stockroom%20suite-145%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51566021722"><img alt="Repository tests 75 PASS" src="https://img.shields.io/badge/Repository%20tests-75%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51566021722"><img alt="Runtime tests 29 PASS" src="https://img.shields.io/badge/Runtime%20tests-29%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51566021722"><img alt="Stockroom suite 145 PASS" src="https://img.shields.io/badge/Stockroom%20suite-145%20PASS-2E7D32" /></a>
 </p>
 
 <hr />
@@ -78,8 +78,8 @@
 <p align="center"><strong>Documentación e integridad del repositorio</strong></p>
 <p align="center">
   <a href="../curriculum.es.md"><img alt="Documentation EN · PT-BR · ES" src="https://img.shields.io/badge/Documentation-EN%20%C2%B7%20PT--BR%20%C2%B7%20ES-176B87" /></a>
-  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51609142381"><img alt="Curriculum PASS" src="https://img.shields.io/badge/Curriculum-PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51609142381"><img alt="Integration contract PASS" src="https://img.shields.io/badge/Integration%20contract-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51566021722"><img alt="Curriculum PASS" src="https://img.shields.io/badge/Curriculum-PASS-2E7D32" /></a>
+  <a href="../learning-hub/handoff.es.md"><img alt="Integration contract schema 1" src="https://img.shields.io/badge/Integration%20contract-schema%201-176B87" /></a>
 </p>
 
 <hr />
@@ -91,7 +91,7 @@
   <a href="../specs/project-foundation/specification.es.md"><img alt="SDD Specifications" src="https://img.shields.io/badge/SDD-Specifications-BE123C" /></a>
 </p>
 
-<sub>Registro verificado: <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51609142381">GitHub Actions run 51609142381</a>, main 45f38f7, árbol 38fa326b, 24/12/2026 UTC. Los números son de esa ejecución, no en vivo. Ubuntu y Windows ejecutan las mismas pruebas, y las tres suites son diferentes: no sumes los números.</sub>
+<sub>Registro verificado: <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51566021722">GitHub Actions run 51566021722</a>, main b6284cf, árbol 5571ff4b, 24/12/2026 UTC. Los números son de esa ejecución, no en vivo. Ubuntu y Windows ejecutan las mismas pruebas, y las tres suites son diferentes: no sumes los números.</sub>
 <!-- technical-badges:end -->
 
 </div>

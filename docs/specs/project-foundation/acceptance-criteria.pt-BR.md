@@ -92,7 +92,7 @@ Um item marcado tem evidência no repositório ou no PR; os outros dependem do G
 - [x] AC-07.05 · O consumidor não executa nada do snapshot, e a volta para o snapshot anterior é testada
 - [x] AC-07.06 · CI passa no Ubuntu e no Windows, com logs lidos
 - [x] AC-07.07 · Codex Review e auditoria separada no HEAD exato
-- [x] AC-07.08 · Squash autorizado e conferência da main depois do merge
+- [ ] AC-07.08 · Squash autorizado e conferência da main depois do merge
 
 ## Sprint 8
 

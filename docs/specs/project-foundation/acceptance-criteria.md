@@ -92,7 +92,7 @@ A checked item has evidence in the repository or in the PR; the others depend on
 - [x] AC-07.05 · The consumer executes nothing from the snapshot, and the return to the previous snapshot is tested
 - [x] AC-07.06 · CI passes on Ubuntu and Windows, with logs read
 - [x] AC-07.07 · Codex Review and separate audit on the exact HEAD
-- [x] AC-07.08 · Authorized squash and check of main after the merge
+- [ ] AC-07.08 · Authorized squash and check of main after the merge
 
 ## Sprint 8
 

@@ -34,11 +34,11 @@ CREATOR = (("LinkedIn", "https://www.linkedin.com/in/ramon-e-rodriguez/", "0A66C
 REPO = GITHUB + "/software-testing-study-guide"
 ACTIONS = REPO + "/actions/workflows/quality.yml"
 # Evidence of the static counts: a successful run on main, read from its job logs.
-RUN = "51609142381"
+RUN = "51566021722"
 RUN_URL = f"{REPO}/actions/runs/{RUN}"
-MAIN, TREE = "45f38f7", "38fa326b"
+MAIN, TREE = "b6284cf", "5571ff4b"
 DAY = ("2026", "12", "24")
-REPOSITORY_TESTS, RUNTIME_TESTS, STOCKROOM_TESTS = 89, 29, 145
+REPOSITORY_TESTS, RUNTIME_TESTS, STOCKROOM_TESTS = 75, 29, 145
 BADGE_SIZE = 'width="207" height="34"'
 RED, GREEN, BLUE, GRAY = "BE123C", "2E7D32", "176B87", "334155"
 LABELS = {
@@ -168,7 +168,7 @@ def header(locale):
          shield("Stockroom suite", f"{STOCKROOM_TESTS} PASS", GREEN, RUN_URL)),
         (shield("Documentation", "EN · PT-BR · ES", BLUE, here(INDEXES[locale])),
          shield("Curriculum", "PASS", GREEN, RUN_URL),
-         shield("Integration contract", "PASS", GREEN, RUN_URL)),
+         shield("Integration contract", "schema 1", BLUE, here(f"docs/learning-hub/handoff{suffix}.md"))),
         (shield("Practical projects", "8", RED, here(f"projects/stock-rules-suite/README{suffix}.md")),
          shield("Reference entries", "100", RED, here(f"reference/command-line-options/README{suffix}.md")),
          shield("SDD", "Specifications", RED, here(f"{foundation}specification{suffix}.md"))),

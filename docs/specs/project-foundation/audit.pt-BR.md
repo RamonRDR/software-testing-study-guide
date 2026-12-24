@@ -88,6 +88,6 @@ Conferido localmente em 24/12/2026 com Python 3.12.3 no Linux:
 
 - O vermelho tem contraste de 4,04:1 com o fundo azul-marinho e de 4,29:1 com o claro, então é usado em formas, não em texto pequeno. Em 24 pixels, o livro e o símbolo de código perdem detalhe.
 - O README foi visto em uma simulação do GitHub, em larguras de desktop e celular, claro e escuro.
-- Depois do merge do Sprint 7, um teste do Windows falhou na main e passou em uma única repetição. A causa: no Windows, o pytest também lê as pastas vizinhas à do teste, e outro teste apagou uma delas naquele momento. A falha foi reproduzida no Linux com o trecho do pytest para Windows e some com `--confcutdir`. Os quizzes agora usam essa opção.
+- Depois do merge do Sprint 7, um teste do Windows falhou na main, e outro falhou na única repetição, então a main fica vermelha até este PR. A causa: no Windows, o pytest também lê as pastas vizinhas à do teste, e outro teste apagou uma delas naquele momento. A falha foi reproduzida no Linux com o trecho do pytest para Windows e some com `--confcutdir`. Os quizzes agora usam essa opção. Os números do README vêm da última execução em que a main estava verde, depois do Sprint 6.
 
 Este registro não verifica: como cada site mostra a imagem de prévia, que o mantenedor envia nas configurações do GitHub, nem o Windows e o Codex Review, que ficam no PR.
