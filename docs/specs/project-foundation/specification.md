@@ -40,7 +40,7 @@ These are study goals, not a promise of a job or certification.
 | M10 | Testing Reference | 12 |
 | M11 | Practice & Technical Interviews | 8 |
 
-Total: 96 planned entries (68 lessons, 8 projects, 12 reference categories, 8 assessment chapters). M00 to M03 are published (31 lessons).
+Total: 96 planned entries (68 lessons, 8 projects, 12 reference categories, 8 assessment chapters). M00 to M06 are published (54 lessons).
 
 ## Projects
 

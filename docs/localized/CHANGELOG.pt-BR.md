@@ -4,6 +4,7 @@
 
 ## Não lançado
 
+- Sprint 4: módulos M04 (dublês de teste), M05 (testes de integração) e M06 (debugging e regressão) com 23 aulas e as respostas, e o Stockroom 0.3.0 com importação de CSV, SQLite, alertas, linha de comando e uma API pequena. O lock ganha o FastAPI e seu cliente de teste.
 - Sprint 3: módulos M01 (fundamentos do pytest), M02 (desenho de casos) e M03 (fixtures) com 24 aulas e as respostas, e o Stockroom 0.2.0 com um estoque de vários produtos, pedidos, uma previsão e arquivos JSON.
 - Sprint 2: módulo M00 com sete aulas e as respostas, o verificador de defeitos plantados dos exercícios e conferências automáticas que comparam o código, os comandos e as saídas mostrados nas aulas com os arquivos e resultados reais.
 - Sprint 1: documentos de fundação, dez ADRs, o currículo planejado (12 módulos, 96 entradas) com schema e validador, o mapa de sobreposição, o Stockroom 0.1.0 com a primeira suíte, o lock de dependências com hashes e o CI no Ubuntu e no Windows.

@@ -105,6 +105,9 @@ class BootstrapTests(unittest.TestCase):
         lock = "\n".join(["pytest==1.0.0 \\", HASH_A + " \\", HASH_B,
                            "iniconfig==2.0.0 \\", HASH_A, ""])
         self.assertEqual(requirement_errors("pytest==1.0.0\n", lock), [])
+        for marker in ("== 'win32'", "!= 'emscripten'"):
+            marked = lock.replace("iniconfig==2.0.0", f"iniconfig==2.0.0 ; sys_platform {marker}")
+            self.assertEqual(requirement_errors("pytest==1.0.0\n", marked), [])
 
     def test_requirements_reject_loose_and_unhashed_entries(self):
         lock_ok = "pytest==1.0.0 \\\n" + HASH_A + "\n"

@@ -111,19 +111,19 @@ tests/test_stock.py::test_receive_and_remove_change_one_product
 tests/test_stock.py::test_unknown_product[remove]
 tests/test_stock.py::test_failed_remove_changes_nothing
 
-3/11 tests collected (8 deselected) in 0.02s
+3/11 tests collected (8 deselected) in 0.01s
 ```
 
-3. Without a path, pytest looks in the whole suite:
+3. A command accepts more than one path:
 
 ```text
-$ python -m pytest -q --collect-only -k restock
+$ python -m pytest -q --collect-only -k restock tests/test_rules.py tests/test_stock.py
 tests/test_rules.py::test_restock_at_or_below_the_reorder_point[3-True]
 tests/test_rules.py::test_restock_at_or_below_the_reorder_point[4-True]
 tests/test_rules.py::test_restock_at_or_below_the_reorder_point[5-False]
 tests/test_stock.py::test_to_restock_lists_only_low_products
 
-4/68 tests collected (64 deselected) in 0.04s
+4/39 tests collected (35 deselected) in 0.01s
 ```
 
 `-k stock` also searches the name of the file. `test_unknown_product` is in `test_stock.py`, so it is chosen, together with every other test in that file. If you want only names of functions, look at the list first and choose a more precise piece.
@@ -251,7 +251,7 @@ SKIPPED [1] practice/m01/reading-reports/example/test_all_skipped.py:7: fails, l
 
 ```text
 $ python -m pytest -q -k supplyer practice/m01/reading-reports/example/test_outcomes.py
-5 deselected in 0.02s
+5 deselected in 0.01s
 ```
 
 ```text

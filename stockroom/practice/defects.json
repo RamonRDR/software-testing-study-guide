@@ -83,6 +83,108 @@
       "description": "save always writes 0 as the reorder point",
       "old": "json.dumps([asdict(product) for product",
       "new": "json.dumps([{**asdict(product), \"reorder_point\": 0} for product"
+    },
+    "import-keeps-repeated-sku": {
+      "file": "stockroom/importer.py",
+      "description": "a repeated SKU in the file is not reported",
+      "old": "if product.sku in seen:",
+      "new": "if False:"
+    },
+    "import-reports-wrong-line": {
+      "file": "stockroom/importer.py",
+      "description": "the line number of a problem is one less",
+      "old": "line {rows.line_num}:",
+      "new": "line {rows.line_num - 1}:"
+    },
+    "import-stops-at-first-problem": {
+      "file": "stockroom/importer.py",
+      "description": "the rows after the first problem are lost",
+      "old": "problems.append(f\"line {rows.line_num}: {error}\")\n",
+      "new": "problems.append(f\"line {rows.line_num}: {error}\")\n                break\n"
+    },
+    "database-saves-before-failing": {
+      "file": "stockroom/database.py",
+      "description": "a failed remove_all keeps the changes made before the error",
+      "old": "                self._save(rules.remove(self.get(sku), amount))\n",
+      "new": "                self._save(rules.remove(self.get(sku), amount))\n                self._connection.commit()\n"
+    },
+    "database-does-not-save-receive": {
+      "file": "stockroom/database.py",
+      "description": "units received are lost when the connection closes",
+      "old": "        with self._connection:\n            self._save(rules.receive(self.get(sku), amount))",
+      "new": "        self._save(rules.receive(self.get(sku), amount))"
+    },
+    "database-allows-negative": {
+      "file": "stockroom/database.py",
+      "description": "the table accepts a negative quantity",
+      "old": "quantity INTEGER NOT NULL CHECK (quantity >= 0)",
+      "new": "quantity INTEGER NOT NULL"
+    },
+    "database-products-unordered": {
+      "file": "stockroom/database.py",
+      "description": "products come in the order they were added",
+      "old": "SELECT * FROM products ORDER BY sku",
+      "new": "SELECT * FROM products ORDER BY rowid"
+    },
+    "history-ignores-day": {
+      "file": "stockroom/database.py",
+      "description": "an alert counts for every day",
+      "old": "\"SELECT 1 FROM alerts WHERE sku = ? AND day = ?\",\n            (sku, day.isoformat())",
+      "new": "\"SELECT 1 FROM alerts WHERE sku = ?\",\n            (sku,)"
+    },
+    "alert-repeats": {
+      "file": "stockroom/alerts.py",
+      "description": "the same product is sent again on the same day",
+      "old": "        history.record(sku, today)\n",
+      "new": "        pass\n"
+    },
+    "alert-recorded-before-sending": {
+      "file": "stockroom/alerts.py",
+      "description": "an alert that failed is recorded as sent",
+      "old": "    try:\n        send(",
+      "new": "    for sku in skus:\n        history.record(sku, today)\n    try:\n        send("
+    },
+    "alert-hides-failure": {
+      "file": "stockroom/alerts.py",
+      "description": "a failed alert leaves no record in the log",
+      "old": "        logger.error(\"alert not sent for %s: %s\", \", \".join(skus), error)\n",
+      "new": ""
+    },
+    "alert-ignores-buyer": {
+      "file": "stockroom/alerts.py",
+      "description": "the configured buyer is ignored",
+      "old": "os.environ.get(\"STOCKROOM_BUYER\", \"buyer@example.com\")",
+      "new": "\"buyer@example.com\""
+    },
+    "reference-drops-zeros": {
+      "file": "stockroom/references.py",
+      "description": "a small number loses its zeros on the left",
+      "old": "{rng.randrange(10_000):04}",
+      "new": "{rng.randrange(10_000)}"
+    },
+    "cli-errors-in-output": {
+      "file": "stockroom/cli.py",
+      "description": "refused operations write the error to the normal output",
+      "old": "print(f\"error: {error}\", file=sys.stderr)",
+      "new": "print(f\"error: {error}\")"
+    },
+    "cli-always-succeeds": {
+      "file": "stockroom/cli.py",
+      "description": "a refused operation ends with exit code 0",
+      "old": "file=sys.stderr)\n            return 1",
+      "new": "file=sys.stderr)\n            return 0"
+    },
+    "api-refusal-is-404": {
+      "file": "stockroom/api.py",
+      "description": "an order above the stock answers 404 instead of 409",
+      "old": "HTTPException(409",
+      "new": "HTTPException(404"
+    },
+    "api-accepts-zero": {
+      "file": "stockroom/api.py",
+      "description": "the API passes zero units on to the stock",
+      "old": "Field(ge=1, strict=True)",
+      "new": "Field(ge=0, strict=True)"
     }
   }
 }

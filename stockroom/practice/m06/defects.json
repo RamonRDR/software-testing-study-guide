@@ -1,0 +1,52 @@
+{
+  "defects": {
+    "m06-failure-logged-as-warning": {
+      "file": "stockroom/alerts.py",
+      "description": "a failed alert is logged as a warning, not as an error",
+      "old": "logger.error(",
+      "new": "logger.warning("
+    },
+    "m06-failure-without-reason": {
+      "file": "stockroom/alerts.py",
+      "description": "the log of a failed alert does not say why it failed",
+      "old": "\"alert not sent for %s: %s\", \", \".join(skus), error)",
+      "new": "\"alert not sent for %s\", \", \".join(skus))"
+    },
+    "m06-supplier-file-refused": {
+      "file": "stockroom/importer.py",
+      "description": "the file of the supplier is refused, as in the report",
+      "old": "encoding=\"utf-8-sig\"",
+      "new": "encoding=\"utf-8\""
+    }
+  },
+  "exercises": {
+    "m06/debugging-with-pdb": {
+      "defects": [
+        "restock-ignores-reorder-point",
+        "restock-always"
+      ],
+      "start": "must pass on the correct code"
+    },
+    "m06/logs-and-captured-output": {
+      "defects": [
+        "alert-hides-failure",
+        "m06-failure-logged-as-warning",
+        "m06-failure-without-reason"
+      ],
+      "start": "MISSED"
+    },
+    "m06/reproducing-a-defect": {
+      "defects": [
+        "m06-supplier-file-refused"
+      ],
+      "start": "MISSED"
+    },
+    "m06/regression-tests": {
+      "defects": [
+        "history-ignores-day",
+        "alert-recorded-before-sending"
+      ],
+      "start": "MISSED"
+    }
+  }
+}

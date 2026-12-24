@@ -1,0 +1,73 @@
+{
+  "defects": {
+    "m05-process-loses-exit-code": {
+      "file": "stockroom/__main__.py",
+      "description": "the process ends with exit code 0 after a refusal",
+      "old": "raise SystemExit(main())",
+      "new": "main()"
+    },
+    "m05-api-hides-reason": {
+      "file": "stockroom/api.py",
+      "description": "the refusal does not say how many units there are",
+      "old": "HTTPException(409, str(error))",
+      "new": "HTTPException(409, \"refused\")"
+    }
+  },
+  "exercises": {
+    "m05/files-and-csv": {
+      "defects": [
+        "import-stops-at-first-problem",
+        "import-reports-wrong-line",
+        "import-keeps-repeated-sku"
+      ],
+      "start": "MISSED"
+    },
+    "m05/sqlite-isolation": {
+      "defects": [
+        "database-does-not-save-receive",
+        "database-products-unordered"
+      ],
+      "start": "in reverse order",
+      "anyOrder": true
+    },
+    "m05/transactions-and-constraints": {
+      "defects": [
+        "database-saves-before-failing",
+        "database-allows-negative"
+      ],
+      "start": "MISSED"
+    },
+    "m05/command-line-tests": {
+      "defects": [
+        "cli-errors-in-output",
+        "cli-always-succeeds",
+        "m05-process-loses-exit-code"
+      ],
+      "start": "MISSED"
+    },
+    "m05/api-tests": {
+      "defects": [
+        "api-refusal-is-404",
+        "m05-api-hides-reason",
+        "api-accepts-zero"
+      ],
+      "start": "MISSED"
+    },
+    "m05/contract-between-layers": {
+      "defects": [
+        "add-replaces-product",
+        "database-products-unordered",
+        "database-saves-before-failing"
+      ],
+      "start": "MISSED"
+    },
+    "m05/reliable-integration": {
+      "defects": [
+        "alert-repeats",
+        "history-ignores-day"
+      ],
+      "start": "must pass on the correct code",
+      "anyOrder": true
+    }
+  }
+}

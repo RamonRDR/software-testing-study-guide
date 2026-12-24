@@ -1,0 +1,85 @@
+{
+  "defects": {
+    "m04-alert-records-day-as-text": {
+      "file": "stockroom/alerts.py",
+      "description": "the alert is recorded with the day as text",
+      "old": "history.record(sku, today)",
+      "new": "history.record(sku, str(today))"
+    },
+    "m04-buyer-is-required": {
+      "file": "stockroom/alerts.py",
+      "description": "without a configured buyer the alert stops with an error",
+      "old": "os.environ.get(\"STOCKROOM_BUYER\", \"buyer@example.com\")",
+      "new": "os.environ[\"STOCKROOM_BUYER\"]"
+    },
+    "m04-alert-lists-only-first": {
+      "file": "stockroom/alerts.py",
+      "description": "the message lists only the first product",
+      "old": "\"\\n\".join(skus)",
+      "new": "skus[0]"
+    },
+    "m04-send-mail-needs-sender": {
+      "file": "stockroom/mail.py",
+      "description": "send_mail requires a sender, and daily_alert does not give one",
+      "old": "def send_mail(recipient, subject, text):",
+      "new": "def send_mail(recipient, subject, text, sender):"
+    },
+    "m04-reference-swaps-day-and-month": {
+      "file": "stockroom/references.py",
+      "description": "the reference has the day before the month",
+      "old": "%Y%m%d",
+      "new": "%Y%d%m"
+    }
+  },
+  "exercises": {
+    "m04/dependencies-as-parameters": {
+      "defects": [
+        "alert-recorded-before-sending"
+      ],
+      "start": "MISSED"
+    },
+    "m04/hand-written-fakes": {
+      "defects": [
+        "alert-repeats",
+        "m04-alert-records-day-as-text"
+      ],
+      "start": "MISSED"
+    },
+    "m04/monkeypatch": {
+      "defects": [
+        "alert-ignores-buyer",
+        "m04-buyer-is-required"
+      ],
+      "start": "in reverse order",
+      "anyOrder": true
+    },
+    "m04/mock-objects": {
+      "defects": [
+        "m04-alert-lists-only-first",
+        "alert-recorded-before-sending"
+      ],
+      "start": "MISSED"
+    },
+    "m04/where-to-patch": {
+      "defects": [
+        "alert-ignores-buyer",
+        "m04-send-mail-needs-sender"
+      ],
+      "start": "must pass on the correct code"
+    },
+    "m04/controlling-time": {
+      "defects": [
+        "reference-drops-zeros",
+        "m04-reference-swaps-day-and-month"
+      ],
+      "start": "MISSED"
+    },
+    "m04/too-many-mocks": {
+      "defects": [
+        "restock-ignores-reorder-point",
+        "alert-repeats"
+      ],
+      "start": "MISSED"
+    }
+  }
+}

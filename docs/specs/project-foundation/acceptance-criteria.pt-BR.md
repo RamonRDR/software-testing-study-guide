@@ -37,6 +37,19 @@ Um item marcado tem evidência no repositório ou no PR; os outros dependem do G
 - [x] AC-03.04 · Cada solução encontra os defeitos do seu exercício, e cada start é acusado como incompleto
 - [x] AC-03.05 · A suíte do próprio projeto encontra todos os defeitos plantados dos catálogos
 - [x] AC-03.06 · As aulas e respostas em inglês dos três módulos foram lidas em conjunto, e as traduções por amostra
-- [ ] AC-03.07 · CI passa no Ubuntu e no Windows, com logs lidos
-- [ ] AC-03.08 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-03.09 · Squash autorizado e conferência da main depois do merge
+- [x] AC-03.07 · CI passa no Ubuntu e no Windows, com logs lidos
+- [x] AC-03.08 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-03.09 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 4
+
+- [x] AC-04.01 · M04, M05 e M06 publicados com 23 aulas em três idiomas, com código e resultados iguais
+- [x] AC-04.02 · Toda atividade tem resposta, com link na aula, em três idiomas
+- [x] AC-04.03 · Stockroom 0.3.0 passa em duas ordens, sem testes pulados e com cobertura total de desvios
+- [x] AC-04.04 · Cada solução encontra os defeitos do seu exercício, e cada start é acusado como incompleto
+- [x] AC-04.05 · A suíte do próprio projeto encontra todos os defeitos plantados do catálogo comum e dos catálogos dos módulos
+- [x] AC-04.06 · Nenhum teste usa a rede, e o FastAPI é usado só no M05
+- [x] AC-04.07 · As aulas em inglês e o texto das respostas foram lidos em conjunto, e as traduções por amostra
+- [ ] AC-04.08 · CI passa no Ubuntu e no Windows, com logs lidos
+- [ ] AC-04.09 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-04.10 · Squash autorizado e conferência da main depois do merge

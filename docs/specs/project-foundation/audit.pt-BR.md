@@ -36,3 +36,14 @@ Conferido localmente em 23/12/2026 com Python 3.12.3 no Linux:
 - Os três módulos foram escritos separadamente e depois lidos em conjunto em inglês. As traduções foram lidas por amostra.
 
 Este registro não verifica: os comandos de PowerShell sobre código de saída do M01, o Windows e o Codex Review. Os dois últimos ficam no PR. Duas afirmações do M03 sobre as pastas temporárias do pytest vêm da documentação dele e não foram testadas.
+
+## Sprint 4
+
+Conferido localmente em 24/12/2026 com Python 3.12.3 e 3.12.13 no Linux:
+
+- Todos os comandos e sessões de Python do M00 ao M06 foram executados com as duas versões, e a saída é igual à do texto.
+- As soluções encontram todos os defeitos plantados dos seus exercícios, e a suíte do próprio projeto encontra os 59 dos catálogos.
+- O script da aula de bisect e a primeira busca dele têm testes que rodam em uma pasta temporária.
+- Os três módulos foram escritos separadamente e depois lidos em conjunto em inglês. As traduções foram lidas por amostra.
+
+O CI não compara: as sessões do pdb e a saída do `git bisect`, copiadas de execuções reais com caminhos encurtados e só as linhas que importam. Este registro não verifica: o Windows e o Codex Review, que ficam no PR.

@@ -65,7 +65,7 @@ $ python -m pytest -q --tb=no practice/m01/selecting-tests/example
 ..F.                                                                     [100%]
 =========================== short test summary info ============================
 FAILED practice/m01/selecting-tests/example/test_remove.py::test_takes_units
-1 failed, 3 passed in 0.02s
+1 failed, 3 passed in 0.01s
 ```
 
 By node ID, one test runs:
@@ -73,7 +73,7 @@ By node ID, one test runs:
 ```text
 $ python -m pytest -q practice/m01/selecting-tests/example/test_receive.py::test_receive_adds_units
 .                                                                        [100%]
-1 passed in 0.02s
+1 passed in 0.01s
 ```
 
 With `-k remove`, both tests of `test_remove.py` are chosen. Their names do not contain "remove", but the name of the file does:
@@ -118,7 +118,7 @@ Use the project's own suite, which runs when you give no path. Write one command
 
 1. Run only the test `test_remove_can_empty_the_stock`, which is in `tests/test_rules.py`.
 2. List, without running, the tests of `tests/test_stock.py` that have "remove" in the name, but not "all".
-3. List every test about restock, in all the files.
+3. List every test about restock in `tests/test_rules.py` and `tests/test_stock.py`, with one command.
 
 Then run `python -m pytest -q --collect-only -k stock`. The list includes `test_unknown_product`, which does not have "stock" in its name. Why? Names with square brackets are one test that runs with several values, which module M02 explains. Compare with the [answer](../answers/README.md#selecting-which-tests-to-run).
 
