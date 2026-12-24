@@ -1083,7 +1083,7 @@
       "type": "choice",
       "prompt": {
         "en": "This is the only test of `sign`. What does a report with line and branch coverage say about the function?",
-        "pt-BR": "Este é o único teste de `sign`. O que um relatório com cobertura de linhas e de ramos diz sobre a função?",
+        "pt-BR": "Este é o único teste de `sign`. O que um relatório com cobertura de linhas e de desvios diz sobre a função?",
         "es": "Esta es la única prueba de `sign`. ¿Qué dice sobre la función un informe con cobertura de líneas y de ramas?"
       },
       "code": "from stockroom.rules import Product\n\nCABLE = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\n\n\ndef sign(product, on_sale):\n    text = product.name\n    if on_sale:\n        text = \"SALE \" + text\n    return text\n\n\ndef test_a_product_on_sale_has_a_sign():\n    assert sign(CABLE, on_sale=True) == \"SALE USB cable\"",
@@ -1092,7 +1092,7 @@
           "id": "a",
           "text": {
             "en": "No line is missing, and no branch is missing",
-            "pt-BR": "Não falta nenhuma linha, e não falta nenhum dos dois ramos",
+            "pt-BR": "Não falta nenhuma linha, e não falta nenhum dos dois desvios",
             "es": "No falta ninguna línea, y no falta ninguna de las dos ramas"
           }
         },
@@ -1100,7 +1100,7 @@
           "id": "b",
           "text": {
             "en": "No line is missing, and one of the two branches is missing",
-            "pt-BR": "Não falta nenhuma linha, e falta um dos dois ramos",
+            "pt-BR": "Não falta nenhuma linha, e falta um dos dois desvios",
             "es": "No falta ninguna línea, y falta una de las dos ramas"
           }
         },
@@ -1108,7 +1108,7 @@
           "id": "c",
           "text": {
             "en": "One line is missing, and one of the two branches is missing",
-            "pt-BR": "Falta uma linha, e falta um dos dois ramos",
+            "pt-BR": "Falta uma linha, e falta um dos dois desvios",
             "es": "Falta una línea, y falta una de las dos ramas"
           }
         },
@@ -1116,7 +1116,7 @@
           "id": "d",
           "text": {
             "en": "One line is missing, and no branch is missing",
-            "pt-BR": "Falta uma linha, e não falta nenhum dos dois ramos",
+            "pt-BR": "Falta uma linha, e não falta nenhum dos dois desvios",
             "es": "Falta una línea, y no falta ninguna de las dos ramas"
           }
         }
@@ -1144,7 +1144,7 @@
       "type": "choice",
       "prompt": {
         "en": "This suite has full line and branch coverage of `decide_order`. Which planted defect survives it?",
-        "pt-BR": "Esta suíte tem cobertura total de linhas e ramos de `decide_order`. Qual defeito plantado sobrevive a ela?",
+        "pt-BR": "Esta suíte tem cobertura total de linhas e desvios de `decide_order`. Qual defeito plantado sobrevive a ela?",
         "es": "Esta suite tiene cobertura total de líneas y ramas de `decide_order`. ¿Qué defecto plantado sobrevive a ella?"
       },
       "code": "CABLE = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\n\n\n@pytest.mark.parametrize((\"amount\", \"paid\", \"backorder_allowed\", \"expected\"), [\n    (10, True, False, \"ship\"),\n    (10, False, False, \"hold\"),\n    (11, True, True, \"backorder\"),\n    (11, False, False, \"reject\"),\n])\ndef test_decide_order(amount, paid, backorder_allowed, expected):\n    assert decide_order(CABLE, amount, paid=paid,\n                        backorder_allowed=backorder_allowed) == expected\n\n\n# The code under test, at the end of decide_order:\n#     if amount <= product.quantity:\n#         return \"ship\" if paid else \"hold\"\n#     return \"backorder\" if backorder_allowed else \"reject\"",

@@ -4,7 +4,7 @@
 
 ## Questão 1
 
-**Resposta:** b) Não falta nenhuma linha, e falta um dos dois ramos
+**Resposta:** b) Não falta nenhuma linha, e falta um dos dois desvios
 
 A condição é verdadeira, então todas as linhas são executadas, e a cobertura de linhas fica satisfeita. O `if` tem uma segunda saída, em que o código pula o bloco, e ninguém a experimentou. Sem `--cov-branch`, o relatório mostraria 100% e esconderia isso.
 

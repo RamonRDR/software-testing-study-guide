@@ -69,4 +69,4 @@ Conferido localmente em 24/12/2026 com Python 3.12.3 e 3.12.13 no Linux:
 - O código dos quizzes foi executado, e cada saída concorda com a resposta publicada.
 - Os projetos, desafios e avaliações foram escritos separadamente e depois lidos em conjunto em inglês. As traduções foram lidas por amostra.
 
-O que as conferências não provam: a qualidade de uma resposta a uma pergunta ou entrevista, que depende da rubrica e da pessoa, e o tempo de cada projeto, que é uma estimativa. A CI não executa as extensões dos projetos. Este registro não verifica: o Windows e o Codex Review, que ficam no PR.
+O que as conferências não provam: a qualidade de uma resposta a uma pergunta ou entrevista, que depende da rubrica e da pessoa, e o tempo de cada projeto, que é uma estimativa. O CI não executa as extensões dos projetos. Este registro não verifica: o Windows e o Codex Review, que ficam no PR.

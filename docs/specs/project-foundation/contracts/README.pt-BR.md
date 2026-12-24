@@ -67,10 +67,10 @@ Duas opções do verificador servem aos projetos:
 
 ## Avaliações
 
-Os arquivos JSON em [assessments](../../../../assessments/quizzes.json) são a fonte dos 36 quizzes, 12 desafios, 24 perguntas e 3 simulados de entrevista. O [script](../../../../scripts/assessments.py) confere quantidades, níveis, IDs, idiomas e links de aulas, e escreve as páginas em `quizzes`, `challenges` e `interviews`. A CI falha quando uma página difere dos dados.
+Os arquivos JSON em [assessments](../../../../assessments/quizzes.json) são a fonte dos 36 quizzes, 12 desafios, 24 perguntas e 3 simulados de entrevista. O [script](../../../../scripts/assessments.py) confere quantidades, níveis, IDs, idiomas e links de aulas, e escreve as páginas em `quizzes`, `challenges` e `interviews`. O CI falha quando uma página difere dos dados.
 
 - IDs como `quiz-junior-01` nunca mudam. A senioridade, a dificuldade e as aulas são campos separados.
-- Um quiz tem uma escolha por letra, um valor verdadeiro ou falso, ou uma linha de texto exato. Um quiz com código também tem uma conferência: a CI a executa e compara a saída.
+- Um quiz tem uma escolha por letra, um valor verdadeiro ou falso, ou uma linha de texto exato. Um quiz com código também tem uma conferência: o CI a executa e compara a saída.
 - As respostas ficam sempre em uma página separada, com link no enunciado: a resposta com o motivo, a solução com a explicação ou a resposta-modelo com a rubrica.
 
 ## Learning Hub

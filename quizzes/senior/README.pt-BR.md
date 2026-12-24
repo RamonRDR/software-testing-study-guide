@@ -10,7 +10,7 @@
 
 `quiz-senior-01` · Dificuldade: fácil
 
-Este é o único teste de `sign`. O que um relatório com cobertura de linhas e de ramos diz sobre a função?
+Este é o único teste de `sign`. O que um relatório com cobertura de linhas e de desvios diz sobre a função?
 
 ```python
 from stockroom.rules import Product
@@ -29,16 +29,16 @@ def test_a_product_on_sale_has_a_sign():
     assert sign(CABLE, on_sale=True) == "SALE USB cable"
 ```
 
-- a) Não falta nenhuma linha, e não falta nenhum dos dois ramos
-- b) Não falta nenhuma linha, e falta um dos dois ramos
-- c) Falta uma linha, e falta um dos dois ramos
-- d) Falta uma linha, e não falta nenhum dos dois ramos
+- a) Não falta nenhuma linha, e não falta nenhum dos dois desvios
+- b) Não falta nenhuma linha, e falta um dos dois desvios
+- c) Falta uma linha, e falta um dos dois desvios
+- d) Falta uma linha, e não falta nenhum dos dois desvios
 
 ## Questão 2
 
 `quiz-senior-02` · Dificuldade: difícil
 
-Esta suíte tem cobertura total de linhas e ramos de `decide_order`. Qual defeito plantado sobrevive a ela?
+Esta suíte tem cobertura total de linhas e desvios de `decide_order`. Qual defeito plantado sobrevive a ela?
 
 ```python
 CABLE = Product("CAB-001", "USB cable", quantity=10, reorder_point=4)

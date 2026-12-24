@@ -74,8 +74,8 @@ Um item marcado tem evidência no repositório ou no PR; os outros dependem do G
 - [x] AC-06.02 · Cada projeto tem requisitos, rubrica e uma solução separada com o resultado esperado e os motivos das decisões
 - [x] AC-06.03 · M11 publicado com 36 quizzes (12/12/12), 12 desafios (4/4/4), 24 perguntas técnicas (8/8/8) e 3 simulados de entrevista (30, 45 e 60 minutos)
 - [x] AC-06.04 · Cada quiz, desafio, pergunta e etapa tem sua resposta em uma página separada, com link no enunciado, em três idiomas
-- [x] AC-06.05 · As páginas do M11 vêm de uma única fonte, e a CI recusa uma página diferente dela
-- [x] AC-06.06 · O código dos quizzes é executado na CI, e a saída dá a resposta publicada
+- [x] AC-06.05 · As páginas do M11 vêm de uma única fonte, e o CI recusa uma página diferente dela
+- [x] AC-06.06 · O código dos quizzes é executado no CI, e a saída dá a resposta publicada
 - [x] AC-06.07 · Cada solução encontra os defeitos do seu exercício, e cada start é acusado como incompleto
 - [x] AC-06.08 · A suíte do próprio projeto encontra todos os defeitos plantados, passa em duas ordens e tem cobertura total de desvios
 - [x] AC-06.09 · Os projetos, quizzes, desafios, perguntas e simulados em inglês foram lidos em conjunto, e as traduções por amostra

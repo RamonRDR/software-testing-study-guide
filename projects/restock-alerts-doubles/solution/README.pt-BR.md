@@ -183,7 +183,7 @@ This does not prove that the suite is complete.
 | `send_mail`, em `daily_alert` | Um patch com `autospec` | Ela alcançaria a rede, e os parâmetros dela precisam ser respeitados |
 | Data | Um mock com um dia fixo | O resultado mudaria todo dia |
 
-**Os produtos foram escolhidos para separar os defeitos.** Há três produtos, e dois estão em falta. Com um só produto em falta, uma mensagem para cada produto e um registro só do primeiro pareceriam certos. O cabo, que não está em falta, mostra uma contagem errada.
+**Os produtos foram escolhidos para separar os defeitos.** Há três produtos, e dois estão com estoque baixo. Com um só, uma mensagem para cada produto e um registro só do primeiro pareceriam certos. O cabo, que não está com estoque baixo, mostra uma contagem errada.
 
 **A segunda chamada é onde a memória aparece.** A suíte nunca pergunta se `record` foi chamado. Ela chama `notify` de novo e olha o que o comprador recebe. Isso encontra um alerta que não foi registrado, um registrado só em parte e um registrado antes de uma falha, sempre com a mesma pergunta.
 
