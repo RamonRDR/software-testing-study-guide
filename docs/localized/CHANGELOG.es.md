@@ -4,6 +4,7 @@
 
 ## Sin publicar
 
+- Sprint 8: la identidad visual V1, con un insecto rojo como marca, el README con banner, badges y una tabla de los módulos, y una página con el currículo completo. Cada ejecución de los quizzes ahora lee solo su propia carpeta, lo que elimina un fallo intermitente en Windows.
 - Sprint 7: revisión final de todas las páginas, con correcciones en los tres idiomas, y el contrato de integración: la página de entrega, un lock con el hash de cada archivo y un consumidor de referencia que rechaza todo lo que no se aprobó.
 - Sprint 6: módulo M09 con ocho proyectos, cada uno con rúbrica y solución separada, y módulo M11 con 36 quizzes, 12 desafíos, 24 preguntas técnicas y tres simulacros de entrevista, todos con respuestas en páginas separadas. El verificador también comprueba código cambiado por la persona y suites que dependen del orden de los conjuntos. La suite del proyecto tiene seis pruebas más.
 - Sprint 5: módulos M07 (cobertura y calidad de la suite) y M08 (TDD, mantenimiento y estrategia) con 14 lecciones y sus respuestas, la referencia M10 con 100 entradas, y Stockroom 0.4.0 con pedidos en cajas enteras y las etiquetas de un sistema antiguo. La lista de lecciones del README ya no repite M01 a M03.

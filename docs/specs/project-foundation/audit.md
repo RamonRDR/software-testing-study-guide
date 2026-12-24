@@ -81,3 +81,13 @@ Checked locally on 2026-12-24 with Python 3.12.3 and 3.12.13 on Linux:
 - The reference consumer accepted the frozen files of this version and refused each invalid case. The file with planted code was read and never executed.
 
 What the checks do not prove: that a site shows the content correctly, because no site uses it yet, or that the translations have no remaining mistakes. Not verified by this record: Windows and Codex Review, which belong to the PR.
+
+## Sprint 8
+
+Checked locally on 2026-12-24 with Python 3.12.3 on Linux:
+
+- The red has a contrast of 4.04:1 with the navy background and 4.29:1 with the light one, so it is used in shapes, not in small text. At 24 pixels, the book and the code symbol lose detail.
+- The README was seen in a simulation of GitHub, on desktop and mobile widths, light and dark.
+- After the merge of Sprint 7, one Windows test failed on main, and another one failed in the only repeated run, so main stays red until this PR. The cause: on Windows, pytest also reads the folders beside the one of the test, and another test deleted one of them at that moment. The failure was reproduced on Linux with the Windows branch of pytest, and disappears with `--confcutdir`. The quizzes now use it. The numbers in the README come from the last run in which main was green, after Sprint 6.
+
+Not verified by this record: how each site shows the preview image, which the maintainer uploads in the settings of GitHub, and Windows and Codex Review, which belong to the PR.

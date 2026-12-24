@@ -81,3 +81,13 @@ Verificado localmente el 24/12/2026 con Python 3.12.3 y 3.12.13 en Linux:
 - El consumidor de referencia aceptó los archivos congelados de esta versión y rechazó cada caso inválido. El archivo con código plantado se leyó y nunca se ejecutó.
 
 Lo que las comprobaciones no demuestran: que un sitio muestre el contenido correctamente, porque ninguno lo usa todavía, ni que las traducciones no tengan ningún error más. Este registro no verifica: Windows ni Codex Review, que quedan en el PR.
+
+## Sprint 8
+
+Verificado localmente el 24/12/2026 con Python 3.12.3 en Linux:
+
+- El rojo tiene un contraste de 4,04:1 con el fondo azul marino y de 4,29:1 con el claro, así que se usa en formas, no en texto pequeño. A 24 píxeles, el libro y el símbolo de código pierden detalle.
+- El README se vio en una simulación de GitHub, en anchos de escritorio y móvil, claro y oscuro.
+- Después del merge del Sprint 7, una prueba de Windows falló en main, y otra falló en la única repetición, así que main queda en rojo hasta este PR. La causa: en Windows, pytest también lee las carpetas vecinas a la de la prueba, y otra prueba borró una de ellas en ese momento. El fallo se reprodujo en Linux con la parte de pytest para Windows y desaparece con `--confcutdir`. Los quizzes ahora usan esa opción. Los números del README vienen de la última ejecución en la que main estaba en verde, después del Sprint 6.
+
+Este registro no verifica: cómo muestra cada sitio la imagen de vista previa, que el mantenedor sube en la configuración de GitHub, ni Windows ni Codex Review, que quedan en el PR.
