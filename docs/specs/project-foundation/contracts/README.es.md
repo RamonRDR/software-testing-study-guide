@@ -15,11 +15,16 @@ El [manifiesto](../../../../curriculum/manifest.json) es el inventario planifica
 
 ## Referencia
 
-Doce categorías, con 100 registros en total. Los campos de cada registro se definen en el Sprint 5.
+Doce categorías con 100 entradas en total. El [validador](../../../../scripts/reference.py) comprueba cada página publicada:
+
+- Las entradas tienen los mismos cuatro campos, en este orden: finalidad, firma, ejemplo y lección.
+- El título de una entrada es el nombre que se consulta. El código de un título es el mismo en los tres idiomas.
+- Todo ejemplo es un fragmento de un archivo de la carpeta `stockroom`, o un comando con su salida real. Las últimas secciones ejecutan los ejemplos y llevan a la guía.
+- La lección es una lección publicada de esta guía, en el mismo idioma.
 
 ## Stockroom
 
-[Stockroom](../../../../stockroom/stockroom/rules.py) 0.3.0 tiene estos módulos:
+[Stockroom](../../../../stockroom/stockroom/rules.py) 0.4.0 tiene estos módulos:
 
 - `rules`: `Product`, `receive`, `remove` y `needs_restock`. Devuelven un producto nuevo y nunca cambian el original.
 - `stock`: `Stock` guarda varios productos y cambia en el propio objeto. `remove_all` retira unidades de todos los productos pedidos o de ninguno.
@@ -33,6 +38,8 @@ Doce categorías, con 100 registros en total. Los campos de cada registro se def
 - `references`: `new_reference` depende de la fecha y del azar, y los dos se pueden pasar como parámetro.
 - `cli`: `main` devuelve 0, o 1 cuando el inventario rechaza el comando. `argparse` termina con 2 cuando el uso es incorrecto.
 - `api`: `create_app` responde 404 para un SKU desconocido, 409 si no hay existencias suficientes y 422 para datos inválidos. Es el único módulo que necesita FastAPI.
+- `purchasing`: `boxes_to_order` devuelve las cajas enteras que llevan un producto hasta la cantidad deseada.
+- `labels`: `label` conserva los casos raros de un sistema antiguo. Sus pruebas los registran.
 
 Los tipos inválidos generan `TypeError`, los valores inválidos generan `ValueError`, retirar más que las existencias genera `InsufficientStock`, y un SKU que no está en el inventario genera `UnknownProduct`. Los próximos sprints amplían este contrato por versión.
 

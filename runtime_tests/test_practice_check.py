@@ -2,8 +2,12 @@
 import contextlib
 import importlib.util
 import io
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +27,18 @@ def run(*arguments):
     with contextlib.redirect_stdout(output):
         code = checker.main(list(arguments))
     return code, output.getvalue()
+
+
+def run_exercises(*options):
+    """Run the checker once per exercise, as a learner does, a few at a time."""
+    def one(exercise):
+        process = subprocess.run(
+            [sys.executable, "practice/check.py", exercise, *options], cwd=PROJECT,
+            env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1"},
+            capture_output=True, text=True, encoding="utf-8")
+        return process.returncode, process.stdout + process.stderr
+    with ThreadPoolExecutor(checker.WORKERS) as pool:
+        return dict(zip(CATALOG["exercises"], pool.map(one, CATALOG["exercises"])))
 
 
 class PracticeCheckTests(unittest.TestCase):
@@ -45,24 +61,35 @@ class PracticeCheckTests(unittest.TestCase):
                 compile(broken, name, "exec")
 
     def test_solutions_catch_every_defect(self):
-        for exercise, details in CATALOG["exercises"].items():
-            names = details["defects"]
+        for exercise, (code, output) in run_exercises("--solution").items():
+            names = CATALOG["exercises"][exercise]["defects"]
             with self.subTest(exercise=exercise):
-                code, output = run(exercise, "--solution")
                 self.assertEqual(code, 0, output)
                 self.assertIn(f"caught: {len(names)} of {len(names)}", output)
 
     def test_starts_are_incomplete_as_documented(self):
         """Each exercise records what its start folder does before the learner changes it."""
-        for exercise, details in CATALOG["exercises"].items():
+        for exercise, (code, output) in run_exercises().items():
             with self.subTest(exercise=exercise):
-                code, output = run(exercise)
                 self.assertEqual(code, 1, output)
-                self.assertIn(details["start"], output)
+                self.assertIn(CATALOG["exercises"][exercise]["start"], output)
 
     def test_project_suite_catches_every_defect(self):
-        code, output = run("tests")
-        self.assertEqual(code, 0, output)
+        """Try the tests of the changed file first, and the whole suite only if they miss it."""
+        def caught_by_its_file(defect):
+            suite = PROJECT / "tests" / ("test_" + Path(checker.target(defect)).name)
+            if not suite.exists():
+                return False
+            process, outcomes = checker.run_suite(PROJECT, suite, defect)
+            return process.returncode == 1 and "failed" in outcomes
+
+        defects = CATALOG["defects"]
+        with ThreadPoolExecutor(checker.WORKERS) as pool:
+            caught = dict(zip(defects, pool.map(caught_by_its_file, defects.values())))
+        left = [name for name, found in caught.items() if not found]
+        self.assertLess(len(left), len(defects))
+        _, found = checker.check(PROJECT / "tests", left)
+        self.assertEqual([name for name in left if not found[name]], [])
 
     def test_one_file_of_the_project_suite(self):
         code, output = run("tests/test_orders.py")

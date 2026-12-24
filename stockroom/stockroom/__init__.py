@@ -1,3 +1,3 @@
 """Stockroom: a small fictional inventory used by the lessons."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"

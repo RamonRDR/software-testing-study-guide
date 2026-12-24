@@ -6,6 +6,7 @@ import sys
 import posixpath
 
 from scripts.lesson_code import lesson_code_errors
+from scripts.reference import reference_errors
 from scripts.validate import ROOT, tracked_regular_files
 
 MANIFEST = "curriculum/manifest.json"
@@ -401,7 +402,7 @@ def validate_repository(root=ROOT):
         contents = {name: path.read_bytes().decode("utf-8") for name, path in paths.items()
                     if name.endswith((".md", ".py", ".toml", ".json"))}
         errors = validate_manifest(manifest, schema, paths, contents)
-        return errors or lesson_code_errors(manifest, contents)
+        return errors or lesson_code_errors(manifest, contents) + reference_errors(manifest, contents)
     except (ValueError, OSError, KeyError, TypeError, IndexError, re.error) as exc:
         return ["curriculum contract error: " + str(exc)]
 

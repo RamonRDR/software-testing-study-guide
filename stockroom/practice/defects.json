@@ -185,6 +185,48 @@
       "description": "the API passes zero units on to the stock",
       "old": "Field(ge=1, strict=True)",
       "new": "Field(ge=0, strict=True)"
+    },
+    "boxes-round-down": {
+      "file": "stockroom/purchasing.py",
+      "description": "the order leaves out the last box when it is not full",
+      "old": "(missing + box - 1) // box",
+      "new": "missing // box"
+    },
+    "boxes-one-too-many": {
+      "file": "stockroom/purchasing.py",
+      "description": "an exact number of boxes gets one more box",
+      "old": "(missing + box - 1) // box",
+      "new": "missing // box + 1"
+    },
+    "boxes-ignore-reorder-point": {
+      "file": "stockroom/purchasing.py",
+      "description": "a product above its reorder point is ordered too",
+      "old": "if not needs_restock(product):",
+      "new": "if product.quantity >= target:"
+    },
+    "boxes-forget-stock": {
+      "file": "stockroom/purchasing.py",
+      "description": "the units already in stock are ignored",
+      "old": "target - product.quantity",
+      "new": "target"
+    },
+    "label-cuts-one-more": {
+      "file": "stockroom/labels.py",
+      "description": "a name with exactly the full width is cut",
+      "old": "if len(s) > w:",
+      "new": "if len(s) >= w:"
+    },
+    "label-marks-box": {
+      "file": "stockroom/labels.py",
+      "description": "the box label loses its units when the stock is low",
+      "old": "if f == 1:",
+      "new": "if f == 1 and p.quantity > p.reorder_point:"
+    },
+    "label-zero-is-low": {
+      "file": "stockroom/labels.py",
+      "description": "a product without units is marked as low, not as out",
+      "old": "if p.quantity == 0:",
+      "new": "if p.quantity < 0:"
     }
   }
 }
