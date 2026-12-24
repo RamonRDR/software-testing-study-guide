@@ -65,7 +65,7 @@ $ python -m pytest -q --tb=no practice/m01/selecting-tests/example
 ..F.                                                                     [100%]
 =========================== short test summary info ============================
 FAILED practice/m01/selecting-tests/example/test_remove.py::test_takes_units
-1 failed, 3 passed in 0.02s
+1 failed, 3 passed in 0.01s
 ```
 
 Por node ID, se ejecuta una prueba:
@@ -73,7 +73,7 @@ Por node ID, se ejecuta una prueba:
 ```text
 $ python -m pytest -q practice/m01/selecting-tests/example/test_receive.py::test_receive_adds_units
 .                                                                        [100%]
-1 passed in 0.02s
+1 passed in 0.01s
 ```
 
 Con `-k remove`, se eligen las dos pruebas de `test_remove.py`. Sus nombres no contienen "remove", pero el nombre del archivo sí:
@@ -118,7 +118,7 @@ Usa la suite del propio proyecto, que se ejecuta cuando no das una ruta. Escribe
 
 1. Ejecutar solo la prueba `test_remove_can_empty_the_stock`, que está en `tests/test_rules.py`.
 2. Listar, sin ejecutar, las pruebas de `tests/test_stock.py` que tienen "remove" en el nombre, pero no "all".
-3. Listar todas las pruebas sobre reposición ("restock"), en todos los archivos.
+3. Listar todas las pruebas sobre reposición ("restock") de `tests/test_rules.py` y `tests/test_stock.py`, con un solo comando.
 
 Después ejecuta `python -m pytest -q --collect-only -k stock`. La lista incluye `test_unknown_product`, que no tiene "stock" en su nombre. ¿Por qué? Los nombres con corchetes son una prueba que se ejecuta con varios valores, que el módulo M02 explica. Compara con la [respuesta](../answers/README.es.md#elegir-qué-pruebas-ejecutar).
 

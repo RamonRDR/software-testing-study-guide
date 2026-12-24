@@ -65,7 +65,7 @@ $ python -m pytest -q --tb=no practice/m01/selecting-tests/example
 ..F.                                                                     [100%]
 =========================== short test summary info ============================
 FAILED practice/m01/selecting-tests/example/test_remove.py::test_takes_units
-1 failed, 3 passed in 0.02s
+1 failed, 3 passed in 0.01s
 ```
 
 Pelo node ID, um teste é executado:
@@ -73,7 +73,7 @@ Pelo node ID, um teste é executado:
 ```text
 $ python -m pytest -q practice/m01/selecting-tests/example/test_receive.py::test_receive_adds_units
 .                                                                        [100%]
-1 passed in 0.02s
+1 passed in 0.01s
 ```
 
 Com `-k remove`, os dois testes de `test_remove.py` são escolhidos. Os nomes deles não contêm "remove", mas o nome do arquivo contém:
@@ -118,7 +118,7 @@ Use a suíte do próprio projeto, que é executada quando você não dá um cami
 
 1. Executar só o teste `test_remove_can_empty_the_stock`, que está em `tests/test_rules.py`.
 2. Listar, sem executar, os testes de `tests/test_stock.py` que têm "remove" no nome, mas não "all".
-3. Listar todos os testes sobre reposição ("restock"), em todos os arquivos.
+3. Listar todos os testes sobre reposição ("restock") de `tests/test_rules.py` e `tests/test_stock.py`, com um só comando.
 
 Depois execute `python -m pytest -q --collect-only -k stock`. A lista inclui `test_unknown_product`, que não tem "stock" no nome. Por quê? Os nomes com colchetes são um teste executado com vários valores, que o módulo M02 explica. Compare com a [resposta](../answers/README.pt-BR.md#escolher-quais-testes-executar).
 

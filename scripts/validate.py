@@ -51,9 +51,9 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "schemas/curriculum-manifest.schema.json")
 # Dependency policy (ADR-0003): exact pins, and every locked package carries hashes.
 PIN = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*)==([0-9][A-Za-z0-9.+!-]*)$")
-# The only marker accepted is the Windows one that pytest needs for colorama.
+# Only two platform markers are accepted: Windows and the browser build of Python.
 LOCK_ENTRY = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*)==([0-9][A-Za-z0-9.+!-]*)"
-                        r"(?: ; sys_platform == 'win32')? \\$")
+                        r"(?: ; sys_platform (?:== 'win32'|[!=]= 'emscripten'))? \\$")
 HASH = re.compile(r"^    --hash=sha256:[0-9a-f]{64}( \\)?$")
 
 
