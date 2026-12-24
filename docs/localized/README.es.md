@@ -6,7 +6,7 @@
 
 Una guía gratuita e independiente de pruebas de software con Python y pytest, en inglés, portugués y español. Aprendes a diseñar casos, escribir y depurar pruebas, aislar archivos y bases de datos, usar dobles de prueba con cuidado y demostrar que tu suite encuentra defectos. La práctica usa Stockroom, un inventario ficticio pequeño que se ejecuta en tu propia máquina.
 
-**Estado:** en desarrollo. Los módulos M00 a M06 están publicados, y los módulos M07 a M11 están planificados.
+**Estado:** en desarrollo. Los módulos M00 a M08 y M10 están publicados. M09 (proyectos) y M11 (entrevistas) están planificados.
 
 ## Empieza aquí
 
@@ -85,38 +85,40 @@ Una guía gratuita e independiente de pruebas de software con Python y pytest, e
 6. [Pruebas de regresión](../../modules/m06/regression-tests/README.es.md)
 7. [Encontrar el commit con git bisect](../../modules/m06/bisecting-history/README.es.md)
 
-**M01 · Fundamentos de pytest** ([Respuestas](../../modules/m01/answers/README.es.md))
+**M07 · Cobertura y calidad de la suite** ([Respuestas](../../modules/m07/answers/README.es.md))
 
-1. [assert y su informe de fallo](../../modules/m01/assert-and-introspection/README.es.md)
-2. [Preparar, actuar, verificar](../../modules/m01/arrange-act-assert/README.es.md)
-3. [Nombres que explican el comportamiento](../../modules/m01/test-names/README.es.md)
-4. [Elegir qué pruebas ejecutar](../../modules/m01/selecting-tests/README.es.md)
-5. [Probar excepciones](../../modules/m01/testing-exceptions/README.es.md)
-6. [Comparar números y colecciones](../../modules/m01/comparing-values/README.es.md)
-7. [Marcadores, skip y xfail](../../modules/m01/markers-skip-xfail/README.es.md)
-8. [Leer informes y códigos de salida](../../modules/m01/reading-reports/README.es.md)
+1. [Cobertura de líneas y ramas](../../modules/m07/line-and-branch-coverage/README.es.md)
+2. [Lo que la cobertura no demuestra](../../modules/m07/what-coverage-misses/README.es.md)
+3. [Evaluar la suite con defectos plantados](../../modules/m07/planted-defects/README.es.md)
+4. [Pruebas inestables](../../modules/m07/flaky-tests/README.es.md)
+5. [Pruebas que dependen del orden](../../modules/m07/order-dependence/README.es.md)
+6. [Suites lentas](../../modules/m07/slow-suites/README.es.md)
+7. [Evaluar la salud de una suite](../../modules/m07/suite-health/README.es.md)
 
-**M02 · Diseño de casos y casos negativos** ([Respuestas](../../modules/m02/answers/README.es.md))
+**M08 · TDD, mantenimiento y estrategia** ([Respuestas](../../modules/m08/answers/README.es.md))
 
-1. [De la regla a los casos de prueba](../../modules/m02/from-rule-to-cases/README.es.md)
-2. [Particiones de equivalencia](../../modules/m02/equivalence-partitions/README.es.md)
-3. [Valores límite](../../modules/m02/boundary-values/README.es.md)
-4. [Pruebas parametrizadas](../../modules/m02/parametrization/README.es.md)
-5. [Tablas de decisión](../../modules/m02/decision-tables/README.es.md)
-6. [Entradas inválidas y casos negativos](../../modules/m02/negative-cases/README.es.md)
-7. [Estado después de un fallo](../../modules/m02/state-after-failure/README.es.md)
-8. [Invariantes y razonamiento por propiedades](../../modules/m02/invariants-and-properties/README.es.md)
+1. [El ciclo de TDD](../../modules/m08/tdd-cycle/README.es.md)
+2. [Refactorizar con pruebas](../../modules/m08/refactoring-with-tests/README.es.md)
+3. [Probar código heredado](../../modules/m08/legacy-code/README.es.md)
+4. [Una estrategia de pruebas por riesgo](../../modules/m08/risk-based-strategy/README.es.md)
+5. [Revisar pruebas](../../modules/m08/reviewing-tests/README.es.md)
+6. [La suite en CI](../../modules/m08/suite-in-ci/README.es.md)
+7. [Mantener y eliminar pruebas](../../modules/m08/test-maintenance/README.es.md)
 
-**M03 · Fixtures y datos de prueba** ([Respuestas](../../modules/m03/answers/README.es.md))
+**M10 · Referencia de pruebas**
 
-1. [Tu primera fixture](../../modules/m03/first-fixture/README.es.md)
-2. [Preparación y limpieza con yield](../../modules/m03/setup-and-cleanup/README.es.md)
-3. [Alcance de las fixtures](../../modules/m03/fixture-scope/README.es.md)
-4. [Compartir fixtures con conftest.py](../../modules/m03/conftest/README.es.md)
-5. [Archivos temporales con tmp_path](../../modules/m03/tmp-path/README.es.md)
-6. [Fábricas de datos](../../modules/m03/data-factories/README.es.md)
-7. [Fixtures parametrizadas](../../modules/m03/parametrized-fixtures/README.es.md)
-8. [Aislamiento y orden de las pruebas](../../modules/m03/isolation-and-order/README.es.md)
+1. [Opciones de línea de comandos](../../reference/command-line-options/README.es.md)
+2. [Opciones de configuración](../../reference/configuration-options/README.es.md)
+3. [Aserciones y excepciones](../../reference/assertions-and-exceptions/README.es.md)
+4. [Marcadores integrados](../../reference/built-in-markers/README.es.md)
+5. [Opciones de parametrización](../../reference/parametrization-options/README.es.md)
+6. [Opciones de fixtures](../../reference/fixture-options/README.es.md)
+7. [Fixtures integradas](../../reference/built-in-fixtures/README.es.md)
+8. [Objetos mock y verificaciones](../../reference/mock-objects-and-checks/README.es.md)
+9. [Herramientas de patch](../../reference/patching-tools/README.es.md)
+10. [Patrones de integración](../../reference/integration-patterns/README.es.md)
+11. [Herramientas de depuración](../../reference/debugging-tools/README.es.md)
+12. [Opciones de cobertura](../../reference/coverage-options/README.es.md)
 
 Cada lección termina con una actividad, y las respuestas están en un archivo separado para cada módulo. Antes de ejecutar los ejemplos, [prepara el entorno](../../modules/m00/python-environment/README.es.md).
 

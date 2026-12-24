@@ -4,6 +4,7 @@
 
 ## Sin publicar
 
+- Sprint 5: módulos M07 (cobertura y calidad de la suite) y M08 (TDD, mantenimiento y estrategia) con 14 lecciones y sus respuestas, la referencia M10 con 100 entradas, y Stockroom 0.4.0 con pedidos en cajas enteras y las etiquetas de un sistema antiguo. La lista de lecciones del README ya no repite M01 a M03.
 - Sprint 4: módulos M04 (dobles de prueba), M05 (pruebas de integración) y M06 (depuración y regresión) con 23 lecciones y sus respuestas, y Stockroom 0.3.0 con importación de CSV, SQLite, alertas, línea de comandos y una API pequeña. El lock incorpora FastAPI y su cliente de prueba.
 - Sprint 3: módulos M01 (fundamentos de pytest), M02 (diseño de casos) y M03 (fixtures) con 24 lecciones y sus respuestas, y Stockroom 0.2.0 con un inventario de varios productos, pedidos, una previsión y archivos JSON.
 - Sprint 2: módulo M00 con siete lecciones y sus respuestas, el verificador de defectos plantados de los ejercicios y comprobaciones automáticas que comparan el código, los comandos y las salidas mostrados en las lecciones con los archivos y resultados reales.

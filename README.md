@@ -6,7 +6,7 @@
 
 A free, independent guide to software testing with Python and pytest, in English, Portuguese and Spanish. You learn to design cases, write and debug tests, isolate files and databases, use test doubles with care, and prove that your suite finds defects. Practice uses Stockroom, a small fictional inventory that runs on your own machine.
 
-**Status:** in development. Modules M00 to M06 are published, and M07 to M11 are planned.
+**Status:** in development. Modules M00 to M08 and M10 are published. M09 (projects) and M11 (interviews) are planned.
 
 ## Start here
 
@@ -85,38 +85,40 @@ A free, independent guide to software testing with Python and pytest, in English
 6. [Regression Tests](modules/m06/regression-tests/README.md)
 7. [Finding the Commit with git bisect](modules/m06/bisecting-history/README.md)
 
-**M01 · pytest Fundamentals** ([Answers](modules/m01/answers/README.md))
+**M07 · Coverage & Suite Quality** ([Answers](modules/m07/answers/README.md))
 
-1. [assert and Its Failure Report](modules/m01/assert-and-introspection/README.md)
-2. [Arrange, Act, Assert](modules/m01/arrange-act-assert/README.md)
-3. [Names That Explain Behavior](modules/m01/test-names/README.md)
-4. [Selecting Which Tests to Run](modules/m01/selecting-tests/README.md)
-5. [Testing Exceptions](modules/m01/testing-exceptions/README.md)
-6. [Comparing Numbers and Collections](modules/m01/comparing-values/README.md)
-7. [Markers, skip and xfail](modules/m01/markers-skip-xfail/README.md)
-8. [Reading Reports and Exit Codes](modules/m01/reading-reports/README.md)
+1. [Line and Branch Coverage](modules/m07/line-and-branch-coverage/README.md)
+2. [What Coverage Does Not Prove](modules/m07/what-coverage-misses/README.md)
+3. [Checking a Suite with Planted Defects](modules/m07/planted-defects/README.md)
+4. [Flaky Tests](modules/m07/flaky-tests/README.md)
+5. [Order-Dependent Tests](modules/m07/order-dependence/README.md)
+6. [Slow Suites](modules/m07/slow-suites/README.md)
+7. [Judging the Health of a Suite](modules/m07/suite-health/README.md)
 
-**M02 · Test Case Design & Negative Cases** ([Answers](modules/m02/answers/README.md))
+**M08 · TDD, Maintenance & Strategy** ([Answers](modules/m08/answers/README.md))
 
-1. [From a Rule to Test Cases](modules/m02/from-rule-to-cases/README.md)
-2. [Equivalence Partitions](modules/m02/equivalence-partitions/README.md)
-3. [Boundary Values](modules/m02/boundary-values/README.md)
-4. [Parametrized Tests](modules/m02/parametrization/README.md)
-5. [Decision Tables](modules/m02/decision-tables/README.md)
-6. [Invalid Input and Negative Cases](modules/m02/negative-cases/README.md)
-7. [State After a Failure](modules/m02/state-after-failure/README.md)
-8. [Invariants and Property Thinking](modules/m02/invariants-and-properties/README.md)
+1. [The TDD Cycle](modules/m08/tdd-cycle/README.md)
+2. [Refactoring with Tests](modules/m08/refactoring-with-tests/README.md)
+3. [Testing Legacy Code](modules/m08/legacy-code/README.md)
+4. [A Risk-Based Test Strategy](modules/m08/risk-based-strategy/README.md)
+5. [Reviewing Tests](modules/m08/reviewing-tests/README.md)
+6. [The Suite in CI](modules/m08/suite-in-ci/README.md)
+7. [Maintaining and Removing Tests](modules/m08/test-maintenance/README.md)
 
-**M03 · Fixtures & Test Data** ([Answers](modules/m03/answers/README.md))
+**M10 · Testing Reference**
 
-1. [Your First Fixture](modules/m03/first-fixture/README.md)
-2. [Setup and Cleanup with yield](modules/m03/setup-and-cleanup/README.md)
-3. [Fixture Scope](modules/m03/fixture-scope/README.md)
-4. [Sharing Fixtures with conftest.py](modules/m03/conftest/README.md)
-5. [Temporary Files with tmp_path](modules/m03/tmp-path/README.md)
-6. [Data Factories](modules/m03/data-factories/README.md)
-7. [Parametrized Fixtures](modules/m03/parametrized-fixtures/README.md)
-8. [Isolation and Test Order](modules/m03/isolation-and-order/README.md)
+1. [Command-Line Options](reference/command-line-options/README.md)
+2. [Configuration Options](reference/configuration-options/README.md)
+3. [Assertions and Exceptions](reference/assertions-and-exceptions/README.md)
+4. [Built-in Markers](reference/built-in-markers/README.md)
+5. [Parametrization Options](reference/parametrization-options/README.md)
+6. [Fixture Options](reference/fixture-options/README.md)
+7. [Built-in Fixtures](reference/built-in-fixtures/README.md)
+8. [Mock Objects and Checks](reference/mock-objects-and-checks/README.md)
+9. [Patching Tools](reference/patching-tools/README.md)
+10. [Integration Patterns](reference/integration-patterns/README.md)
+11. [Debugging Tools](reference/debugging-tools/README.md)
+12. [Coverage Options](reference/coverage-options/README.md)
 
 Each lesson ends with an activity, and the answers are in a separate file for each module. Before you run the examples, [prepare the environment](modules/m00/python-environment/README.md).
 

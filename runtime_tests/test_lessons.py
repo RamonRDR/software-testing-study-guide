@@ -58,10 +58,14 @@ class LessonTests(unittest.TestCase):
             project = Path(folder) / "stockroom"
             shutil.copytree(ROOT / "stockroom", project,
                             ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
+            # pytest cleans old folders in this place: sharing it would mix the documents.
+            root = Path(folder) / "temp"
+            root.mkdir()
+            environment = {**self.environment, "PYTEST_DEBUG_TEMPROOT": str(root)}
             for command, output in consoles((ROOT / path).read_text(encoding="utf-8")):
                 result = subprocess.run(
                     [sys.executable, *shlex.split(command)[1:]], cwd=project,
-                    env=self.environment, capture_output=True, text=True,
+                    env=environment, capture_output=True, text=True,
                     encoding="utf-8", timeout=120)
                 found.append((path, command, output, result.stdout + result.stderr))
         return found
