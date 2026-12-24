@@ -17,7 +17,7 @@ from scripts.validate_curriculum import MANIFEST, parse_json
 ROOT = Path(__file__).resolve().parents[1]
 TIME = re.compile(r"in \d+\.\d+s")
 # pytest draws its rules one column shorter on Windows.
-RULE = re.compile(r"([=_!])\1{2,}")
+RULE = re.compile(r"([=_!-])\1{2,}")
 # Newer 3.12 patch releases underline more expressions in a traceback.
 CARETS = re.compile(r"^ *\^+ *\n", re.MULTILINE)
 
