@@ -1,0 +1,80 @@
+{
+  "defects": {
+    "m07-import-accepts-other-columns": {
+      "file": "stockroom/importer.py",
+      "description": "a file with other columns is not refused",
+      "old": "if rows.fieldnames != COLUMNS:",
+      "new": "if False:"
+    },
+    "m07-import-ignores-missing-cells": {
+      "file": "stockroom/importer.py",
+      "description": "a row with a missing cell stops the import",
+      "old": "if None in row or None in row.values():",
+      "new": "if None in row:"
+    },
+    "m07-history-ignores-product": {
+      "file": "stockroom/database.py",
+      "description": "an alert counts for every product",
+      "old": "\"SELECT 1 FROM alerts WHERE sku = ? AND day = ?\",\n            (sku, day.isoformat())",
+      "new": "\"SELECT 1 FROM alerts WHERE day = ?\",\n            (day.isoformat(),)"
+    },
+    "m07-history-refuses-repeat": {
+      "file": "stockroom/database.py",
+      "description": "recording the same alert twice fails",
+      "old": "INSERT OR IGNORE INTO alerts",
+      "new": "INSERT INTO alerts"
+    }
+  },
+  "exercises": {
+    "m07/line-and-branch-coverage": {
+      "defects": [
+        "m07-import-accepts-other-columns",
+        "import-keeps-repeated-sku",
+        "m07-import-ignores-missing-cells"
+      ],
+      "start": "MISSED"
+    },
+    "m07/what-coverage-misses": {
+      "defects": [
+        "decision-ignores-payment",
+        "decision-ignores-backorder",
+        "decision-refuses-last-unit"
+      ],
+      "start": "MISSED"
+    },
+    "m07/planted-defects": {
+      "defects": [
+        "history-ignores-day",
+        "m07-history-ignores-product",
+        "m07-history-refuses-repeat"
+      ],
+      "start": "MISSED"
+    },
+    "m07/order-dependence": {
+      "defects": [
+        "restock-always",
+        "decision-refuses-last-unit",
+        "m02-backorder-needs-payment"
+      ],
+      "start": "some tests fail or are skipped in reverse order",
+      "anyOrder": true
+    },
+    "m07/slow-suites": {
+      "defects": [
+        "cli-errors-in-output",
+        "cli-always-succeeds",
+        "m05-process-loses-exit-code"
+      ],
+      "start": "skipped or expected-to-fail tests are not accepted here"
+    },
+    "m07/suite-health": {
+      "defects": [
+        "remove-ignores-amount",
+        "remove-all-changes-before-failing",
+        "restock-always"
+      ],
+      "start": "MISSED",
+      "anyOrder": true
+    }
+  }
+}
