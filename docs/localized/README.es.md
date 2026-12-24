@@ -68,9 +68,9 @@
 
 <p align="center"><strong>Pruebas y ejecución</strong></p>
 <p align="center">
-  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51566021722"><img alt="Repository tests 75 PASS" src="https://img.shields.io/badge/Repository%20tests-75%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51566021722"><img alt="Runtime tests 29 PASS" src="https://img.shields.io/badge/Runtime%20tests-29%20PASS-2E7D32" /></a>
-  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51566021722"><img alt="Stockroom suite 145 PASS" src="https://img.shields.io/badge/Stockroom%20suite-145%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51613281436"><img alt="Repository tests 99 PASS" src="https://img.shields.io/badge/Repository%20tests-99%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51613281436"><img alt="Runtime tests 30 PASS" src="https://img.shields.io/badge/Runtime%20tests-30%20PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51613281436"><img alt="Stockroom suite 145 PASS" src="https://img.shields.io/badge/Stockroom%20suite-145%20PASS-2E7D32" /></a>
 </p>
 
 <hr />
@@ -78,7 +78,7 @@
 <p align="center"><strong>Documentación e integridad del repositorio</strong></p>
 <p align="center">
   <a href="../curriculum.es.md"><img alt="Documentation EN · PT-BR · ES" src="https://img.shields.io/badge/Documentation-EN%20%C2%B7%20PT--BR%20%C2%B7%20ES-176B87" /></a>
-  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51566021722"><img alt="Curriculum PASS" src="https://img.shields.io/badge/Curriculum-PASS-2E7D32" /></a>
+  <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51613281436"><img alt="Curriculum PASS" src="https://img.shields.io/badge/Curriculum-PASS-2E7D32" /></a>
   <a href="../learning-hub/handoff.es.md"><img alt="Integration contract schema 1" src="https://img.shields.io/badge/Integration%20contract-schema%201-176B87" /></a>
 </p>
 
@@ -91,14 +91,14 @@
   <a href="../specs/project-foundation/specification.es.md"><img alt="SDD Specifications" src="https://img.shields.io/badge/SDD-Specifications-BE123C" /></a>
 </p>
 
-<sub>Registro verificado: <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51566021722">GitHub Actions run 51566021722</a>, main b6284cf, árbol 5571ff4b, 24/12/2026 UTC. Los números son de esa ejecución, no en vivo. Ubuntu y Windows ejecutan las mismas pruebas, y las tres suites son diferentes: no sumes los números.</sub>
+<sub>Registro verificado: <a href="https://github.com/RamonRDR/software-testing-study-guide/actions/runs/51613281436">GitHub Actions run 51613281436</a>, main 2ab0d2e, árbol 454cbf54, 24/12/2026 UTC. Los números son de esa ejecución, no en vivo. Ubuntu y Windows ejecutan las mismas pruebas, y las tres suites son diferentes: no sumes los números.</sub>
 <!-- technical-badges:end -->
 
 </div>
 
 Una guía gratuita e independiente de pruebas de software con Python y pytest, en inglés, portugués y español. Aprendes a diseñar casos, escribir y depurar pruebas, aislar archivos y bases de datos, usar dobles de prueba con cuidado y demostrar que tu suite encuentra defectos. La práctica usa Stockroom, un inventario ficticio pequeño que se ejecuta en tu propia máquina.
 
-**Estado:** todo el contenido está publicado, y la próxima etapa es la versión 1.0.0.
+Versión 1.0.0 · [Notas de la versión](../releases/v1.0.0.es.md)
 
 ## Cómo estudiar
 

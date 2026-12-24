@@ -91,3 +91,13 @@ Checked locally on 2026-12-24 with Python 3.12.3 on Linux:
 - After the merge of Sprint 7, one Windows test failed on main, and another one failed in the only repeated run, so main stays red until this PR. The cause: on Windows, pytest also reads the folders beside the one of the test, and another test deleted one of them at that moment. The failure was reproduced on Linux with the Windows branch of pytest, and disappears with `--confcutdir`. The quizzes now use it. The numbers in the README come from the last run in which main was green, after Sprint 6.
 
 Not verified by this record: how each site shows the preview image, which the maintainer uploads in the settings of GitHub, and Windows and Codex Review, which belong to the PR.
+
+## Sprint 9
+
+Checked on 2026-12-24:
+
+- The Windows failure did not return: Sprint 8 passed on Ubuntu and Windows in the PR and on main, and the README now uses the numbers of that run on main.
+- The description, the website, the MIT license and the 20 topics of the repository match the content and need no change.
+- This sprint changes only the presentation, the notes and their checks.
+
+This record is part of the version, so it was written before the tag. The tag, the release and the preview image are checked after the publication, outside this file.

@@ -91,3 +91,13 @@ Conferido localmente em 24/12/2026 com Python 3.12.3 no Linux:
 - Depois do merge do Sprint 7, um teste do Windows falhou na main, e outro falhou na única repetição, então a main fica vermelha até este PR. A causa: no Windows, o pytest também lê as pastas vizinhas à do teste, e outro teste apagou uma delas naquele momento. A falha foi reproduzida no Linux com o trecho do pytest para Windows e some com `--confcutdir`. Os quizzes agora usam essa opção. Os números do README vêm da última execução em que a main estava verde, depois do Sprint 6.
 
 Este registro não verifica: como cada site mostra a imagem de prévia, que o mantenedor envia nas configurações do GitHub, nem o Windows e o Codex Review, que ficam no PR.
+
+## Sprint 9
+
+Conferido em 24/12/2026:
+
+- A falha do Windows não voltou: o Sprint 8 passou no Ubuntu e no Windows no PR e na main, e o README agora usa os números dessa execução da main.
+- A descrição, o site, a licença MIT e os 20 tópicos do repositório correspondem ao conteúdo e não precisam mudar.
+- Este sprint muda só a apresentação, as notas e as verificações delas.
+
+Este registro faz parte da versão, então foi escrito antes da tag. A tag, a release e a imagem de prévia são conferidas depois da publicação, fora deste arquivo.
