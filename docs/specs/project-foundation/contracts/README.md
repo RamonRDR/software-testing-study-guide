@@ -56,6 +56,23 @@ M00 sets the format for the lessons of the other modules. The [validator](../../
 
 An exercise lives in `stockroom/practice/mNN/slug`, with `start` and `solution`. Its planted defects come from the [shared catalog](../../../../stockroom/practice/defects.json) or from the `defects.json` of its module: each one replaces a passage that appears exactly once in a file of Stockroom. The exercise with `anyOrder` must also pass from the last test to the first. The [checker](../../../../stockroom/practice/check.py) requires a suite that passes on the correct code, without skipped tests, and that fails on each defect.
 
+## Projects
+
+Each project has a page in `projects/slug` and a separate solution page in `projects/slug/solution`. The [validator](../../../../scripts/projects.py) checks the ten sections of the page, the rubric, the links between statement and solution, and the code, as in the lessons. The practice files are in `stockroom/practice/m09/slug`.
+
+Two options of the checker serve projects:
+
+- `code`: the learner also changes a module of Stockroom, in `start/code`. The fixed tests in `acceptance` and the learner's suite must pass on it. The planted defects always use the original code.
+- `hashSeeds`: the suite must also pass once with each of these values of `PYTHONHASHSEED`, which change the order of sets.
+
+## Assessments
+
+The JSON files in [assessments](../../../../assessments/quizzes.json) are the source of the 36 quizzes, 12 challenges, 24 questions and 3 mock interviews. The [script](../../../../scripts/assessments.py) checks counts, levels, IDs, languages and lesson links, and writes the pages in `quizzes`, `challenges` and `interviews`. CI fails when a page differs from the data.
+
+- IDs such as `quiz-junior-01` never change. The seniority, the difficulty and the lessons are separate fields.
+- A quiz has a choice by letter, a true or false value, or one line of exact text. A quiz with code also has a check: CI runs it and compares the output.
+- The answers are always on a separate page, linked from the statement: the answer with its reason, the solution with its explanation, or the model answer with its rubric.
+
 ## Learning Hub
 
 The consumer, the lock and the negative cases arrive in Sprint 7.

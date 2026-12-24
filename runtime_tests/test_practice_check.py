@@ -111,6 +111,38 @@ class PracticeCheckTests(unittest.TestCase):
         with self.assertRaisesRegex(checker.CheckError, "in reverse order"):
             checker.check(self.suite(text), [], any_order=True)
 
+    def test_set_order_dependence_is_reported(self):
+        text = ("def test_set():\n"
+                "    assert ', '.join({'CAB-001', 'MOU-001'}) == 'CAB-001, MOU-001'\n")
+        with self.assertRaisesRegex(checker.CheckError, "passes in some runs"):
+            checker.require_same_result(PROJECT, self.suite(text), 1, range(1, 6))
+        checker.require_same_result(PROJECT, self.suite(GOOD), 1, [1, 2])
+
+    def test_code_of_the_learner_is_checked(self):
+        """The acceptance tests and the learner's suite run on the learner's code."""
+        source = (PROJECT / checker.RULES).read_text(encoding="utf-8")
+        wrong = checker.plant(source, CATALOG["defects"]["remove-adds-units"])
+        own, acceptance = self.suite(GOOD), self.suite(GOOD)
+        (own / "code").mkdir()
+        rules = own / "code" / "rules.py"
+        rules.write_text(source, encoding="utf-8")
+        self.assertEqual(checker.check_code(PROJECT, own, acceptance), 1)
+        rules.write_text(wrong, encoding="utf-8")
+        with self.assertRaisesRegex(checker.CheckError, "acceptance tests fail on your code"):
+            checker.check_code(PROJECT, own, acceptance)
+        # The planted defects always use the original code, not the learner's.
+        self.assertEqual(checker.check(own, []), (1, {}))
+        rules.write_text(source, encoding="utf-8")
+        (own / "test_it.py").write_text(GOOD.replace("== 7", "== 8"), encoding="utf-8")
+        with self.assertRaisesRegex(checker.CheckError, "your suite must also pass"):
+            checker.check_code(PROJECT, own, acceptance)
+
+    def test_run_only_shows_the_result(self):
+        code, output = run("m00/first-test", "--solution", "--run")
+        self.assertEqual(code, 0, output)
+        self.assertIn("passed", output)
+        self.assertNotIn("Planted defects", output)
+
     def test_repeated_names_are_refused(self):
         with tempfile.TemporaryDirectory() as folder:
             for name in ("m00", "m01"):

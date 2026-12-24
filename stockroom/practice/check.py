@@ -4,11 +4,15 @@ Run it from the stockroom folder, with the environment of M00 active:
 
     python practice/check.py m00/first-test             your suite, in start
     python practice/check.py m00/first-test --solution  the published solution
+    python practice/check.py m00/first-test --run       only run your suite, in full
     python practice/check.py tests                      the project's own suite
     python practice/check.py tests/test_rules.py        one file of that suite
 
 The suite must pass on the correct code and fail on each planted defect. The
 defects are planted in a temporary copy, so your files never change.
+
+Some projects also ask you to change the code of Stockroom. Your version is in the
+folder code, inside start, and fixed acceptance tests check it. --run uses it too.
 
 The defects of Stockroom are in practice/defects.json. The exercises of each
 module, and the defects that only they use, are in practice/mNN/defects.json.
@@ -62,11 +66,17 @@ def plant(source, defect):
     return source.replace(defect["old"], defect["new"])
 
 
-def run_suite(project, suite, defect=None, options=("-q",), nodes=("suite",)):
-    """Run a folder or file in a temporary copy. Return the process and its outcomes."""
+def run_suite(project, suite, defect=None, options=("-q",), nodes=("suite",), code=None,
+              hash_seed=None):
+    """Run a folder or file in a temporary copy. Return the process and its outcomes.
+
+    code is a folder whose files replace the ones of the package in the copy.
+    """
     environment = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST_")}
     environment.update(PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1",
                        PYTEST_DISABLE_PLUGIN_AUTOLOAD="1")
+    if hash_seed is not None:
+        environment["PYTHONHASHSEED"] = str(hash_seed)
     with tempfile.TemporaryDirectory() as folder:
         copy = Path(folder) / "copy"
         ignore = shutil.ignore_patterns("__pycache__", ".pytest_cache")
@@ -75,7 +85,10 @@ def run_suite(project, suite, defect=None, options=("-q",), nodes=("suite",)):
             (copy / "suite").mkdir()
             shutil.copy(suite, copy / "suite")
         else:
-            shutil.copytree(suite, copy / "suite", ignore=ignore)
+            shutil.copytree(suite, copy / "suite",
+                            ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache", "code"))
+        for path in sorted(code.glob("*.py")) if code else []:
+            shutil.copy(path, copy / "stockroom")
         shutil.copy(project / "pyproject.toml", copy)
         if defect:
             source = copy / target(defect)
@@ -122,6 +135,29 @@ def require_any_order(project, suite, count):
                          + process.stdout + process.stderr)
 
 
+def require_same_result(project, suite, count, seeds):
+    """Require that the suite passes for several orders of the sets of Python."""
+    for seed in seeds:
+        process, outcomes = run_suite(project, suite, hash_seed=seed)
+        if process.returncode != 0 or outcomes != ["passed"] * count:
+            raise CheckError("the suite passes in some runs and fails in others\n\n"
+                             + process.stdout + process.stderr)
+
+
+def check_code(project, suite, acceptance):
+    """Require that the learner's code passes the fixed tests and the learner's suite."""
+    code = suite / "code"
+    process, outcomes = run_suite(project, acceptance, code=code)
+    if process.returncode != 0:
+        raise CheckError("the acceptance tests fail on your code\n\n"
+                         + process.stdout + process.stderr)
+    process, _ = run_suite(project, suite, code=code)
+    if process.returncode != 0:
+        raise CheckError("your suite must also pass on your code\n\n"
+                         + process.stdout + process.stderr)
+    return len(outcomes)
+
+
 def check(suite, names, project=PROJECT, catalog=None, any_order=False):
     """Return the number of tests and, for each defect, whether it was caught."""
     defects = (catalog or load_catalog(project))["defects"]
@@ -152,8 +188,10 @@ def main(arguments=None):
                         help="check the published solution instead of start")
     parser.add_argument("--show", metavar="DEFECT", choices=list(catalog["defects"]),
                         help="show the pytest output with one planted defect")
+    parser.add_argument("--run", action="store_true",
+                        help="only run the suite, with your version of the code if there is one")
     options = parser.parse_args(arguments)
-    any_order = False
+    details = catalog["exercises"].get(options.exercise, {})
     if options.exercise == "tests":
         suite, names = PROJECT / "tests", list(catalog["defects"])
     elif options.exercise in files:
@@ -163,15 +201,24 @@ def main(arguments=None):
     else:
         folder = "solution" if options.solution else "start"
         suite = PROJECT / "practice" / options.exercise / folder
-        names = catalog["exercises"][options.exercise]["defects"]
-        any_order = catalog["exercises"][options.exercise].get("anyOrder", False)
+        names = details["defects"]
     try:
+        if options.run:
+            code = suite / "code" if details.get("code") else None
+            process, _ = run_suite(PROJECT, suite, code=code)
+            print(process.stdout + process.stderr, end="")
+            return process.returncode
         if options.show:
             process, _ = run_suite(PROJECT, suite, catalog["defects"][options.show],
                                    ("-q", "--tb=short"))
             print(process.stdout + process.stderr, end="")
             return process.returncode
-        count, caught = check(suite, names, catalog=catalog, any_order=any_order)
+        if details.get("code"):
+            accepted = check_code(PROJECT, suite, suite.parent / "acceptance")
+            print(f"Acceptance tests that pass on your code: {accepted}")
+        count, caught = check(suite, names, catalog=catalog,
+                              any_order=details.get("anyOrder", False))
+        require_same_result(PROJECT, suite, count, details.get("hashSeeds", []))
     except CheckError as error:
         print(f"Not checked: {error}")
         return 1
