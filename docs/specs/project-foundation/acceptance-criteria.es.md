@@ -90,6 +90,19 @@ Un elemento marcado tiene evidencia en el repositorio o en el PR; los demás dep
 - [x] AC-07.03 · El contrato, el lock externo y las rutas congeladas están definidos, y la página de entrega existe en tres idiomas
 - [x] AC-07.04 · El consumidor de referencia rechaza versiones flotantes, enlaces simbólicos, submódulos, rutas inseguras, archivos que cambiaron, faltan o sobran, y datos inválidos
 - [x] AC-07.05 · El consumidor no ejecuta nada del snapshot, y la vuelta al snapshot anterior se prueba
-- [ ] AC-07.06 · CI pasa en Ubuntu y Windows, con logs leídos
-- [ ] AC-07.07 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-07.08 · Squash autorizado y verificación de main después del merge
+- [x] AC-07.06 · CI pasa en Ubuntu y Windows, con logs leídos
+- [x] AC-07.07 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-07.08 · Squash autorizado y verificación de main después del merge
+
+## Sprint 8
+
+- [x] AC-08.01 · Símbolo y color elegidos por el mantenedor en una lámina de opciones, antes del arte final
+- [x] AC-08.02 · Misma geometría y diseño de las otras guías, con 22 archivos en SVG y PNG
+- [x] AC-08.03 · Archivos SVG sin scripts, direcciones externas ni texto vivo, con el origen y el SHA-256 de cada archivo registrados
+- [x] AC-08.04 · Los números de la tarjeta comparados con el currículo por la CI
+- [x] AC-08.05 · README en tres idiomas con banner, badges de idioma y de las guías, badges técnicos, prerrequisitos y la tabla de los módulos
+- [x] AC-08.06 · La página del currículo completo lista cada entrada una vez y en orden, en tres idiomas, y la CI la compara con el manifiesto
+- [ ] AC-08.07 · Arte final y README aprobados por el mantenedor
+- [ ] AC-08.08 · CI pasa en Ubuntu y Windows, con logs leídos
+- [ ] AC-08.09 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-08.10 · Squash autorizado y verificación de main después del merge

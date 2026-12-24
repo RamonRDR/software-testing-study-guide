@@ -392,21 +392,6 @@ def validate_manifest(manifest, schema, tracked_paths=(), contents=None):
     return errors
 
 
-def guide_index_errors(manifest, contents):
-    """The guide README lists each published entry once, in order, with its title."""
-    errors = []
-    for locale, path in GUIDE_READMES.items():
-        expected = [(entry["titles"][locale],
-                     posixpath.relpath(entry["localizedPaths"][locale], posixpath.dirname(path) or "."))
-                    for module in manifest["modules"] for entry in module["entries"]
-                    if entry["status"] == "published"]
-        listed = re.findall(r"^[0-9]+\. \[([^\]\n]+)\]\(([^()\n]+)\)$",
-                            contents.get(path, "").replace("\r\n", "\n"), re.MULTILINE)
-        if listed != expected:
-            errors.append(path + ": the list must have each published entry once, in order")
-    return errors
-
-
 def validate_repository(root=ROOT):
     paths, errors = tracked_regular_files(root.resolve(strict=True))
     if errors:
@@ -420,7 +405,7 @@ def validate_repository(root=ROOT):
                     if name.endswith((".md", ".py", ".toml", ".json"))}
         errors = validate_manifest(manifest, schema, paths, contents)
         return errors or (lesson_code_errors(manifest, contents) + reference_errors(manifest, contents)
-                          + guide_index_errors(manifest, contents) + project_errors(manifest, contents)
+                          + project_errors(manifest, contents)
                           + assessment_errors(manifest, contents))
     except (ValueError, OSError, KeyError, TypeError, IndexError, re.error) as exc:
         return ["curriculum contract error: " + str(exc)]

@@ -32,7 +32,8 @@ PRIVATE_DRIVE = re.compile(r"https://(?:drive|docs)\.google\.com/")
 def required_groups():
     for name in ROOT_DOCS:
         yield [name + ".md"] + ["docs/localized/" + name + s + ".md" for s in LOCALES]
-    for base in ["docs/roadmap", "docs/adr/README", "docs/learning-hub/handoff"] + [
+    for base in ["docs/roadmap", "docs/adr/README", "docs/learning-hub/handoff",
+                 "docs/curriculum", "docs/assets/learning-hub/README"] + [
         "docs/specs/project-foundation/" + n for n in SPEC_DOCS
     ] + ["docs/specs/project-foundation/contracts/README"] + [
         "docs/adr/" + str(i).zfill(4) + "-" + n
@@ -49,7 +50,9 @@ REQUIRED_FILES = ("LICENSE", ".gitignore", ".gitattributes", ".editorconfig",
                   "stockroom/pyproject.toml", "stockroom/stockroom/rules.py",
                   "stockroom/tests/test_rules.py", "curriculum/manifest.json",
                   "schemas/curriculum-manifest.schema.json",
-                  "integration/contract.json", "scripts/consumer.py")
+                  "integration/contract.json", "scripts/consumer.py",
+                  "scripts/presentation.py", "scripts/validate_assets.py",
+                  "docs/assets/provenance.json")
 # Dependency policy (ADR-0003): exact pins, and every locked package carries hashes.
 PIN = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*)==([0-9][A-Za-z0-9.+!-]*)$")
 # Only two platform markers are accepted: Windows and the browser build of Python.
