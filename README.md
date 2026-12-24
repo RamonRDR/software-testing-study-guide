@@ -6,7 +6,7 @@
 
 A free, independent guide to software testing with Python and pytest, in English, Portuguese and Spanish. You learn to design cases, write and debug tests, isolate files and databases, use test doubles with care, and prove that your suite finds defects. Practice uses Stockroom, a small fictional inventory that runs on your own machine.
 
-**Status:** in development. All the content of modules M00 to M11 is published. The final review, the visual identity and version 1.0.0 come next.
+**Status:** in development. All the content of modules M00 to M11 is published. The visual identity and version 1.0.0 come next.
 
 ## Start here
 
@@ -147,6 +147,7 @@ Each lesson ends with an activity, and the answers are in a separate file for ea
 ## More about the guide
 
 - [Roadmap](docs/roadmap.md)
+- [Handoff to Learning Hub](docs/learning-hub/handoff.md)
 - [Specification](docs/specs/project-foundation/specification.md)
 - [What the other guides already teach](docs/specs/project-foundation/overlap-map.md)
 - [Contributing](CONTRIBUTING.md)

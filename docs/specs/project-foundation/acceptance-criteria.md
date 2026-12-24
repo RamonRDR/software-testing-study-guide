@@ -79,6 +79,17 @@ A checked item has evidence in the repository or in the PR; the others depend on
 - [x] AC-06.07 · Each solution catches the defects of its exercise, and each start is reported as incomplete
 - [x] AC-06.08 · The project's own suite catches every planted defect, passes in two orders and has full branch coverage
 - [x] AC-06.09 · The English projects, quizzes, challenges, questions and interviews were read together, and the translations by sample
-- [ ] AC-06.10 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-06.11 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-06.12 · Authorized squash and check of main after the merge
+- [x] AC-06.10 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-06.11 · Codex Review and separate audit on the exact HEAD
+- [x] AC-06.12 · Authorized squash and check of main after the merge
+
+## Sprint 7
+
+- [x] AC-07.01 · The Portuguese and Spanish pages were read in full against the English ones, and corrected
+- [x] AC-07.02 · The path of a learner was followed in English from M00 to M11, with the activities and the exercises run
+- [x] AC-07.03 · The contract, the external lock and the frozen paths are defined, and the handoff page exists in three languages
+- [x] AC-07.04 · The reference consumer refuses floating versions, links, submodules, unsafe paths, changed, missing or extra files, and invalid data
+- [x] AC-07.05 · The consumer executes nothing from the snapshot, and the return to the previous snapshot is tested
+- [ ] AC-07.06 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-07.07 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-07.08 · Authorized squash and check of main after the merge

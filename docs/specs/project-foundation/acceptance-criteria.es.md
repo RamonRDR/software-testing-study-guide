@@ -79,6 +79,17 @@ Un elemento marcado tiene evidencia en el repositorio o en el PR; los demás dep
 - [x] AC-06.07 · Cada solución encuentra los defectos de su ejercicio, y cada start se señala como incompleto
 - [x] AC-06.08 · La suite del propio proyecto encuentra todos los defectos plantados, pasa en dos órdenes y tiene cobertura total de ramas
 - [x] AC-06.09 · Los proyectos, quizzes, desafíos, preguntas y simulacros en inglés se leyeron en conjunto, y las traducciones por muestra
-- [ ] AC-06.10 · CI pasa en Ubuntu y Windows, con logs leídos
-- [ ] AC-06.11 · Codex Review y auditoría separada en el HEAD exacto
-- [ ] AC-06.12 · Squash autorizado y verificación de main después del merge
+- [x] AC-06.10 · CI pasa en Ubuntu y Windows, con logs leídos
+- [x] AC-06.11 · Codex Review y auditoría separada en el HEAD exacto
+- [x] AC-06.12 · Squash autorizado y verificación de main después del merge
+
+## Sprint 7
+
+- [x] AC-07.01 · Las páginas en portugués y español se leyeron completas junto a las páginas en inglés y se corrigieron
+- [x] AC-07.02 · El camino de quien aprende se siguió en inglés de M00 a M11, con las actividades y los ejercicios ejecutados
+- [x] AC-07.03 · El contrato, el lock externo y las rutas congeladas están definidos, y la página de entrega existe en tres idiomas
+- [x] AC-07.04 · El consumidor de referencia rechaza versiones flotantes, enlaces simbólicos, submódulos, rutas inseguras, archivos que cambiaron, faltan o sobran, y datos inválidos
+- [x] AC-07.05 · El consumidor no ejecuta nada del snapshot, y la vuelta al snapshot anterior se prueba
+- [ ] AC-07.06 · CI pasa en Ubuntu y Windows, con logs leídos
+- [ ] AC-07.07 · Codex Review y auditoría separada en el HEAD exacto
+- [ ] AC-07.08 · Squash autorizado y verificación de main después del merge

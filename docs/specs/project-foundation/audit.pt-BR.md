@@ -70,3 +70,14 @@ Conferido localmente em 24/12/2026 com Python 3.12.3 e 3.12.13 no Linux:
 - Os projetos, desafios e avaliações foram escritos separadamente e depois lidos em conjunto em inglês. As traduções foram lidas por amostra.
 
 O que as conferências não provam: a qualidade de uma resposta a uma pergunta ou entrevista, que depende da rubrica e da pessoa, e o tempo de cada projeto, que é uma estimativa. O CI não executa as extensões dos projetos. Este registro não verifica: o Windows e o Codex Review, que ficam no PR.
+
+## Sprint 7
+
+Conferido localmente em 24/12/2026 com Python 3.12.3 e 3.12.13 no Linux:
+
+- As páginas em português e espanhol foram lidas por inteiro por revisores que não as escreveram, e o caminho de quem aprende foi seguido em inglês. Todas as correções foram aplicadas em cada idioma em que cabem.
+- O achado mais importante: na primeira atividade do ciclo diário de testes, o comando parava em um teste diferente do que está na resposta. A atividade agora executa o arquivo certo.
+- O SQL básico que o M05 exige, a semente de um gerador aleatório, `ANY` e os métodos por trás do `with` agora são explicados antes do uso.
+- O consumidor de referência aceitou os arquivos congelados desta versão e recusou cada caso inválido. O arquivo com código plantado foi lido e nunca executado.
+
+O que as conferências não provam: que um site mostra o conteúdo corretamente, porque nenhum o usa ainda, nem que as traduções não têm mais nenhum erro. Este registro não verifica: o Windows e o Codex Review, que ficam no PR.

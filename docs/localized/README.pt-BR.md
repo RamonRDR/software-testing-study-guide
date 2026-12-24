@@ -6,7 +6,7 @@
 
 Um guia gratuito e independente de testes de software com Python e pytest, em inglês, português e espanhol. Você aprende a desenhar casos, escrever e depurar testes, isolar arquivos e bancos, usar dublês com cuidado e provar que a sua suíte encontra defeitos. A prática usa o Stockroom, um estoque fictício pequeno que roda na sua própria máquina.
 
-**Estado:** em desenvolvimento. Todo o conteúdo dos módulos M00 a M11 está publicado. Os próximos passos são a revisão final, a identidade visual e a versão 1.0.0.
+**Estado:** em desenvolvimento. Todo o conteúdo dos módulos M00 a M11 está publicado. Os próximos passos são a identidade visual e a versão 1.0.0.
 
 ## Comece aqui
 
@@ -147,6 +147,7 @@ Cada aula termina com uma atividade, e as respostas ficam em um arquivo separado
 ## Mais sobre o guia
 
 - [Roadmap](../roadmap.pt-BR.md)
+- [Entrega para o Learning Hub](../learning-hub/handoff.pt-BR.md)
 - [Especificação](../specs/project-foundation/specification.pt-BR.md)
 - [O que os outros guias já ensinam](../specs/project-foundation/overlap-map.pt-BR.md)
 - [Como contribuir](CONTRIBUTING.pt-BR.md)
