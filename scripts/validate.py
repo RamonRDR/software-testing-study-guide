@@ -19,7 +19,7 @@ ADR_SLUGS = (
     "platform-compatibility",
 )
 # One answers file per published module.
-ANSWERS = ["modules/m%02d/answers/README" % i for i in range(4)]
+ANSWERS = ["modules/m%02d/answers/README" % i for i in range(7)]
 LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\(([^)\s]+)\)")
 # Narrow heuristics, not an exhaustive secret scanner.
 SECRET = re.compile(

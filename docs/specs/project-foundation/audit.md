@@ -36,3 +36,14 @@ Checked locally on 2026-12-23 with Python 3.12.3 on Linux:
 - The three modules were written separately and then read together in English. The translations were read by sample.
 
 Not verified by this record: the PowerShell exit code commands of M01, Windows and Codex Review. The last two belong to the PR. Two statements about the temporary folders of pytest in M03 come from its documentation and were not tested.
+
+## Sprint 4
+
+Checked locally on 2026-12-24 with Python 3.12.3 and 3.12.13 on Linux:
+
+- Every console and Python session of M00 to M06 was run with both versions, and the output matches the text.
+- The solutions catch all the planted defects of their exercises, and the project's own suite catches the 59 in the catalogs.
+- The script of the bisect lesson and its first search have tests that run in a temporary folder.
+- The three modules were written separately and then read together in English. The translations were read by sample.
+
+Not compared by CI: the pdb sessions and the output of `git bisect`, copied from real runs with shortened paths and only the lines that matter. Not verified by this record: Windows and Codex Review, which belong to the PR.

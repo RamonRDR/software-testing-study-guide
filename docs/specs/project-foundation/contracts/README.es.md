@@ -19,13 +19,20 @@ Doce categorías, con 100 registros en total. Los campos de cada registro se def
 
 ## Stockroom
 
-[Stockroom](../../../../stockroom/stockroom/rules.py) 0.2.0 tiene cinco módulos:
+[Stockroom](../../../../stockroom/stockroom/rules.py) 0.3.0 tiene estos módulos:
 
 - `rules`: `Product`, `receive`, `remove` y `needs_restock`. Devuelven un producto nuevo y nunca cambian el original.
 - `stock`: `Stock` guarda varios productos y cambia en el propio objeto. `remove_all` retira unidades de todos los productos pedidos o de ninguno.
 - `orders`: `decide_order` devuelve `"ship"`, `"hold"`, `"backorder"` o `"reject"`.
 - `forecast`: `days_left` devuelve cuántos días duran las existencias.
 - `storage`: `save` y `load` guardan un inventario en un archivo JSON.
+- `importer`: `read_products` devuelve las filas buenas de un archivo CSV y un problema por cada fila mala.
+- `database`: `SqliteStock` tiene las operaciones y los errores de `Stock`, y `SqliteHistory` recuerda las alertas. Quien llama abre y cierra la conexión.
+- `alerts`: `notify` recibe todo lo que necesita. `daily_alert` encuentra por su cuenta el comprador, la función de correo y la fecha.
+- `mail`: `send_mail` necesita `STOCKROOM_MAIL_HOST`. Ninguna lección ni prueba llama a un servidor real.
+- `references`: `new_reference` depende de la fecha y del azar, y los dos se pueden pasar como parámetro.
+- `cli`: `main` devuelve 0, o 1 cuando el inventario rechaza el comando. `argparse` termina con 2 cuando el uso es incorrecto.
+- `api`: `create_app` responde 404 para un SKU desconocido, 409 si no hay existencias suficientes y 422 para datos inválidos. Es el único módulo que necesita FastAPI.
 
 Los tipos inválidos generan `TypeError`, los valores inválidos generan `ValueError`, retirar más que las existencias genera `InsufficientStock`, y un SKU que no está en el inventario genera `UnknownProduct`. Los próximos sprints amplían este contrato por versión.
 
