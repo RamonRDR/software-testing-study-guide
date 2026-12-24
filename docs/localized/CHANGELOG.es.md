@@ -2,8 +2,15 @@
 
 [English](../../CHANGELOG.md) · [Português](CHANGELOG.pt-BR.md) · [Español](CHANGELOG.es.md)
 
-## Sin publicar
+## 1.0.0
 
+[Notas de la versión](../releases/v1.0.0.es.md)
+
+La primera versión tiene el currículo completo en tres idiomas, Stockroom y las carpetas de práctica, los proyectos, la referencia, las evaluaciones, el contrato de integración y la identidad visual V1.
+
+### Historial del desarrollo
+
+- Sprint 9: notas de la versión en tres idiomas, con los números comparados con el currículo, y la versión en el README. El contenido no cambió.
 - Sprint 8: la identidad visual V1, con un insecto rojo como marca, el README con banner, badges y una tabla de los módulos, y una página con el currículo completo. Cada ejecución de los quizzes ahora lee solo su propia carpeta, lo que elimina un fallo intermitente en Windows.
 - Sprint 7: revisión final de todas las páginas, con correcciones en los tres idiomas, y el contrato de integración: la página de entrega, un lock con el hash de cada archivo y un consumidor de referencia que rechaza todo lo que no se aprobó.
 - Sprint 6: módulo M09 con ocho proyectos, cada uno con rúbrica y solución separada, y módulo M11 con 36 quizzes, 12 desafíos, 24 preguntas técnicas y tres simulacros de entrevista, todos con respuestas en páginas separadas. El verificador también comprueba código cambiado por la persona y suites que dependen del orden de los conjuntos. La suite del proyecto tiene seis pruebas más.

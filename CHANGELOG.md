@@ -2,8 +2,15 @@
 
 [English](CHANGELOG.md) · [Português](docs/localized/CHANGELOG.pt-BR.md) · [Español](docs/localized/CHANGELOG.es.md)
 
-## Unreleased
+## 1.0.0
 
+[Release notes](docs/releases/v1.0.0.md)
+
+The first version has the complete curriculum in three languages, Stockroom and its practice folders, the projects, the reference, the assessments, the integration contract and the V1 visual identity.
+
+### Development history
+
+- Sprint 9: release notes in three languages, with their numbers compared with the curriculum, and the version in the README. The content did not change.
 - Sprint 8: the visual identity V1, with a red bug as the mark, the README with banner, badges and a table of the modules, and a page with the full curriculum. Each quiz run now reads only its own folder, which removes an intermittent failure on Windows.
 - Sprint 7: final review of every page, with corrections in the three languages, and the integration contract: the handoff page, a lock with the hash of each file, and a reference consumer that refuses anything that was not approved.
 - Sprint 6: module M09 with eight projects, each with a rubric and a separate solution, and module M11 with 36 quizzes, 12 challenges, 24 technical questions and three mock interviews, all with answers on separate pages. The checker can also check code changed by the learner and suites that depend on the order of sets. The project suite has six more tests.
