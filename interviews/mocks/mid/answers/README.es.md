@@ -70,7 +70,7 @@ La fecha todavía viene del reloj, pero no cambia este resultado, porque la base
 
 ## Etapa 4: Pruebas en papel (14 minutos)
 
-Mis casos, con punto de reposición 4: de 10 a 4 avisa, porque el propio punto ya es bajo. De 6 a 5 no avisa. De 4 a 3 tampoco, porque el producto ya estaba bajo. Un rechazo no avisa a nadie y no cambia nada. Un aviso que falla devuelve `False`, y las unidades salen de todos modos. El inventario es el real, porque es rápido. Solo `send` necesita un doble: el método `append` de una lista, o una función que genera `OSError`.
+Mis casos, con punto de reposición 4: de 10 a 4 avisa, porque en el propio punto ya hace falta reposición. De 6 a 5 no avisa. De 4 a 3 tampoco, porque el producto ya necesitaba reposición. Un rechazo no avisa a nadie y no cambia nada. Un aviso que falla devuelve `False`, y las unidades salen de todos modos. El inventario es el real, porque es rápido. Solo `send` necesita un doble: el método `append` de una lista, o una función que genera `OSError`.
 
 ```python
 import pytest
@@ -119,11 +119,11 @@ def test_the_units_leave_even_if_the_warning_fails():
     assert stock.get("CAB-001").quantity == 4
 ```
 
-El caso del producto que ya estaba bajo es el más fácil de olvidar. Sin él, una función que avisa en cada retirada pasaría.
+El caso del producto que ya necesitaba reposición es el más fácil de olvidar. Sin él, una función que avisa en cada retirada pasaría.
 
 **Rúbrica.** Da a cada línea 0 (ausente), 1 (en parte) o 2 (clara, con un motivo o un ejemplo).
 
-- Cubre los tres puntos de partida: queda bajo, sigue por encima, ya estaba bajo
+- Cubre los tres puntos de partida: empieza a necesitar reposición, sigue por encima, ya la necesitaba
 - Prueba el rechazo, sin aviso y sin cambio
 - Prueba la entrega que falla, y comprueba las unidades y el valor devuelto
 - Usa el inventario real, y un doble solo para `send`

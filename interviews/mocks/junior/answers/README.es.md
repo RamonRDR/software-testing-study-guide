@@ -30,7 +30,7 @@ Tres: la función puede haber cambiado los datos antes de rechazar. El usuario v
 
 ## Etapa 3: Lectura de una prueba (7 minutos)
 
-El nombre no dice qué regla se rompió. Hay tres situaciones en una prueba, así que el primer fallo oculta los demás. `"MOU-001" in result` también pasaría si la lista tuviera el cable, que no está bajo. Y el último paso retira 5 cables, lo que deja 5 con un punto de reposición de 4: nunca prueba el paso de normal a bajo. Yo escribiría tres pruebas con una fixture y compararía la lista completa:
+El nombre no dice qué regla se rompió. Hay tres situaciones en una prueba, así que el primer fallo oculta los demás. `"MOU-001" in result` también pasaría si la lista tuviera el cable, que no necesita reposición. Y el último paso retira 5 cables, lo que deja 5 con un punto de reposición de 4: nunca prueba el momento en que el producto pasa a necesitar reposición. Yo escribiría tres pruebas con una fixture y compararía la lista completa:
 
 ```python
 import pytest
@@ -93,7 +93,7 @@ def test_a_weight_below_one_is_refused(weight):
         shelf(weight)
 ```
 
-También preguntaría qué debe ocurrir con 5,5 kg o con texto, porque la regla solo habla de kilogramos enteros.
+También preguntaría qué debe ocurrir con 5.5 kg o con texto, porque la regla solo habla de kilogramos enteros.
 
 **Rúbrica.** Da a cada línea 0 (ausente), 1 (en parte) o 2 (clara, con un motivo o un ejemplo).
 

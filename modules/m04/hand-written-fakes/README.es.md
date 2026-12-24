@@ -91,7 +91,7 @@ En `practice/m04/hand-written-fakes/start/test_history.py` está el mismo `FakeH
 python practice/check.py m04/hand-written-fakes
 ```
 
-El defecto que pasa sin ser encontrado registra el día como texto, mientras que `notify` pregunta con una fecha. En producción, la alerta se repetiría.
+El defecto que queda sin encontrar registra el día como texto, mientras que `notify` pregunta con una fecha. En producción, la alerta se repetiría.
 
 1. Añade la prueba del día siguiente y ejecuta el verificador. ¿Qué dice, aunque el programa sea correcto?
 2. Corrige el fake para que recuerde juntos el producto y el día, y ejecuta de nuevo el verificador.

@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Respuestas de las actividades guiadas de M00. Intenta cada actividad antes. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
+Respuestas de las actividades guiadas de M00. Intenta primero cada actividad. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
 
 ## Por qué probar software
 
@@ -135,7 +135,7 @@ Planted defects caught: 2 of 2
 This does not prove that the suite is complete.
 ```
 
-Si el verificador dice que un defecto pasó, mira el número de pruebas: con 1 en lugar de 2, un nombre sigue mal.
+Si el verificador dice que un defecto no se encontró, mira el número de pruebas: con 1 en lugar de 2, un nombre sigue mal.
 
 ## El ciclo diario de pruebas
 

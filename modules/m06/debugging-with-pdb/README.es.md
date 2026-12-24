@@ -31,7 +31,7 @@ Antes de mirar un valor, di qué esperas ver. El defecto está cerca del primer 
 
 ## Ejemplos
 
-Cada producto bajo debe pedirse hasta el doble de su punto de reposición. El ratón tiene 3 unidades y un punto de reposición de 5, así que el pedido debería ser 7:
+Cada producto con pocas unidades debe pedirse hasta el doble de su punto de reposición. El ratón tiene 3 unidades y un punto de reposición de 5, así que el pedido debería ser 7:
 
 ```python
 # practice/m06/debugging-with-pdb/example/test_orders.py

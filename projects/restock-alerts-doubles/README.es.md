@@ -28,7 +28,7 @@ La suite demuestra que:
 
 1. El comprador recibe un único mensaje, con todos los productos en su punto de reposición o por debajo y ningún otro. El asunto dice cuántos son, y el texto tiene un SKU en cada línea.
 2. Cuando ningún producto necesita reposición, no se envía nada.
-3. Cada producto aparece en un mensaje una vez al día. Uno que baja más tarde el mismo día se envía solo, y al día siguiente se envían de nuevo todos los que están bajos.
+3. Cada producto aparece en un mensaje una vez al día. Uno que pasa a necesitar reposición más tarde el mismo día se envía solo, y al día siguiente se envían de nuevo todos los que la necesitan.
 4. `notify` devuelve los SKU que están en el mensaje de esa llamada.
 5. Cuando el correo no se puede enviar, el programa no se detiene, y la siguiente llamada lo intenta de nuevo. Esto vale para cualquier `OSError`, como una conexión rechazada o un tiempo agotado.
 6. `daily_alert` escribe al comprador de `STOCKROOM_BUYER`, o a `buyer@example.com` cuando no hay ninguno, y registra la alerta con la fecha del reloj.
@@ -137,7 +137,7 @@ python practice/check.py m09/restock-alerts-doubles --show m09-alert-counts-ever
 python practice/check.py m09/restock-alerts-doubles
 ```
 
-Si un defecto pasa, piensa en el comprador: ¿qué día, y con qué productos, lo notaría esa persona? Varios defectos solo aparecen con dos productos bajos, o en la segunda llamada.
+Si un defecto queda sin encontrar, piensa en el comprador: ¿qué día, y con qué productos, lo notaría esa persona? Varios defectos solo aparecen con dos productos por reponer, o en la segunda llamada.
 
 El verificador no puede ver si:
 
@@ -154,7 +154,7 @@ La rúbrica tiene una fila para el primer punto. Al final, compara con la [soluc
 | Exceso de mocks | Mocks en lugar del inventario o del historial, o pruebas que comprueban el orden de las llamadas internas | Mocks solo para la función de correo y el reloj | Para cada doble, quien lo escribió puede decir qué saldría mal con el objeto real |
 | Qué se comprueba | Llamadas a `was_sent`, `record` o `to_restock` | Los mensajes, el valor devuelto y lo que hace la siguiente llamada | Los nombres de las pruebas se le pueden leer al comprador |
 | Fake del historial | Ignora el día o el producto, o decide por sí mismo cuándo enviar | Recuerda el producto y el día | Tiene solo las líneas que exige el contrato real, y se comprobó que coincide con él |
-| Datos | Un producto bajo, siempre el mismo | Dos productos bajos y uno que no lo está | Todo defecto de cantidad es visible: contar 1, 2 o 3 da resultados distintos |
+| Datos | Un producto por reponer, siempre el mismo | Dos productos por reponer y uno que no lo necesita | Todo defecto de cantidad es visible: contar 1, 2 o 3 da resultados distintos |
 | Tiempo y entorno | El resultado cambia a medianoche o con las variables de la computadora | Fechas fijas, y variables controladas con `monkeypatch` | La preparación está en un solo lugar, y nada queda cambiado después de la prueba |
 
 ## Extensiones

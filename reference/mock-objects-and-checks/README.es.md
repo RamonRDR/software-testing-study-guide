@@ -42,7 +42,7 @@ def test_a_chosen_number():
 
 ## `side_effect`
 
-**Finalidad:** Lanza una excepción, o usa un elemento de una lista en cada llamada. Cuando la lista se acaba, la siguiente llamada lanza `StopIteration`.
+**Finalidad:** Genera una excepción, o usa un elemento de una lista en cada llamada. Cuando la lista se acaba, la siguiente llamada genera `StopIteration`.
 
 **Firma:** `Mock(side_effect=effect)`
 

@@ -92,7 +92,7 @@ False
 True
 ```
 
-El primer `False` aparece porque 3.33 no está lo bastante cerca para la tolerancia predeterminada. El número 3 es lo que devolvería una función que descarta la fracción. Con `abs=0.01` se rechaza. Con `abs=1` se acepta, y el defecto pasa inadvertido.
+El primer `False` aparece porque 3.33 no está lo bastante cerca para la tolerancia por defecto. El número 3 es lo que devolvería una función que descarta la fracción. Con `abs=0.01` se rechaza. Con `abs=1` se acepta, y el defecto pasa inadvertido.
 
 En la última prueba, el diccionario se escribió con el ratón primero, y no importa: dos diccionarios son iguales cuando tienen las mismas claves y los mismos valores.
 

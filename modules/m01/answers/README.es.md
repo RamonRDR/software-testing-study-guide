@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Respuestas de las actividades guiadas de M01. Intenta cada actividad antes. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
+Respuestas de las actividades guiadas de M01. Intenta primero cada actividad. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
 
 ## assert y su informe de fallo
 
@@ -28,7 +28,7 @@ This does not prove that the suite is complete.
 
 La línea original preguntaba si `left` cuenta como verdadero. `remove` devuelve un `Product` con o sin los defectos, así que la respuesta era siempre sí. El texto después de la coma solo aparece cuando el `assert` falla.
 
-Comparar el producto entero, `assert left == Product("CAB-001", "USB cable", quantity=7, reorder_point=4)`, también encontraría un `remove` que cambia el nombre o el punto de reposición. El costo es que la prueba pasa a depender de todos los campos: un campo nuevo en `Product` puede obligarte a cambiarla. Las dos respuestas pasan el verificador. Una buena respuesta dice de qué regla trata la prueba.
+Comparar el producto entero, `assert left == Product("CAB-001", "USB cable", quantity=7, reorder_point=4)`, también encontraría un `remove` que cambia el nombre o el punto de reposición. El coste es que la prueba pasa a depender de todos los campos: un campo nuevo en `Product` puede obligarte a cambiarla. Las dos respuestas pasan el verificador. Una buena respuesta dice de qué regla trata la prueba.
 
 ## Preparar, actuar, verificar
 
@@ -198,9 +198,9 @@ Planted defects caught: 2 of 2
 This does not prove that the suite is complete.
 ```
 
-Aquí `pytest.approx` no hace falta: 10 dividido entre 4 es exactamente 2.5, y la computadora puede guardar ese número sin aproximación. `pytest.approx(2.5)`, con la tolerancia predeterminada, también es una buena respuesta, y es más segura si alguien cambia los números después.
+Aquí `pytest.approx` no hace falta: 10 dividido entre 4 es exactamente 2.5, y la computadora puede guardar ese número sin aproximación. `pytest.approx(2.5)`, con la tolerancia por defecto, también es una buena respuesta, y es más segura si alguien cambia los números después.
 
-En la segunda prueba, los productos se agregan con el ratón primero a propósito. Si ya estuvieran en el orden de los SKU, una función que no ordena daría el mismo resultado.
+En la segunda prueba, los productos se añaden con el ratón primero a propósito. Si ya estuvieran en el orden de los SKU, una función que no ordena daría el mismo resultado.
 
 ## Marcadores, skip y xfail
 

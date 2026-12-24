@@ -102,7 +102,7 @@ def stock():
     return make_stock()
 ```
 
-Ejecuta el verificador y mira qué pasa sin ser encontrado. Después da a la fixture dos contextos, `new` y `after_refusal`. En el segundo, antes de devolver el inventario, llama a `remove_all` con 2 cables y 4 ratones, y espera el rechazo con `pytest.raises(InsufficientStock)`. Solo hay 3 ratones, así que no debería salir nada. No cambies las pruebas.
+Ejecuta el verificador y mira qué queda sin encontrar. Después da a la fixture dos contextos, `new` y `after_refusal`. En el segundo, antes de devolver el inventario, llama a `remove_all` con 2 cables y 4 ratones, y espera el rechazo con `pytest.raises(InsufficientStock)`. Solo hay 3 ratones, así que no debería salir nada. No cambies las pruebas.
 
 ```bash
 python practice/check.py m03/parametrized-fixtures

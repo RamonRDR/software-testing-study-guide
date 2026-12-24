@@ -46,7 +46,7 @@ Sin el bloque `with`, nadie guarda el cambio. La conexión que lo hizo todavía 
 
 **Respuesta:** `10`
 
-El cable pasa de 10 a 6, y entonces el ratón rechaza, porque solo tiene 3 unidades. El error sale del bloque `with`, y el rollback deshace el cambio del cable. La respuesta 6 sería correcta sin la transacción.
+El cable pasa de 10 a 6, y entonces se rechaza la retirada del ratón, porque solo quedan 3 unidades. El error sale del bloque `with`, y el rollback deshace el cambio del cable. La respuesta 6 sería correcta sin la transacción.
 
 **Lección:** [Transacciones y restricciones](../../../modules/m05/transactions-and-constraints/README.es.md)
 
@@ -94,7 +94,7 @@ Git cambia los archivos de la carpeta por los del commit que está comprobando. 
 
 **Respuesta:** Falso
 
-El ratón va primero y rechaza enseguida, así que la versión antigua ni toca el cable, y la prueba pasa con el defecto. El cable debe ir primero: sus unidades salen, y después el ratón rechaza. Ver fallar la prueba antes de la corrección habría mostrado el error.
+El ratón va primero y su retirada se rechaza enseguida, así que la versión antigua ni toca el cable, y la prueba pasa con el defecto. El cable debe ir primero: sus unidades salen, y después se rechaza la retirada del ratón. Ver fallar la prueba antes de la corrección habría mostrado el error.
 
 **Lección:** [Pruebas de regresión](../../../modules/m06/regression-tests/README.es.md), [Reducir el caso que falla](../../../modules/m06/reducing-the-case/README.es.md)
 

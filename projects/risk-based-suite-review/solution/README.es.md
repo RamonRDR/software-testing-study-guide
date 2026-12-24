@@ -36,7 +36,7 @@ Esta es una buena respuesta, no la única. La tuya puede ser distinta, si cada d
 
 La suite tiene 11 casos y se ejecuta en menos de un segundo. Quitamos nueve casos que repetían otros o no podían detectar un resultado erróneo, y añadimos cuatro donde un fallo cuesta más.
 
-Aceptamos tres riesgos. La previsión no tiene prueba. Las marcas de las etiquetas para existencias bajas y agotadas no tienen prueba, y la persona que está en el estante notará un error. Los pedidos que esperan la reposición no tienen prueba, porque la tienda no informó de que los use. Si esto es erróneo, por favor, avisen al equipo.
+Aceptamos tres riesgos. La previsión no tiene prueba. Las marcas de las etiquetas para existencias bajas y agotadas no tienen prueba, y la persona que está en el estante notará un error. Los pedidos que esperan la reposición no tienen prueba, porque la tienda no informó de que los use. Si nos equivocamos, avísennos, por favor.
 
 La suite en verde no dice que la tienda no tenga defectos. Volvemos a mirar esta tabla en tres meses, o antes si ocurre un riesgo aceptado."
 

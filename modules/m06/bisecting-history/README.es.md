@@ -12,7 +12,7 @@ Usar una prueba como verificación de git bisect para hallar el commit que rompi
 
 ## Conceptos
 
-A veces una regla funcionaba el mes pasado y no funciona hoy, y hay muchos commits entre los dos momentos. `git bisect` encuentra el commit que la rompió. Le das un commit malo, en el que la regla está rota, y un commit bueno, más antiguo, en el que todavía funcionaba. Git te lleva a un commit en el medio y pregunta cuál de los dos es. Cada respuesta elimina la mitad de los commits que quedan, así que mil commits necesitan unas diez respuestas.
+A veces una regla funcionaba el mes pasado y no funciona hoy, y hay muchos commits entre los dos momentos. `git bisect` encuentra el commit que la rompió. Le das un commit malo, en el que la regla está rota, y un commit bueno, más antiguo, en el que todavía funcionaba. Git te lleva a un commit intermedio y pregunta cuál de los dos es. Cada respuesta elimina la mitad de los commits que quedan, así que mil commits necesitan unas diez respuestas.
 
 Una prueba puede responder en tu lugar. Con `git bisect run`, Git ejecuta un comando en cada commit y lee su código de salida: 0 significa bueno, y 1 significa malo. pytest termina con 0 cuando pasan todas las pruebas y con 1 cuando falla alguna.
 
@@ -106,7 +106,7 @@ Bisect cambia los archivos de la carpeta muchas veces. Antes de usarlo en tu pro
 
 En el mismo repositorio hay otro defecto. La regla es "los pedidos de 10 unidades o más tienen entrega gratis", pero hoy un pedido de 10 unidades paga.
 
-1. En la carpeta `shop-history`, escribe `test_cost.py` con una prueba para esta regla. La función es `delivery_cost(units)`, en `delivery.py`. Mira la prueba fallar.
+1. En la carpeta `shop-history`, escribe `test_cost.py` con una prueba para esta regla. La función es `delivery_cost(units)`, en `delivery.py`. Mira cómo falla la prueba.
 2. Con `git log --oneline`, elige un commit bueno en el que esta función ya existía.
 3. Ejecuta bisect con tu prueba. ¿Qué commit rompió la regla, y qué cambió en él?
 4. Vuelve al commit más nuevo con `git bisect reset`.

@@ -6,7 +6,7 @@ Etiquetas escritas encima de una prueba con `@pytest.mark` que cambian si se eje
 
 ## `skip`
 
-**Finalidad:** No ejecuta la prueba, por ejemplo porque la función todavía no existe. Una prueba omitida no protege nada, así que indica en el motivo qué tiene que pasar para que se ejecute.
+**Finalidad:** No ejecuta la prueba, por ejemplo porque la funcionalidad todavía no existe. Una prueba omitida no protege nada, así que indica en el motivo qué tiene que pasar para que se ejecute.
 
 **Firma:** `@pytest.mark.skip(reason=None)`
 

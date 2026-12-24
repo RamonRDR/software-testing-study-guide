@@ -22,7 +22,7 @@ Una prueba solo demuestra algo sobre el caso que ejecuta. Otros valores todavía
 
 **Respuesta:** `10`
 
-`remove` y `receive` son funciones puras de las reglas: devuelven un producto nuevo y nunca cambian el que reciben. Nadie guardó los dos resultados, así que `cable` sigue con 10 unidades. La respuesta 12 sería correcta para un `Stock`, que cambia en su lugar.
+`remove` y `receive` son funciones puras de las reglas: devuelven un producto nuevo y nunca cambian el que reciben. Nadie guardó los dos resultados, así que `cable` sigue con 10 unidades. La respuesta 12 sería correcta para un `Stock`, donde cambia el propio objeto.
 
 **Lección:** [El proyecto Stockroom](../../../modules/m00/the-stockroom-project/README.es.md)
 
@@ -62,7 +62,7 @@ Ningún nombre contiene `recieve`, así que no se ejecuta ninguna prueba, y pyte
 
 **Respuesta:** c) 24
 
-Con la meta 24, faltan exactamente 20 unidades. Bastan cuatro cajas, y el defecto pide cinco. Con las otras metas, la última caja no se llena, y las dos líneas dan el mismo número. El límite es el punto en que las unidades llenan las cajas exactamente. Un valor cercano, como 22, no basta.
+Con el objetivo 24, faltan exactamente 20 unidades. Bastan cuatro cajas, y el defecto pide cinco. Con los otros objetivos, la última caja no se llena, y las dos líneas dan el mismo número. El límite es el punto en que las unidades llenan las cajas exactamente. Un valor cercano, como 22, no basta.
 
 **Lección:** [Valores límite](../../../modules/m02/boundary-values/README.es.md)
 
@@ -70,7 +70,7 @@ Con la meta 24, faltan exactamente 20 unidades. Bastan cuatro cajas, y el defect
 
 **Respuesta:** `reject`
 
-El pedido quiere 6 unidades y hay 5. En las filas sin existencias suficientes, el pago no importa: solo decide `backorder_allowed`, y aquí es `False`. Leer primero `paid=True` lleva a `ship`, que exige existencias suficientes.
+El pedido pide 6 unidades y hay 5. En las filas sin existencias suficientes, el pago no importa: solo decide `backorder_allowed`, y aquí es `False`. Leer primero `paid=True` lleva a `ship`, que exige existencias suficientes.
 
 **Lección:** [Tablas de decisión](../../../modules/m02/decision-tables/README.es.md)
 
@@ -86,7 +86,7 @@ Solo el nombre puede ser inválido. En las líneas con el SKU en minúsculas o c
 
 **Respuesta:** b) La primera prueba pasa, y la segunda falla porque encuentra 12 unidades
 
-Con `scope="module"`, las dos pruebas comparten un `Stock`, y un `Stock` cambia en su lugar. La primera prueba deja 15 unidades, así que la segunda encuentra 12 donde espera 7. pytest no nota que un valor compartido cambió. Con el alcance por defecto, cada prueba recibe un inventario nuevo, y las dos pasan.
+Con `scope="module"`, las dos pruebas comparten un `Stock`, y cada operación de un `Stock` cambia el propio objeto. La primera prueba deja 15 unidades, así que la segunda encuentra 12 donde espera 7. pytest no nota que un valor compartido cambió. Con el alcance por defecto, cada prueba recibe un inventario nuevo, y las dos pasan.
 
 **Lección:** [Alcance de las fixtures](../../../modules/m03/fixture-scope/README.es.md), [Aislamiento y orden de las pruebas](../../../modules/m03/isolation-and-order/README.es.md)
 

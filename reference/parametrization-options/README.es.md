@@ -60,7 +60,7 @@ def test_needs_restock(quantity, expected):
 
 ## `id`
 
-**Finalidad:** Da nombre a un caso. El nombre aparece entre corchetes en el informe y forma parte del ID de la prueba, así que indica qué tiene de especial el caso.
+**Finalidad:** Da nombre a un caso. El nombre aparece entre corchetes en el informe y forma parte del node ID, así que indica qué tiene de especial el caso.
 
 **Firma:** `pytest.param(*values, id="name of the case")`
 

@@ -21,7 +21,7 @@ Las letras son:
 - `s` se omitió, y `x` falló como se esperaba;
 - `X` pasó cuando se esperaba un fallo. En Stockroom esto aparece como `F`, por `xfail_strict`.
 
-La opción `-ra` agrega al resumen una línea para cada prueba que no pasó simplemente, con el motivo.
+La opción `-ra` añade al resumen una línea para cada prueba con un resultado distinto de "pasó", con el motivo.
 
 El número es el código de salida, que todo programa deja cuando termina. Un sistema automático, como el que ejecuta las pruebas de un proyecto después de cada cambio, no lee el informe. Solo mira ese número, en el que 0 significa éxito:
 
@@ -29,7 +29,7 @@ El número es el código de salida, que todo programa deja cuando termina. Un si
 - 1: al menos una prueba falló o tuvo un error;
 - 2: la ejecución se interrumpió, por ejemplo por un archivo de prueba roto o por Ctrl+C;
 - 4: el comando estaba mal, como una opción o una ruta que no existe;
-- 5: no se ejecutó ninguna prueba, porque ninguna se encontró o se eligió.
+- 5: no se ejecutó ninguna prueba, porque no se encontró o no se eligió ninguna.
 
 Existen otros, pero son raros.
 

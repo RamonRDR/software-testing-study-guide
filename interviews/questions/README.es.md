@@ -84,7 +84,7 @@ Tus pruebas rápidas usan una base de datos fake. ¿Cómo sabes que el fake se c
 
 `question-mid-05` · Dificultad: media
 
-¿Cómo repartes las pruebas de una función nueva entre unitarias y de integración?
+¿Cómo repartes las pruebas de una funcionalidad nueva entre unitarias y de integración?
 
 ### Pregunta 14
 

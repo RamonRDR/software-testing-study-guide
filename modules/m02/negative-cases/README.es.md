@@ -95,7 +95,7 @@ Compara con la [respuesta](../answers/README.es.md#entradas-inválidas-y-casos-n
 
 ## Resumen
 
-Un caso negativo tiene un problema, un error documentado y un vecino válido. Así, cada comprobación del código tiene una prueba que nota cuándo desaparece.
+Un caso negativo tiene un problema, un error documentado y un vecino válido. Así, cada comprobación del código tiene una prueba que lo nota si desaparece.
 
 ## Navegación
 

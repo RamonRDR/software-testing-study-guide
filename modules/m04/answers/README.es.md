@@ -2,7 +2,7 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Respuestas de las actividades guiadas de M04. Intenta cada actividad antes. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
+Respuestas de las actividades guiadas de M04. Intenta primero cada actividad. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
 
 ## Tipos de dobles
 
@@ -164,7 +164,7 @@ En la segunda prueba antigua, `history.was_sent` no estaba configurado. Devolví
 
 La línea es `raise RuntimeError("set STOCKROOM_MAIL_HOST to send mail")`, en `stockroom/mail.py`. Un mock nunca habría llegado a ella.
 
-Con el lugar correcto, `m04-send-mail-needs-sender` sigue sin ser encontrado. En ese defecto, `send_mail` exige un argumento más, que `daily_alert` no da. En producción todas las alertas se detendrían con `TypeError`, pero un mock común acepta la llamada antigua. Con `autospec=True`, el mock tiene los parámetros de la función actual y la rechaza:
+Con el lugar correcto, `m04-send-mail-needs-sender` sigue sin encontrarse. En ese defecto, `send_mail` exige un argumento más, que `daily_alert` no da. En producción todas las alertas se detendrían con `TypeError`, pero un mock común acepta la llamada antigua. Con `autospec=True`, el mock tiene los parámetros de la función actual y la rechaza:
 
 ```python
 # from practice/m04/where-to-patch/solution/test_daily_alert.py

@@ -93,7 +93,7 @@ FAILED suite/test_cli.py::test_receive_and_remove - AssertionError: assert (1...
 1 failed, 8 passed in 0.09s
 ```
 
-Fíjate también en el costo. La primera suite dice que la culpa no es de una regla. La segunda dice que algo está mal, pero el mensaje habla del código de salida de `remove`, y la causa está en `receive`.
+Fíjate también en el coste. La primera suite dice que la culpa no es de una regla. La segunda dice que algo está mal, pero el mensaje habla del código de salida de `remove`, y la causa está en `receive`.
 
 ## Errores comunes
 

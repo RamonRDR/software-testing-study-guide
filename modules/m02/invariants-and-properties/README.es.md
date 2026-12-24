@@ -83,13 +83,13 @@ def test_receive_then_remove_gives_the_same_product():
     assert remove(receive(cable, 1), 1) == cable
 ```
 
-No encuentra los tres defectos plantados. En `practice/m02/invariants-and-properties/start/test_round_trip.py`, comprueba la propiedad para muchas existencias iniciales (`quantity`) y muchas cantidades recibidas (`amount`). Antes de elegir los intervalos, responde: ¿cuáles son las menores existencias iniciales válidas? ¿Y la menor cantidad recibida válida? Después ejecuta:
+No encuentra los tres defectos plantados. En `practice/m02/invariants-and-properties/start/test_round_trip.py`, comprueba la propiedad para muchas cantidades iniciales (`quantity`) y muchas cantidades recibidas (`amount`). Antes de elegir los intervalos, responde: ¿cuál es la menor cantidad inicial válida? ¿Y la menor cantidad recibida válida? Después ejecuta:
 
 ```bash
 python practice/check.py m02/invariants-and-properties
 ```
 
-Uno de los defectos aparece con un único valor de existencias iniciales. ¿Cuál? ¿Y qué defecto no vería nunca la ida y vuelta, por muchos casos que pruebes? Compara con la [respuesta](../answers/README.es.md#invariantes-y-razonamiento-por-propiedades).
+Uno de los defectos aparece con una única cantidad inicial. ¿Cuál? ¿Y qué defecto no vería nunca la ida y vuelta, por muchos casos que pruebes? Compara con la [respuesta](../answers/README.es.md#invariantes-y-razonamiento-por-propiedades).
 
 ## Resumen
 

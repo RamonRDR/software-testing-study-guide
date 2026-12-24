@@ -138,7 +138,7 @@ Treinta pruebas comprueban las cantidades que acepta `remove`. Cada una inicia `
 
 `quiz-senior-06` · Dificultad: fácil
 
-Este cambio es una refactorización: para todo pedido válido, la respuesta es la misma de antes.
+Este cambio es una refactorización: para todo pedido válido, la respuesta es la misma que antes.
 
 ```python
 # Before, at the end of decide_order:

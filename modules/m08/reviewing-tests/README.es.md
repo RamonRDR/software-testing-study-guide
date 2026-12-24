@@ -12,11 +12,11 @@ Revisar pruebas según su claridad, su relevancia y su capacidad de fallar
 
 ## Conceptos
 
-Una prueba nueva se revisa como cualquier otro código, pero la pregunta principal es otra. Un error en el programa hace fallar una prueba. Un error en una prueba casi siempre no hace que ocurra nada: sigue en verde.
+Una prueba nueva se revisa como cualquier otro código, pero la pregunta principal es otra. Un error en el programa hace fallar una prueba. Un error en una prueba, por lo general, no produce ningún efecto visible: la prueba sigue en verde.
 
 Haz tres preguntas, en este orden:
 
-1. **¿Puede fallar?** Busca el `assert` y pregunta si siempre se ejecuta, y con qué valores. Después rompe el código o la expectativa y mira la prueba fallar.
+1. **¿Puede fallar?** Busca el `assert` y pregunta si siempre se ejecuta, y con qué valores. Después rompe el código o la expectativa y mira cómo falla la prueba.
 2. **¿Es relevante?** Di qué regla protege y qué defecto encontraría. Si no puedes, pregunta a quien la escribió.
 3. **¿Es clara?** Lee solo el nombre y el mensaje del fallo. ¿Te dicen qué dejó de funcionar?
 
@@ -65,7 +65,7 @@ $ python -m pytest -q practice/m08/reviewing-tests/example/test_nonsense.py
 
 La versión absurda también pasa. El único producto tiene 10 unidades y un punto de reposición de 4, así que la lista está vacía y el cuerpo del bucle nunca se ejecuta. La prueba no puede fallar mientras `to_restock` devuelva una lista vacía, y un defecto que pierde todos los productos hace exactamente eso.
 
-El comentario de la revisión: "Con este producto, `to_restock()` devuelve una lista vacía, así que el `assert` nunca se ejecuta. Cambié la comparación por `"banana"` y la prueba siguió pasando. ¿Puedes añadir un producto bajo y comparar la lista completa?"
+El comentario de la revisión: "Con este producto, `to_restock()` devuelve una lista vacía, así que el `assert` nunca se ejecuta. Cambié la comparación por `"banana"` y la prueba siguió pasando. ¿Puedes añadir un producto con pocas unidades y comparar la lista completa?"
 
 Quien la escribió está de acuerdo y le da a la prueba el nombre de la regla:
 
@@ -91,7 +91,7 @@ Aprobar porque las pruebas están en verde: para quien las escribió también lo
 
 ## Seguridad
 
-Ejecutar las pruebas de otra persona es ejecutar su código en tu ordenador. Lee antes el cambio, sobre todo cuando toca archivos, la red o `conftest.py`.
+Ejecutar las pruebas de otra persona es ejecutar su código en tu computadora. Lee antes el cambio, sobre todo cuando toca archivos, la red o `conftest.py`.
 
 ## Actividad guiada
 

@@ -133,7 +133,7 @@
       "explanation": {
         "en": "`remove` and `receive` are pure functions of the rules: they return a new product and never change the one they receive. Nobody kept the two results, so `cable` still has 10 units. The answer 12 would be right for a `Stock`, which changes in place.",
         "pt-BR": "`remove` e `receive` são funções puras das regras: devolvem um produto novo e nunca mudam o que recebem. Ninguém guardou os dois resultados, então `cable` continua com 10 unidades. A resposta 12 estaria certa para um `Stock`, que muda ele mesmo.",
-        "es": "`remove` y `receive` son funciones puras de las reglas: devuelven un producto nuevo y nunca cambian el que reciben. Nadie guardó los dos resultados, así que `cable` sigue con 10 unidades. La respuesta 12 sería correcta para un `Stock`, que cambia en su lugar."
+        "es": "`remove` y `receive` son funciones puras de las reglas: devuelven un producto nuevo y nunca cambian el que reciben. Nadie guardó los dos resultados, así que `cable` sigue con 10 unidades. La respuesta 12 sería correcta para un `Stock`, donde cambia el propio objeto."
       },
       "check": {
         "code": "from stockroom.rules import Product, receive, remove\n\ncable = Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)\nremove(cable, 3)\nreceive(cable, 5)\nprint(cable.quantity)",
@@ -321,7 +321,7 @@
       "prompt": {
         "en": "`boxes_to_order` returns the whole boxes that bring a product to at least `target` units. `missing` is the target minus the quantity, and the keyboard has 4 units. Which target shows the defect in the comment?",
         "pt-BR": "`boxes_to_order` devolve as caixas inteiras que levam um produto a pelo menos `target` unidades. `missing` é a meta menos a quantidade, e o teclado tem 4 unidades. Qual meta revela o defeito do comentário?",
-        "es": "`boxes_to_order` devuelve las cajas enteras que llevan un producto a al menos `target` unidades. `missing` es la meta menos la cantidad, y el teclado tiene 4 unidades. ¿Qué meta revela el defecto del comentario?"
+        "es": "`boxes_to_order` devuelve las cajas enteras que llevan un producto a al menos `target` unidades. `missing` es el objetivo menos la cantidad, y el teclado tiene 4 unidades. ¿Qué objetivo revela el defecto del comentario?"
       },
       "code": "from stockroom.purchasing import boxes_to_order\nfrom stockroom.rules import Product\n\nKEYBOARD = Product(\"KEY-001\", \"Keyboard\", quantity=4, reorder_point=4)\n\n# In boxes_to_order, the correct last line:\n#     return (missing + box - 1) // box\n# The same line with a defect:\n#     return missing // box + 1\nboxes_to_order(KEYBOARD, target=..., box=5)",
       "options": [
@@ -362,7 +362,7 @@
       "explanation": {
         "en": "With target 24, exactly 20 units are missing. Four boxes are enough, and the defect asks for five. With the other targets the last box is not full, and both lines give the same number. The boundary is the point where the units fill the boxes exactly. A value beside it, such as 22, is not enough.",
         "pt-BR": "Com a meta 24, faltam exatamente 20 unidades. Quatro caixas bastam, e o defeito pede cinco. Com as outras metas, a última caixa não fica cheia, e as duas linhas dão o mesmo número. O limite é o ponto em que as unidades enchem as caixas exatamente. Um valor ao lado, como 22, não basta.",
-        "es": "Con la meta 24, faltan exactamente 20 unidades. Bastan cuatro cajas, y el defecto pide cinco. Con las otras metas, la última caja no se llena, y las dos líneas dan el mismo número. El límite es el punto en que las unidades llenan las cajas exactamente. Un valor cercano, como 22, no basta."
+        "es": "Con el objetivo 24, faltan exactamente 20 unidades. Bastan cuatro cajas, y el defecto pide cinco. Con los otros objetivos, la última caja no se llena, y las dos líneas dan el mismo número. El límite es el punto en que las unidades llenan las cajas exactamente. Un valor cercano, como 22, no basta."
       },
       "check": {
         "code": "from stockroom.purchasing import boxes_to_order\nfrom stockroom.rules import Product\n\nKEYBOARD = Product(\"KEY-001\", \"Keyboard\", quantity=4, reorder_point=4)\n\nfor target in (20, 22, 24, 27):\n    defect = (target - KEYBOARD.quantity) // 5 + 1\n    if boxes_to_order(KEYBOARD, target=target, box=5) != defect:\n        print(target)",
@@ -387,7 +387,7 @@
       "explanation": {
         "en": "The order asks for 6 units and there are 5. In the rows without enough stock, payment does not matter: only `backorder_allowed` decides, and here it is `False`. Reading `paid=True` first leads to `ship`, which needs enough stock.",
         "pt-BR": "O pedido quer 6 unidades e há 5. Nas linhas sem estoque suficiente, o pagamento não importa: só `backorder_allowed` decide, e aqui é `False`. Ler `paid=True` primeiro leva a `ship`, que exige estoque suficiente.",
-        "es": "El pedido quiere 6 unidades y hay 5. En las filas sin existencias suficientes, el pago no importa: solo decide `backorder_allowed`, y aquí es `False`. Leer primero `paid=True` lleva a `ship`, que exige existencias suficientes."
+        "es": "El pedido pide 6 unidades y hay 5. En las filas sin existencias suficientes, el pago no importa: solo decide `backorder_allowed`, y aquí es `False`. Leer primero `paid=True` lleva a `ship`, que exige existencias suficientes."
       },
       "check": {
         "code": "from stockroom.orders import decide_order\nfrom stockroom.rules import Product\n\nmouse = Product(\"MOU-001\", \"Mouse\", quantity=5, reorder_point=2)\nprint(decide_order(mouse, 6, paid=True, backorder_allowed=False))",
@@ -506,7 +506,7 @@
       "explanation": {
         "en": "With `scope=\"module\"`, the two tests share one `Stock`, and a `Stock` changes in place. The first test leaves 15 units, so the second finds 12 where it expects 7. pytest does not notice that a shared value changed. With the default scope, each test gets a new stock, and both pass.",
         "pt-BR": "Com `scope=\"module\"`, os dois testes compartilham um `Stock`, e um `Stock` muda. O primeiro teste deixa 15 unidades, então o segundo encontra 12 onde espera 7. O pytest não percebe que um valor compartilhado mudou. Com o escopo padrão, cada teste recebe um estoque novo, e os dois passam.",
-        "es": "Con `scope=\"module\"`, las dos pruebas comparten un `Stock`, y un `Stock` cambia en su lugar. La primera prueba deja 15 unidades, así que la segunda encuentra 12 donde espera 7. pytest no nota que un valor compartido cambió. Con el alcance por defecto, cada prueba recibe un inventario nuevo, y las dos pasan."
+        "es": "Con `scope=\"module\"`, las dos pruebas comparten un `Stock`, y cada operación de un `Stock` cambia el propio objeto. La primera prueba deja 15 unidades, así que la segunda encuentra 12 donde espera 7. pytest no nota que un valor compartido cambió. Con el alcance por defecto, cada prueba recibe un inventario nuevo, y las dos pasan."
       },
       "check": {
         "code": "import re\nimport subprocess\nimport sys\nimport tempfile\nfrom pathlib import Path\n\nCODE = \"\"\"import pytest\n\nfrom stockroom.rules import Product\nfrom stockroom.stock import Stock\n\n\n@pytest.fixture(scope=\"module\")\ndef stock():\n    return Stock([Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4)])\n\n\ndef test_receive_adds_units(stock):\n    stock.receive(\"CAB-001\", 5)\n    assert stock.get(\"CAB-001\").quantity == 15\n\n\ndef test_remove_takes_units(stock):\n    stock.remove(\"CAB-001\", 3)\n    assert stock.get(\"CAB-001\").quantity == 7\n\"\"\"\n\nwith tempfile.TemporaryDirectory() as folder:\n    path = Path(folder).resolve() / \"test_stock.py\"\n    path.write_text(CODE, encoding=\"utf-8\")\n    result = subprocess.run(\n        [sys.executable, \"-m\", \"pytest\", \"-q\", \"--tb=no\", \"-p\", \"no:cacheprovider\",\n         \"-c\", \"pyproject.toml\", \"--rootdir\", str(path.parent), str(path)],\n        capture_output=True, text=True, encoding=\"utf-8\")\nprint(\", \".join(re.findall(r\"\\d+ (?:failed|passed)\", result.stdout)))",
@@ -784,7 +784,7 @@
       "explanation": {
         "en": "The cable goes from 10 to 6, and then the mouse refuses, because it has only 3 units. The error leaves the `with` block, and the rollback undoes the change of the cable. The answer 6 would be right without the transaction.",
         "pt-BR": "O cabo vai de 10 para 6, e então o mouse recusa, porque tem só 3 unidades. O erro sai do bloco `with`, e o rollback desfaz a mudança do cabo. A resposta 6 estaria certa sem a transação.",
-        "es": "El cable pasa de 10 a 6, y entonces el ratón rechaza, porque solo tiene 3 unidades. El error sale del bloque `with`, y el rollback deshace el cambio del cable. La respuesta 6 sería correcta sin la transacción."
+        "es": "El cable pasa de 10 a 6, y entonces se rechaza la retirada del ratón, porque solo quedan 3 unidades. El error sale del bloque `with`, y el rollback deshace el cambio del cable. La respuesta 6 sería correcta sin la transacción."
       },
       "check": {
         "code": "import sqlite3\nfrom contextlib import closing\n\nfrom stockroom.database import SqliteStock\nfrom stockroom.rules import InsufficientStock, Product\n\nwith closing(sqlite3.connect(\":memory:\")) as connection:\n    stock = SqliteStock(connection)\n    stock.add(Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4))\n    stock.add(Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5))\n    try:\n        stock.remove_all({\"CAB-001\": 4, \"MOU-001\": 5})\n    except InsufficientStock:\n        print(stock.get(\"CAB-001\").quantity)",
@@ -1059,14 +1059,14 @@
       "prompt": {
         "en": "An old version of `remove_all` took the units of one product at a time, in the order of the dictionary, and stopped at the first refusal. This regression test fails on that version.",
         "pt-BR": "Uma versão antiga de `remove_all` retirava as unidades de um produto por vez, na ordem do dicionário, e parava na primeira recusa. Este teste de regressão falha nessa versão.",
-        "es": "Una versión antigua de `remove_all` retiraba las unidades de un producto cada vez, en el orden del diccionario, y se detenía en el primer rechazo. Esta prueba de regresión falla en esa versión."
+        "es": "Una versión antigua de `remove_all` retiraba las unidades producto por producto, en el orden del diccionario, y se detenía en el primer rechazo. Esta prueba de regresión falla en esa versión."
       },
       "code": "def test_a_refused_order_changes_nothing():\n    stock = Stock([\n        Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4),\n        Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5),\n    ])\n    with pytest.raises(InsufficientStock):\n        stock.remove_all({\"MOU-001\": 5, \"CAB-001\": 4})\n    assert stock.get(\"CAB-001\").quantity == 10",
       "answer": false,
       "explanation": {
         "en": "The mouse comes first and refuses at once, so the old version never touches the cable, and the test passes with the defect. The cable must come first: its units leave, and then the mouse refuses. Seeing the test fail before the correction would have shown the mistake.",
         "pt-BR": "O mouse vem primeiro e recusa logo, então a versão antiga nem toca no cabo, e o teste passa com o defeito. O cabo precisa vir primeiro: as unidades dele saem, e depois o mouse recusa. Ver o teste falhar antes da correção teria mostrado o engano.",
-        "es": "El ratón va primero y rechaza enseguida, así que la versión antigua ni toca el cable, y la prueba pasa con el defecto. El cable debe ir primero: sus unidades salen, y después el ratón rechaza. Ver fallar la prueba antes de la corrección habría mostrado el error."
+        "es": "El ratón va primero y su retirada se rechaza enseguida, así que la versión antigua ni toca el cable, y la prueba pasa con el defecto. El cable debe ir primero: sus unidades salen, y después se rechaza la retirada del ratón. Ver fallar la prueba antes de la corrección habría mostrado el error."
       },
       "check": {
         "code": "from stockroom.rules import InsufficientStock, Product\nfrom stockroom.stock import Stock\n\n\nclass OldStock(Stock):\n    def remove_all(self, amounts):\n        for sku, amount in amounts.items():\n            self.remove(sku, amount)\n\n\nfor amounts in ({\"MOU-001\": 5, \"CAB-001\": 4}, {\"CAB-001\": 4, \"MOU-001\": 5}):\n    stock = OldStock([\n        Product(\"CAB-001\", \"USB cable\", quantity=10, reorder_point=4),\n        Product(\"MOU-001\", \"Mouse\", quantity=3, reorder_point=5),\n    ])\n    try:\n        stock.remove_all(amounts)\n    except InsufficientStock:\n        print(next(iter(amounts)), \"first, cable:\", stock.get(\"CAB-001\").quantity)",
@@ -1331,7 +1331,7 @@
       "explanation": {
         "en": "The rule needs no process, so its cases can run in memory in a moment. What only exists in the process, the start of the program, needs one test. Planted defects before and after give evidence that no protection was lost. With `slow`, the tests cost the same, and a defect in the rule is found later.",
         "pt-BR": "A regra não precisa de um processo, então os casos dela podem ser executados na memória em um instante. O que só existe no processo, o início do programa, precisa de um teste. Defeitos plantados antes e depois dão evidência de que nenhuma proteção se perdeu. Com `slow`, os testes custam o mesmo, e um defeito na regra é encontrado mais tarde.",
-        "es": "La regla no necesita un proceso, así que sus casos pueden ejecutarse en memoria en un instante. Lo que solo existe en el proceso, el inicio del programa, necesita una prueba. Defectos plantados antes y después dan evidencia de que no se perdió protección. Con `slow`, las pruebas cuestan lo mismo, y un defecto en la regla se detecta más tarde."
+        "es": "La regla no necesita un proceso, así que sus casos pueden ejecutarse en memoria en un instante. Lo que solo existe en el proceso, el inicio del programa, necesita una prueba. Defectos plantados antes y después dan evidencia de que no se perdió ninguna protección. Con `slow`, las pruebas cuestan lo mismo, y un defecto en la regla se detecta más tarde."
       }
     },
     {
@@ -1345,7 +1345,7 @@
       "prompt": {
         "en": "This change is a refactoring: for every valid order, the answer is the same as before.",
         "pt-BR": "Esta mudança é uma refatoração: para todo pedido válido, a resposta é a mesma de antes.",
-        "es": "Este cambio es una refactorización: para todo pedido válido, la respuesta es la misma de antes."
+        "es": "Este cambio es una refactorización: para todo pedido válido, la respuesta es la misma que antes."
       },
       "code": "# Before, at the end of decide_order:\n    if amount <= product.quantity:\n        return \"ship\" if paid else \"hold\"\n    return \"backorder\" if backorder_allowed else \"reject\"\n\n# After:\n    if amount > product.quantity:\n        return \"backorder\" if backorder_allowed else \"reject\"\n    return \"ship\" if paid else \"hold\"",
       "answer": true,

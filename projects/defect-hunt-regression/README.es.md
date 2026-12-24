@@ -74,7 +74,7 @@ MOU-001      5  Mouse  restock
 1. Para cada informe, encuentra la regla documentada de la que trata. Las reglas están en las docstrings de los módulos y también en `rules.py`.
 2. Decide si cada informe describe un defecto. Si alguno no lo describe, no cambies el código. Escribe dos o tres frases para responder a esa persona.
 3. Reproduce cada defecto con una prueba que falle por el motivo del informe.
-4. Reduce el caso. La prueba final tiene solo las líneas, los productos y los pasos sin los cuales el defecto desaparece.
+4. Reduce el caso. La prueba final tiene solo las filas, los productos y los pasos sin los cuales el defecto desaparece.
 5. Corrige la causa en `start/code`, con el menor cambio que siga la regla.
 6. Conserva una prueba de regresión para cada defecto, en `start/test_reports.py`, con el nombre de la regla y no el número del informe.
 7. La suite pasa con el Stockroom original y con tu código, las pruebas de aceptación pasan, y se detectan todos los defectos plantados.
@@ -105,7 +105,7 @@ Empieza por el Informe 1. Escribe una prueba con el archivo entero del informe y
 python practice/check.py m09/defect-hunt-regression --run
 ```
 
-Mira cómo falla la prueba con el mensaje del informe. Después quita líneas, unas pocas cada vez, y ejecútala de nuevo tras cada paso. Abre `code/importer.py` solo cuando el caso sea pequeño.
+Mira cómo falla la prueba con el mensaje del informe. Después quita filas, unas pocas cada vez, y ejecútala de nuevo tras cada paso. Abre `code/importer.py` solo cuando el caso sea pequeño.
 
 No empieces buscando los defectos en el código, ni comparándolo con los módulos originales. En el trabajo no hay una copia correcta con la que comparar. Los informes son lo que tienes.
 
@@ -129,8 +129,8 @@ El verificador no ve si redujiste los casos, si tus pruebas fallaron antes de la
 
 | Criterio | Todavía no | Bien | Muy bien |
 |---|---|---|---|
-| Reproducción | La corrección llegó antes que la prueba | Cada prueba se vio fallar antes de la corrección | El mensaje del fallo muestra el mismo problema que el informe |
-| Reducción | La prueba copia el informe entero | Las líneas y los productos irrelevantes ya no están | Sabes decir qué ocurre si se quita cualquier parte restante |
+| Reproducción | La corrección llegó antes que la prueba | Se vio fallar cada prueba antes de la corrección | El mensaje del fallo muestra el mismo problema que el informe |
+| Reducción | La prueba copia el informe entero | Las filas y los productos irrelevantes ya no están | Sabes decir qué ocurre si se quita cualquier parte restante |
 | Corrección | Trata solo los valores del informe | Corrige la causa para cualquier valor | Es pequeña, y nada más cambió en el módulo |
 | Informe que no es un defecto | El código se cambió para complacer a la persona | La regla se mantuvo, y la respuesta dice cuál es | La respuesta también dice qué puede hacer la persona, o quién puede cambiar la regla |
 | Nombres de las pruebas | Llevan los números de los informes | Dicen la regla | Quien nunca vio los informes entiende qué dejó de funcionar |

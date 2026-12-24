@@ -126,13 +126,13 @@ Elegir el doble por su nombre y no por la pregunta de la prueba: primero decide 
 
 ## Seguridad
 
-Un doble existe para que la prueba no llegue a la cosa real. En este módulo ninguna prueba envía mensajes, y todas las direcciones terminan en `example.com`, un dominio reservado para ejemplos.
+Un doble existe para que la prueba no llegue al sistema real. En este módulo ninguna prueba envía mensajes, y todas las direcciones terminan en `example.com`, un dominio reservado para ejemplos.
 
 ## Actividad guiada
 
 Di qué tipo de doble sirve para cada prueba, o si no hace falta ninguno:
 
-1. El costo de un pedido usa el precio que da un servicio. La prueba quiere que el precio sea 12.
+1. El coste de un pedido usa el precio que da un servicio. La prueba quiere que el precio sea 12.
 2. La prueba debe mostrar qué dirección recibió el mensaje.
 3. Un pedido se guarda, y después la misma prueba lo vuelve a leer.
 4. `decide_order` debe rechazar un pedido que no está pagado.

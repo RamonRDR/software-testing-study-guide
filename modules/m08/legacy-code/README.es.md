@@ -82,7 +82,7 @@ Corregir un resultado extraño al mismo tiempo que lo registras: entonces ningun
 
 ## Seguridad
 
-Antes de llamar a un código desconocido, léelo y busca qué toca: archivos, una base de datos, mensajes. Sustituye esas partes o usa una carpeta temporal. Una pregunta al código no debe enviar un correo de verdad.
+Antes de llamar a un código desconocido, léelo y busca qué toca: archivos, una base de datos, mensajes. Reemplaza esas partes o usa una carpeta temporal. Una pregunta al código no debe enviar un correo de verdad.
 
 ## Actividad guiada
 
@@ -109,7 +109,7 @@ python practice/check.py m08/legacy-code
 Pregúntale al código sobre estos puntos, uno por uno, y convierte cada respuesta en una prueba:
 
 1. Un nombre con exactamente tantas letras como el ancho `w`. Puedes elegir un `w` pequeño en lugar de un nombre largo.
-2. Una etiqueta de caja, con `f=1`. ¿Muestra que el producto está bajo?
+2. Una etiqueta de caja, con `f=1`. ¿Muestra que quedan pocas unidades?
 3. Espacios antes y después del nombre.
 
 El proyecto tiene sus propias pruebas en `tests/test_labels.py`. No las abras todavía. Cuando tus pruebas encuentren todos los defectos del verificador, compáralas con las del proyecto: ¿qué registran ellas que las tuyas no? Después mira la [respuesta](../answers/README.es.md#probar-código-heredado).

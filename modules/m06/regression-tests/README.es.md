@@ -109,7 +109,7 @@ No escribas nombres de clientes, enlaces a informes privados ni datos reales en 
 
 Dos informes antiguos sobre las alertas se corrigieron en Stockroom:
 
-1. "El teclado estaba bajo el viernes y recibí la alerta. El sábado seguía bajo, y no hubo alerta."
+1. "El viernes quedaban pocos teclados y recibí la alerta. El sábado seguían quedando pocos, y no hubo alerta."
 2. "El servidor de correo estaba caído cuando se envió la alerta. Volvió el mismo día, pero la alerta nunca llegó."
 
 Alguien escribió una prueba para cada informe después de la corrección, y nunca las vio fallar:
@@ -146,7 +146,7 @@ def test_report_2_no_alert_after_the_server_came_back(history):
 python practice/check.py m06/regression-tests
 ```
 
-El verificador trae de vuelta los dos defectos, y los dos pasan sin ser encontrados. Cada prueba se detiene antes del paso en que aparece el defecto. Completa las dos y dales el nombre de la regla. Después mira cómo cada defecto hace fallar la prueba correcta:
+El verificador trae de vuelta los dos defectos, y los dos quedan sin encontrar. Cada prueba se detiene antes del paso en que aparece el defecto. Completa las dos y dales el nombre de la regla. Después mira cómo cada defecto hace fallar la prueba que le corresponde:
 
 ```bash
 python practice/check.py m06/regression-tests --show history-ignores-day
@@ -157,7 +157,7 @@ Compara con la [respuesta](../answers/README.es.md#pruebas-de-regresión).
 
 ## Resumen
 
-Mira la prueba fallar antes de la corrección y pasar después. Mantenla en la suite con el nombre de la regla, para que el defecto no vuelva en silencio.
+Comprueba que la prueba falla antes de la corrección y pasa después. Mantenla en la suite con el nombre de la regla, para que el defecto no vuelva en silencio.
 
 ## Navegación
 

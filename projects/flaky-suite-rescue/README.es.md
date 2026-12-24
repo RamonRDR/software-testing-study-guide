@@ -152,7 +152,7 @@ El verificador no puede verlo todo. Una prueba que lee el reloj pasa hoy y falla
 
 | Criterio | Todavía no | Bien | Muy bien |
 |---|---|---|---|
-| Diagnóstico | "Es inestable", sin una causa | Cada causa tiene evidencia de una ejecución | Se hizo fallar siempre cada causa antes de la corrección |
+| Diagnóstico | "Es inestable", sin una causa | Cada causa tiene evidencia de una ejecución | Se consiguió que cada causa fallara siempre antes de la corrección |
 | Estado compartido | Cada prueba limpia lo que dejó la anterior | Cada prueba recibe sus propios datos de fixtures | Sabes decir, para cada objeto compartido, qué prueba lo cambiaba y cuál dependía de él |
 | Reloj y azar | El valor solo se lee antes, o la semilla solo cambió de lugar | La fecha y la elección aleatoria vienen de la prueba | Los valores elegidos pueden revelar un defecto, y sabes decir cuál |
 | Protección | Una prueba se volvió más débil para ser estable | Los defectos plantados se siguen detectando | Cada comprobación eliminada o cambiada tiene un motivo escrito |

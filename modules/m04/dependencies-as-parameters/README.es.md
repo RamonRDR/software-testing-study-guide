@@ -102,13 +102,13 @@ def test_the_message_lists_the_product():
     assert messages == [("Products to restock: 1", "MOU-001")]
 ```
 
-Solo comprueba un mensaje que llega. Ejecuta el verificador para ver el defecto que pasa sin ser encontrado:
+Solo comprueba un mensaje que llega. Ejecuta el verificador para ver el defecto que queda sin encontrar:
 
 ```bash
 python practice/check.py m04/dependencies-as-parameters
 ```
 
-Es difícil encontrar un servidor real que falle cuando se lo pides, pero aquí `send` es un parámetro. Añade una segunda prueba. Llama a `notify` con un `send` que lanza `ConnectionRefusedError("server is down")` y después otra vez, el mismo día y con el mismo historial, con un `send` que funciona. ¿Qué debe devolver cada llamada? `ConnectionRefusedError` es un tipo de `OSError`, así que `notify` lo trata. Ejecuta de nuevo el verificador y compara con la [respuesta](../answers/README.es.md#dependencias-como-parámetros).
+Es difícil encontrar un servidor real que falle cuando se lo pides, pero aquí `send` es un parámetro. Añade una segunda prueba. Llama a `notify` con un `send` que genera `ConnectionRefusedError("server is down")` y después otra vez, el mismo día y con el mismo historial, con un `send` que funciona. ¿Qué debe devolver cada llamada? `ConnectionRefusedError` es un tipo de `OSError`, así que `notify` lo trata. Ejecuta de nuevo el verificador y compara con la [respuesta](../answers/README.es.md#dependencias-como-parámetros).
 
 ## Resumen
 

@@ -2,11 +2,11 @@
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
-Respuestas de las actividades guiadas de M08. Intenta cada actividad antes. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
+Respuestas de las actividades guiadas de M08. Intenta primero cada actividad. Cuando la pregunta es abierta, el texto dice qué necesita una buena respuesta.
 
 ## El ciclo de TDD
 
-**Ciclo 1.** El paso rojo obtiene 0 en lugar de 2. El cambio más simple no mira las unidades en existencias, porque ninguna prueba lo pide. Necesita `needs_restock` en la importación de `stockroom.rules`:
+**Ciclo 1.** El paso rojo obtiene 0 en lugar de 2. El cambio más simple no mira las unidades en existencias, porque ninguna prueba lo pide. Necesita `needs_restock` en el import de `stockroom.rules`:
 
 ```python
 def boxes_to_order(product, target, box):
@@ -147,10 +147,10 @@ This does not prove that the suite is complete.
 ```
 
 1. Con `w=9`, "USB cable" tiene exactamente 9 letras y no se corta.
-2. No. La etiqueta de caja de un producto bajo muestra solo las unidades. Puede ser a propósito o no. La prueba lo registra, y una persona decide.
+2. No. La etiqueta de caja de un producto con pocas unidades muestra solo las unidades. Puede ser a propósito o no. La prueba lo registra, y una persona decide.
 3. Los espacios se eliminan.
 
-`tests/test_labels.py` también registra que la marca no cuenta en el ancho: con `w=9`, un producto bajo da `001 * USB CABLE`, que tiene más de 9 letras. Registra además la etiqueta de estante y la de caja con 0 unidades. Una buena respuesta nombra al menos un punto que tus pruebas no registran y dice si se notaría un cambio ahí.
+`tests/test_labels.py` también registra que la marca no cuenta en el ancho: con `w=9`, un producto con pocas unidades da `001 * USB CABLE`, que tiene más de 9 letras. Registra además la etiqueta de estante y la de caja con 0 unidades. Una buena respuesta nombra al menos un punto que tus pruebas no registran y dice si se notaría un cambio ahí.
 
 ## Una estrategia de pruebas por riesgo
 
@@ -174,9 +174,9 @@ El comando muestra que `tests/test_alerts.py` falla con el defecto plantado: una
 
 2. Comentarios posibles:
 
-- `test_remove_all`: "El último `assert` está dentro del bloque `with`, después de la línea que lanza la excepción, así que nunca se ejecuta. Si una retirada rechazada cambiara el primer producto, la prueba seguiría pasando. ¿Puedes sacarlo del bloque y poner la regla en el nombre?"
+- `test_remove_all`: "El último `assert` está dentro del bloque `with`, después de la línea que genera la excepción, así que nunca se ejecuta. Si una retirada rechazada cambiara el primer producto, la prueba seguiría pasando. ¿Puedes sacarlo del bloque y poner la regla en el nombre?"
 - `test_to_restock`: "La lista esperada se calcula con `needs_restock`, la misma función que usa el código. Si esa regla está mal, los dos lados se equivocan juntos. ¿Puedes escribir los SKU a mano? El teclado está exactamente en su punto de reposición, así que es un buen caso."
-- `test_days_left`: "Sin una comparación, pasa cualquier número distinto de 0. 10 unidades a 4 por día duran 2,5 días, y un resultado de 2 no se notaría. ¿Puedes comparar con 2.5?"
+- `test_days_left`: "Sin una comparación, pasa cualquier número distinto de 0. 10 unidades a 4 por día duran 2.5 días, y un resultado de 2 no se notaría. ¿Puedes comparar con 2.5?"
 
 3. Las pruebas corregidas:
 
@@ -207,7 +207,7 @@ Planted defects caught: 3 of 3
 This does not prove that the suite is complete.
 ```
 
-`needs_restock` también sale de la importación, porque la prueba ya no la usa.
+`needs_restock` también sale del import, porque la prueba ya no la usa.
 
 ## La suite en CI
 
@@ -218,9 +218,9 @@ This does not prove that the suite is complete.
 
 **Parte 2**
 
-1. Falla `test_an_accent_is_kept`. Con `encoding="cp1252"` en `write_text`, la `ç` se escribe como un byte que no es UTF-8 válido, y `read_products` lanza `UnicodeDecodeError`. `test_a_good_row_is_imported` pasa porque sus letras tienen los mismos bytes en las dos codificaciones.
+1. Falla `test_an_accent_is_kept`. Con `encoding="cp1252"` en `write_text`, la `ç` se escribe como un byte que no es UTF-8 válido, y `read_products` genera `UnicodeDecodeError`. `test_a_good_row_is_imported` pasa porque sus letras tienen los mismos bytes en las dos codificaciones.
 
-2. La búsqueda hace fallar las dos pruebas, porque los dos archivos se escriben sin codificación. La que hoy pasa en CI fallaría el día en que alguien pusiera un acento en ella. La corrección es la misma en las dos. Esta es la segunda prueba:
+2. La búsqueda hace fallar las dos pruebas, porque los dos archivos se escriben sin codificación. La que hoy pasa en la CI fallaría el día en que alguien pusiera un acento en ella. La corrección es la misma en las dos. Esta es la segunda prueba:
 
 ```python
 # from practice/m08/suite-in-ci/solution/test_supplier_rows.py
@@ -240,7 +240,7 @@ El importador no necesita cambios. Ya dice con qué codificación lee.
 
 ## Mantener y eliminar pruebas
 
-1. Actualizarla. La regla cambió a propósito, y la documentación de la función lo confirma: con existencias suficientes, un pedido pagado se envía. Unirla con `test_paid_order` o eliminarla perdería el caso del límite, que ninguna otra prueba comprueba.
+1. Actualizarla. La regla cambió a propósito, y la documentación de la función lo confirma: con existencias suficientes, un pedido pagado se envía. Si se uniera con `test_paid_order` o se eliminara, se perdería el caso del límite, que ninguna otra prueba comprueba.
 
 2. Un resultado posible:
 

@@ -43,7 +43,7 @@ def test_the_configured_buyer(mails, monkeypatch):
 
 ## `monkeypatch.delenv`
 
-**Finalidad:** Elimina una variable de entorno durante la prueba. Con `raising=False`, también funciona en un ordenador donde la variable no existe.
+**Finalidad:** Elimina una variable de entorno durante la prueba. Con `raising=False`, también funciona en una computadora donde la variable no existe.
 
 **Firma:** `monkeypatch.delenv(name, raising=True)`
 

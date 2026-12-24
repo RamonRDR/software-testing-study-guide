@@ -14,7 +14,7 @@ Estas son las causas. El orden es aquel en el que suelen aparecer:
 | Azar | `test_a_reference_has_the_date_and_a_number` espera 0791, el cuarto número después de la semilla de otra prueba | Sola, el número es otro en casi todas las ejecuciones | Ejecutarla sola |
 | Reloj | `date.today()` se lee más de una vez en la misma comprobación | Ninguna en una ejecución normal. Se encuentra leyendo | Dar dos fechas distintas, como a medianoche |
 
-El estado compartido escondía el orden del conjunto. Mientras la entrega iba antes, solo un SKU estaba bajo, y un conjunto con un elemento solo tiene un orden. Con un inventario nuevo para cada prueba hay dos SKU, y aparece la segunda causa.
+El estado compartido escondía el orden del conjunto. Mientras la entrega iba antes, solo un SKU necesitaba reposición, y un conjunto con un elemento solo tiene un orden. Con un inventario nuevo para cada prueba hay dos SKU, y aparece la segunda causa.
 
 ```python
 # practice/m09/flaky-suite-rescue/solution/test_alerts.py
@@ -113,7 +113,7 @@ def test_a_reference_has_the_date_and_four_digits():
     assert new_reference(fifth_of_january, SmallNumber()) == "ORD-20270105-0042"
 ```
 
-`test_two_references_are_different` se eliminó. `new_reference` no promete referencias distintas: elige un número entre 10.000, así que dos pueden ser iguales, y la prueba fallaría más o menos una vez cada 10.000 ejecuciones. Si la tienda necesita referencias únicas, falta esa regla en el código, y el equipo debe saberlo. Una prueba que casi siempre pasa no la garantiza.
+`test_two_references_are_different` se eliminó. `new_reference` no promete referencias distintas: elige un número entre 10 000, así que dos pueden ser iguales, y la prueba fallaría más o menos una vez cada 10 000 ejecuciones. Si la tienda necesita referencias únicas, falta esa regla en el código, y el equipo debe saberlo. Una prueba que casi siempre pasa no la garantiza.
 
 ## Resultado esperado
 

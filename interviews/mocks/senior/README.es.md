@@ -14,7 +14,7 @@ Háblame de una decisión sobre pruebas que hoy tomarías de otra forma. ¿Qué 
 
 ## Etapa 2: Conceptos (10 minutos)
 
-Responde cada pregunta en unos tres minutos. Uno: un defecto plantado sobrevive a la suite. ¿Siempre escribes una prueba nueva? Dos: una prueba pasa con toda la suite y falla cuando se ejecuta sola. ¿Qué te dice esto, y qué buscas? Tres: una prueba de caracterización y una prueba de regresión parecen iguales en el código. ¿Cuál es la diferencia?
+Responde a cada pregunta en unos tres minutos. Uno: un defecto plantado sobrevive a la suite. ¿Siempre escribes una prueba nueva? Dos: una prueba pasa con toda la suite y falla cuando se ejecuta sola. ¿Qué te dice esto, y qué buscas? Tres: una prueba de caracterización y una prueba de regresión parecen iguales en el código. ¿Cuál es la diferencia?
 
 ## Etapa 3: Revisión de un pull request (15 minutos)
 

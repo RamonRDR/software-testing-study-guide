@@ -16,7 +16,7 @@ Un entorno virtual es una carpeta con sus propios paquetes de Python. Lo que ins
 
 Una dependencia fijada tiene una versión exacta. Esta guía va un paso más allá: el archivo `requirements/runtime.txt` es un lock. Enumera todos los paquetes, incluidos los que pytest necesita, con la versión exacta y los hashes de los archivos. Un hash es una huella digital: si el archivo descargado no es el que se registró, pip se niega a instalarlo.
 
-Esto importa para las pruebas porque un resultado debe cambiar solo cuando cambia tu código, no porque una herramienta se actualizó durante la noche.
+Esto importa para las pruebas porque un resultado debe cambiar solo cuando cambia tu código, no porque una herramienta se haya actualizado durante la noche.
 
 ## Ejemplos
 

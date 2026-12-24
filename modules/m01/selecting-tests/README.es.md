@@ -20,7 +20,7 @@ Mientras trabajas en una regla, no necesitas la suite completa cada vez. Hay tre
 
 La cuarta ya la conoces, `--lf`: solo las pruebas que fallaron la última vez que se ejecutaron.
 
-Una expresión alcanza más de lo que parece. `-k` busca en el nombre de la función, pero también en el nombre del archivo y de las carpetas dentro del proyecto, sin distinguir mayúsculas de minúsculas. Agrega `--collect-only` para ver qué incluye una selección antes de confiar en ella.
+Una expresión alcanza más de lo que parece. `-k` busca en el nombre de la función, pero también en el nombre del archivo y de las carpetas dentro del proyecto, sin distinguir mayúsculas de minúsculas. Añade `--collect-only` para ver qué incluye una selección antes de confiar en ella.
 
 ## Ejemplos
 
@@ -120,7 +120,7 @@ Usa la suite del propio proyecto, que se ejecuta cuando no das una ruta. Escribe
 2. Listar, sin ejecutar, las pruebas de `tests/test_stock.py` que tienen "remove" en el nombre, pero no "all".
 3. Listar todas las pruebas sobre reposición ("restock") de `tests/test_rules.py` y `tests/test_stock.py`, con un solo comando.
 
-Después ejecuta `python -m pytest -q --collect-only -k stock`. La lista incluye `test_unknown_product`, que no tiene "stock" en su nombre. ¿Por qué? Los nombres con corchetes son una prueba que se ejecuta con varios valores, que el módulo M02 explica. Compara con la [respuesta](../answers/README.es.md#elegir-qué-pruebas-ejecutar).
+Después ejecuta `python -m pytest -q --collect-only -k stock`. La lista incluye `test_unknown_product`, que no tiene "stock" en su nombre. ¿Por qué? Los nombres con corchetes son una prueba que se ejecuta con varios valores, algo que explica el módulo M02. Compara con la [respuesta](../answers/README.es.md#elegir-qué-pruebas-ejecutar).
 
 ## Resumen
 

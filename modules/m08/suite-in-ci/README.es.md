@@ -12,12 +12,12 @@ Entender cómo se ejecuta una suite en CI y reproducir localmente un fallo de CI
 
 ## Conceptos
 
-La CI, o integración continua, ejecuta las comprobaciones de un proyecto en otro ordenador cada vez que alguien propone un cambio. Ese ordenador es nuevo en cada ejecución: solo tiene lo que las instrucciones pusieron en él.
+La CI, o integración continua, ejecuta las comprobaciones de un proyecto en otra computadora cada vez que alguien propone un cambio. Esa computadora es nueva en cada ejecución: solo tiene lo que las instrucciones pusieron en ella.
 
 Las instrucciones de esta guía están en [`quality.yml`](../../../.github/workflows/quality.yml), en la carpeta `.github/workflows` de la raíz del repositorio. En palabras, dicen:
 
 - **Cuándo:** en un pull request hacia `main`, en cada cambio que llega a `main` y cuando alguien las inicia a mano.
-- **Dónde:** cada job se ejecuta en dos sistemas. Un job es una lista de pasos en un ordenador:
+- **Dónde:** cada job se ejecuta en dos sistemas. Un job es una lista de pasos en una computadora:
 
 ```yaml
     strategy:
@@ -29,11 +29,11 @@ Las instrucciones de esta guía están en [`quality.yml`](../../../.github/workf
 - **Primer job, `quality`:** comprobaciones que solo necesitan Python 3.12, como los enlaces y el plan de las lecciones.
 - **Segundo job, `testing-smoke`:** solo empieza si el primero pasa. Crea un entorno virtual, instala las versiones de `requirements/runtime.txt`, ejecuta los ejemplos de las lecciones y después ejecuta `python -m scripts.testing_smoke`. Ese script ejecuta las pruebas de Stockroom de la primera a la última y de la última a la primera, y exige una cobertura completa de ramas.
 
-Cuando una prueba pasa en tu ordenador y falla en CI, uno de los dos tiene algo que el otro no tiene. Busca la diferencia antes de cambiar el código.
+Cuando una prueba pasa en tu computadora y falla en la CI, uno de los dos tiene algo que el otro no tiene. Busca la diferencia antes de cambiar el código.
 
 ## Ejemplos
 
-Las diferencias más comunes, y cómo traer cada una a tu ordenador:
+Las diferencias más comunes, y cómo traer cada una a tu computadora:
 
 | Diferencia | Señal en el informe | Cómo reproducirla |
 |---|---|---|
@@ -59,7 +59,7 @@ def test_the_file_keeps_the_accents(tmp_path):
     assert "Cabo de força" in text
 ```
 
-`read_text` no recibe la codificación, así que Python 3.12 le pregunta al sistema. Linux responde UTF-8, y muchos ordenadores con Windows responden `cp1252`. Si el tuyo es uno de ellos, la prueba ya te falla. Para reproducir el fallo en cualquier lugar, un segundo archivo escribe esa codificación en la llamada:
+`read_text` no recibe la codificación, así que Python 3.12 le pregunta al sistema. Linux responde UTF-8, y muchas computadoras con Windows responden `cp1252`. Si la tuya es una de ellas, la prueba ya te falla. Para reproducir el fallo en cualquier lugar, un segundo archivo escribe esa codificación en la llamada:
 
 ```python
 # from practice/m08/suite-in-ci/example/test_as_on_windows.py
@@ -115,7 +115,7 @@ FAILED practice/m08/suite-in-ci/example/test_accents.py::test_the_file_keeps_the
 
 ## Errores comunes
 
-Ejecutar la CI de nuevo hasta que pase: una diferencia de entorno no desaparece. Marcar la prueba para saltarla en Windows, lo que oculta el defecto a quienes usan Windows. Corregir a base de intentos, un commit por cada suposición, cuando la diferencia se puede reproducir en tu ordenador en un minuto. Leer solo la última línea del informe: primero mira qué job y qué paso fallaron.
+Ejecutar la CI de nuevo hasta que pase: una diferencia de entorno no desaparece. Marcar la prueba para omitirla en Windows, lo que oculta el defecto a quienes usan Windows. Corregir a base de intentos, un commit por cada suposición, cuando la diferencia se puede reproducir en tu computadora en un minuto. Leer solo la última línea del informe: primero mira qué job y qué paso fallaron.
 
 ## Seguridad
 
@@ -160,7 +160,7 @@ Compara con la [respuesta](../answers/README.es.md#la-suite-en-ci).
 
 ## Resumen
 
-La CI es otro ordenador con instrucciones escritas. Cuando solo falla ella, encuentra la diferencia, reprodúcela en tu ordenador y corrige la causa.
+La CI es otra computadora con instrucciones escritas. Cuando solo falla ella, encuentra la diferencia, reprodúcela en tu computadora y corrige la causa.
 
 ## Navegación
 

@@ -16,7 +16,7 @@ Muchas pruebas empiezan con la misma preparación. Cuando se copia de prueba en 
 
 Una fixture es una función que prepara algo para una prueba. La marcas con `@pytest.fixture`, y la prueba la pide escribiendo su nombre como parámetro. Antes de ejecutar la prueba, pytest llama a la fixture y pasa el valor devuelto a ese parámetro.
 
-Por defecto, cada prueba recibe un valor nuevo. Esto importa aquí, porque un `Stock` guarda varios productos y cambia en su lugar: `stock.receive` modifica el propio objeto, a diferencia de la función `receive` de las reglas.
+Por defecto, cada prueba recibe un valor nuevo. Esto importa aquí, porque un `Stock` guarda varios productos y puede cambiar: `stock.receive` modifica el propio objeto, a diferencia de la función `receive` de las reglas.
 
 ```pycon
 >>> from stockroom.rules import Product
@@ -107,7 +107,7 @@ def test_order_for_all_ten_units_ships():
     assert decide_order(cable, 10, paid=True, backorder_allowed=False) == "ship"
 ```
 
-Ejecuta el verificador y mira qué defecto pasa sin ser encontrado:
+Ejecuta el verificador y mira qué defecto queda sin encontrar:
 
 ```bash
 python practice/check.py m03/first-fixture

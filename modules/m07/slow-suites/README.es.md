@@ -18,7 +18,7 @@ Por lo general, unas pocas pruebas gastan la mayor parte del tiempo. Para cada u
 
 - **Una pausa de verdad.** Pasa la espera como parámetro y compruébala en lugar de esperarla.
 - **Un proceso, un archivo o una base** que la regla no necesita. Prueba la regla en un nivel más bajo y conserva una prueba de la conexión real.
-- **Una preparación costosa que se repite en cada prueba.** Un ámbito mayor para la fixture ayuda cuando nada la modifica, como en M03.
+- **Una preparación costosa que se repite en cada prueba.** Un alcance mayor de la fixture ayuda cuando nada la modifica, como en M03.
 
 Borrar u omitir una prueba también es rápido, pero entonces un defecto puede pasar. Después de cada cambio, comprueba que la suite todavía detecta los mismos defectos.
 
@@ -92,7 +92,7 @@ $ python -m pytest -q practice/m07/slow-suites/example
 
 ## Errores comunes
 
-Mejorar una prueba de 0.01 segundos porque es fácil, cuando otra tarda dos segundos. Sustituir todo por dobles: la suite es rápida, y nadie comprueba que las partes reales encajan. Ampliar el ámbito de una fixture que las pruebas modifican: ganas tiempo y una dependencia del orden. Medir una sola vez: la primera ejecución puede incluir un trabajo que las siguientes no repiten.
+Mejorar una prueba de 0.01 segundos porque es fácil, cuando otra tarda dos segundos. Reemplazar todo por dobles: la suite es rápida, y nadie comprueba que las partes reales encajan. Ampliar el alcance de una fixture que las pruebas modifican: ganas tiempo y una dependencia del orden. Medir una sola vez: la primera ejecución puede incluir un trabajo que las siguientes no repiten.
 
 ## Seguridad
 
