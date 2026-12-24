@@ -1,0 +1,226 @@
+{
+  "defects": {
+    "m09-receive-refuses-one-unit": {
+      "file": "stockroom/rules.py",
+      "description": "receive needs at least two units",
+      "old": "\"\"\"Return the product with amount more units.\"\"\"\n    _require_whole_number(\"amount\", amount, minimum=1)",
+      "new": "\"\"\"Return the product with amount more units.\"\"\"\n    _require_whole_number(\"amount\", amount, minimum=2)"
+    },
+    "m09-remove-accepts-zero": {
+      "file": "stockroom/rules.py",
+      "description": "remove accepts zero units",
+      "old": "\"\"\"Return the product with amount fewer units, never below zero.\"\"\"\n    _require_whole_number(\"amount\", amount, minimum=1)",
+      "new": "\"\"\"Return the product with amount fewer units, never below zero.\"\"\"\n    _require_whole_number(\"amount\", amount, minimum=0)"
+    },
+    "m09-remove-lets-one-too-many": {
+      "file": "stockroom/rules.py",
+      "description": "one unit above the stock is not refused as such",
+      "old": "if amount > product.quantity:",
+      "new": "if amount > product.quantity + 1:"
+    },
+    "m09-restock-only-at-the-point": {
+      "file": "stockroom/rules.py",
+      "description": "a product below its reorder point is not listed",
+      "old": "product.quantity <= product.reorder_point",
+      "new": "product.quantity == product.reorder_point"
+    },
+    "m09-restock-one-early": {
+      "file": "stockroom/rules.py",
+      "description": "one unit above the reorder point needs restock",
+      "old": "product.quantity <= product.reorder_point",
+      "new": "product.quantity <= product.reorder_point + 1"
+    },
+    "m09-sku-ignores-what-follows": {
+      "file": "stockroom/rules.py",
+      "description": "a SKU with extra characters at the end is accepted",
+      "old": "SKU_PATTERN.fullmatch(self.sku)",
+      "new": "SKU_PATTERN.match(self.sku)"
+    },
+    "m09-sku-without-hyphen": {
+      "file": "stockroom/rules.py",
+      "description": "a SKU without the hyphen is accepted",
+      "old": "[A-Z]{3}-[0-9]{3}",
+      "new": "[A-Z]{3}-?[0-9]{3}"
+    },
+    "m09-name-of-any-type": {
+      "file": "stockroom/rules.py",
+      "description": "a name that is not text loses its documented error",
+      "old": "        _require_text(\"name\", self.name)\n",
+      "new": ""
+    },
+    "m09-true-counts-as-one": {
+      "file": "stockroom/rules.py",
+      "description": "True is accepted as a number",
+      "old": "isinstance(value, bool) or not isinstance(value, int)",
+      "new": "not isinstance(value, int)"
+    },
+    "m09-wrong-type-is-value-error": {
+      "file": "stockroom/rules.py",
+      "description": "a number of the wrong type raises ValueError",
+      "old": "raise TypeError(f\"{field} must be a whole number\")",
+      "new": "raise ValueError(f\"{field} must be a whole number\")"
+    },
+    "m09-message-names-wrong-field": {
+      "file": "stockroom/rules.py",
+      "description": "a wrong reorder point is reported as quantity",
+      "old": "_require_whole_number(\"reorder_point\"",
+      "new": "_require_whole_number(\"quantity\""
+    },
+    "m09-import-accepts-extra-cells": {
+      "file": "stockroom/importer.py",
+      "description": "a row with too many cells is accepted",
+      "old": "if None in row or None in row.values():",
+      "new": "if None in row.values():"
+    },
+    "m09-import-hides-the-field": {
+      "file": "stockroom/importer.py",
+      "description": "the problem does not say which column is wrong",
+      "old": "raise ValueError(f\"{field} must be a whole number\")",
+      "new": "raise ValueError(\"a cell must be a whole number\")"
+    },
+    "m09-import-loses-the-reason": {
+      "file": "stockroom/importer.py",
+      "description": "the problem has the line but not the reason",
+      "old": "line {rows.line_num}: {error}",
+      "new": "line {rows.line_num}: invalid row"
+    },
+    "m09-database-add-overwrites": {
+      "file": "stockroom/database.py",
+      "description": "adding a repeated SKU replaces the saved product",
+      "old": "\"INSERT INTO products VALUES",
+      "new": "\"INSERT OR REPLACE INTO products VALUES"
+    },
+    "m09-database-open-erases": {
+      "file": "stockroom/database.py",
+      "description": "opening the stock again erases the products",
+      "old": "CREATE TABLE IF NOT EXISTS products (",
+      "new": "DROP TABLE IF EXISTS products;\nCREATE TABLE products ("
+    },
+    "m09-database-changes-every-row": {
+      "file": "stockroom/database.py",
+      "description": "a change to one product changes all of them",
+      "old": "\"UPDATE products SET quantity = ? WHERE sku = ?\",\n                                 (product.quantity, product.sku)",
+      "new": "\"UPDATE products SET quantity = ?\",\n                                 (product.quantity,)"
+    },
+    "m09-database-forgets-add": {
+      "file": "stockroom/database.py",
+      "description": "an added product is lost when the connection closes",
+      "old": "            with self._connection:\n                self._connection.execute(\n                    \"INSERT",
+      "new": "            if True:\n                self._connection.execute(\n                    \"INSERT"
+    },
+    "m09-alert-sent-without-products": {
+      "file": "stockroom/alerts.py",
+      "description": "a message is sent when there is nothing to restock",
+      "old": "    if not skus:\n        return []\n",
+      "new": ""
+    },
+    "m09-alert-counts-every-product": {
+      "file": "stockroom/alerts.py",
+      "description": "the subject counts all the products of the stock",
+      "old": "restock: {len(skus)}\"",
+      "new": "restock: {len(stock.products())}\""
+    },
+    "m09-alert-one-message-each": {
+      "file": "stockroom/alerts.py",
+      "description": "the buyer receives one message for each product",
+      "old": "        send(f\"Products to restock: {len(skus)}\", \"\\n\".join(skus))\n",
+      "new": "        for sku in skus:\n            send(\"Products to restock: 1\", sku)\n"
+    },
+    "m09-alert-records-only-first": {
+      "file": "stockroom/alerts.py",
+      "description": "only the first product of the message is recorded",
+      "old": "history.record(sku, today)",
+      "new": "history.record(skus[0], today)"
+    },
+    "m09-alert-returns-earlier-ones": {
+      "file": "stockroom/alerts.py",
+      "description": "the result includes products that were not in the message",
+      "old": "    return skus\n",
+      "new": "    return stock.to_restock()\n"
+    },
+    "m09-alert-handles-only-timeout": {
+      "file": "stockroom/alerts.py",
+      "description": "a refused connection stops the program",
+      "old": "except OSError as error",
+      "new": "except TimeoutError as error"
+    },
+    "m09-alert-dated-tomorrow": {
+      "file": "stockroom/alerts.py",
+      "description": "the daily alert is recorded on the next day",
+      "old": "history, date.today())",
+      "new": "history, date.fromordinal(date.today().toordinal() + 1))"
+    }
+  },
+  "exercises": {
+    "m09/stock-rules-suite": {
+      "defects": [
+        "receive-ignores-amount",
+        "m09-receive-refuses-one-unit",
+        "m01-receive-accepts-zero",
+        "remove-ignores-amount",
+        "remove-rejects-last-unit",
+        "m09-remove-lets-one-too-many",
+        "m09-remove-accepts-zero",
+        "m09-restock-only-at-the-point",
+        "m09-restock-one-early",
+        "restock-ignores-reorder-point"
+      ],
+      "start": "MISSED"
+    },
+    "m09/validation-negative-cases": {
+      "defects": [
+        "m09-sku-ignores-what-follows",
+        "m09-sku-without-hyphen",
+        "m02-sku-accepts-lowercase",
+        "m02-name-accepts-spaces",
+        "m09-name-of-any-type",
+        "m09-true-counts-as-one",
+        "m09-wrong-type-is-value-error",
+        "m09-message-names-wrong-field",
+        "m02-minimum-is-refused"
+      ],
+      "start": "MISSED"
+    },
+    "m09/tested-csv-importer": {
+      "defects": [
+        "m07-import-accepts-other-columns",
+        "m07-import-ignores-missing-cells",
+        "m09-import-accepts-extra-cells",
+        "m09-import-hides-the-field",
+        "m09-import-loses-the-reason",
+        "import-reports-wrong-line",
+        "import-stops-at-first-problem",
+        "import-keeps-repeated-sku"
+      ],
+      "start": "the acceptance tests fail on your code",
+      "code": true
+    },
+    "m09/isolated-sqlite-persistence": {
+      "defects": [
+        "m09-database-forgets-add",
+        "database-does-not-save-receive",
+        "m09-database-open-erases",
+        "m09-database-changes-every-row",
+        "m09-database-add-overwrites",
+        "database-saves-before-failing",
+        "database-allows-negative"
+      ],
+      "start": "in reverse order",
+      "anyOrder": true
+    },
+    "m09/restock-alerts-doubles": {
+      "defects": [
+        "m09-alert-sent-without-products",
+        "m09-alert-counts-every-product",
+        "m09-alert-one-message-each",
+        "m09-alert-returns-earlier-ones",
+        "m09-alert-records-only-first",
+        "m09-alert-handles-only-timeout",
+        "alert-recorded-before-sending",
+        "alert-ignores-buyer",
+        "m09-alert-dated-tomorrow"
+      ],
+      "start": "MISSED"
+    }
+  }
+}
