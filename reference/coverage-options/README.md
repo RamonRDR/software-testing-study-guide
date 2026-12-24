@@ -116,7 +116,7 @@ def test_the_last_box_is_not_full():
 
 ## Run the examples
 
-The tests of this page miss three lines of `purchasing.py`: the two refusals, in lines 11 and 13, and the product that needs no order, in line 15:
+The tests of this page miss two lines of `purchasing.py`: the refusal of a target that is too low, in line 13, and the product that needs no order, in line 15:
 
 ```text
 $ python -m pytest -q --cov=stockroom.purchasing --cov-branch --cov-report= practice/m10/coverage-options
@@ -128,9 +128,9 @@ $ python -m pytest -q --cov=stockroom.purchasing --cov-branch --cov-report= prac
 $ python -m coverage report --show-missing
 Name                      Stmts   Miss Branch BrPart  Cover   Missing
 ---------------------------------------------------------------------
-stockroom/purchasing.py      10      3      6      3    62%   11, 13, 15
+stockroom/purchasing.py      10      2      4      2    71%   13, 15
 ---------------------------------------------------------------------
-TOTAL                        10      3      6      3    62%
+TOTAL                        10      2      4      2    71%
 ```
 
 ## Navigation

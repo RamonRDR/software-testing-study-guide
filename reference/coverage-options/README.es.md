@@ -116,7 +116,7 @@ def test_the_last_box_is_not_full():
 
 ## Ejecutar los ejemplos
 
-Las pruebas de esta página dejan fuera tres líneas de `purchasing.py`: los dos rechazos, en las líneas 11 y 13, y el producto que no necesita pedido, en la línea 15:
+Las pruebas de esta página dejan fuera dos líneas de `purchasing.py`: el rechazo de una cantidad deseada demasiado baja, en la línea 13, y el producto que no necesita pedido, en la línea 15:
 
 ```text
 $ python -m pytest -q --cov=stockroom.purchasing --cov-branch --cov-report= practice/m10/coverage-options
@@ -128,9 +128,9 @@ $ python -m pytest -q --cov=stockroom.purchasing --cov-branch --cov-report= prac
 $ python -m coverage report --show-missing
 Name                      Stmts   Miss Branch BrPart  Cover   Missing
 ---------------------------------------------------------------------
-stockroom/purchasing.py      10      3      6      3    62%   11, 13, 15
+stockroom/purchasing.py      10      2      4      2    71%   13, 15
 ---------------------------------------------------------------------
-TOTAL                        10      3      6      3    62%
+TOTAL                        10      2      4      2    71%
 ```
 
 ## Navegación

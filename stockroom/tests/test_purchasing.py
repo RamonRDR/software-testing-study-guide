@@ -35,3 +35,10 @@ def test_box_must_have_units():
 def test_target_must_be_above_the_reorder_point():
     with pytest.raises(ValueError, match="target must be above the reorder point"):
         boxes_to_order(cable(4), target=4, box=10)
+
+
+@pytest.mark.parametrize("value", [20.1, "20", True])
+@pytest.mark.parametrize("field", ["target", "box"])
+def test_target_and_box_must_be_whole_numbers(field, value):
+    with pytest.raises(TypeError, match=f"{field} must be a whole number"):
+        boxes_to_order(cable(4), **{"target": 20, "box": 10, field: value})

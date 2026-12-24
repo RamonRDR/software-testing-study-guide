@@ -1,5 +1,5 @@
 """How much to order from the supplier, who only sells whole boxes."""
-from stockroom.rules import needs_restock
+from stockroom.rules import _require_whole_number, needs_restock
 
 
 def boxes_to_order(product, target, box):
@@ -7,8 +7,8 @@ def boxes_to_order(product, target, box):
 
     A product above its reorder point needs no order.
     """
-    if box < 1:
-        raise ValueError("box must be at least 1")
+    _require_whole_number("target", target, minimum=1)
+    _require_whole_number("box", box, minimum=1)
     if target <= product.reorder_point:
         raise ValueError("target must be above the reorder point")
     if not needs_restock(product):
