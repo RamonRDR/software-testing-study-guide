@@ -50,6 +50,20 @@ Um item marcado tem evidência no repositório ou no PR; os outros dependem do G
 - [x] AC-04.05 · A suíte do próprio projeto encontra todos os defeitos plantados do catálogo comum e dos catálogos dos módulos
 - [x] AC-04.06 · Nenhum teste usa a rede, e o FastAPI é usado só no M05
 - [x] AC-04.07 · As aulas em inglês e o texto das respostas foram lidos em conjunto, e as traduções por amostra
-- [ ] AC-04.08 · CI passa no Ubuntu e no Windows, com logs lidos
-- [ ] AC-04.09 · Codex Review e auditoria separada no HEAD exato
-- [ ] AC-04.10 · Squash autorizado e conferência da main depois do merge
+- [x] AC-04.08 · CI passa no Ubuntu e no Windows, com logs lidos
+- [x] AC-04.09 · Codex Review e auditoria separada no HEAD exato
+- [x] AC-04.10 · Squash autorizado e conferência da main depois do merge
+
+## Sprint 5
+
+- [x] AC-05.01 · M07 e M08 publicados com 14 aulas em três idiomas, com código e resultados iguais
+- [x] AC-05.02 · M10 publicado com 12 categorias e 100 entradas, cada uma com finalidade, assinatura, exemplo conferido e aula
+- [x] AC-05.03 · Toda atividade tem resposta, com link na aula, em três idiomas
+- [x] AC-05.04 · Stockroom 0.4.0 passa em duas ordens, sem testes pulados e com cobertura total de desvios
+- [x] AC-05.05 · Cada solução encontra os defeitos do seu exercício, e cada start é acusado como incompleto
+- [x] AC-05.06 · A suíte do próprio projeto encontra todos os defeitos plantados do catálogo comum e dos catálogos dos módulos
+- [x] AC-05.07 · As aulas, as respostas e a referência em inglês foram lidas em conjunto, e as traduções por amostra
+- [x] AC-05.08 · O README do guia lista cada entrada publicada uma vez e em ordem, em três idiomas, e o validador confere isso
+- [ ] AC-05.09 · CI passa no Ubuntu e no Windows, com logs lidos
+- [ ] AC-05.10 · Codex Review e auditoria separada no HEAD exato
+- [ ] AC-05.11 · Squash autorizado e conferência da main depois do merge

@@ -47,3 +47,15 @@ Checked locally on 2026-12-24 with Python 3.12.3 and 3.12.13 on Linux:
 - The three modules were written separately and then read together in English. The translations were read by sample.
 
 Not compared by CI: the pdb sessions and the output of `git bisect`, copied from real runs with shortened paths and only the lines that matter. Not verified by this record: Windows and Codex Review, which belong to the PR.
+
+## Sprint 5
+
+Checked locally on 2026-12-24 with Python 3.12.3 and 3.12.13 on Linux:
+
+- Every console and Python session of M00 to M08, and every console of M10, was run with both versions, and the output matches the text.
+- The solutions catch all the planted defects of their exercises, and the project's own suite catches the 72 in the catalogs.
+- Each example of the reference is a passage of a file or a real command. The commands written as comments inside a passage are not run by CI.
+- The two modules and the reference were written separately and then read together in English. The translations were read by sample.
+- The README had listed M01 to M03 twice since Sprint 4. It was corrected, and the validator now rejects a repeated, missing or misplaced entry.
+
+Not compared by CI: the outputs of `--durations`, because the times change. The start of the flaky test exercise is not run, because it fails only sometimes. Not verified by this record: Windows and Codex Review, which belong to the PR.

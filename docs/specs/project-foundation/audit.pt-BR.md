@@ -47,3 +47,15 @@ Conferido localmente em 24/12/2026 com Python 3.12.3 e 3.12.13 no Linux:
 - Os três módulos foram escritos separadamente e depois lidos em conjunto em inglês. As traduções foram lidas por amostra.
 
 O CI não compara: as sessões do pdb e a saída do `git bisect`, copiadas de execuções reais com caminhos encurtados e só as linhas que importam. Este registro não verifica: o Windows e o Codex Review, que ficam no PR.
+
+## Sprint 5
+
+Conferido localmente em 24/12/2026 com Python 3.12.3 e 3.12.13 no Linux:
+
+- Todos os comandos e sessões de Python do M00 ao M08, e todos os comandos do M10, foram executados com as duas versões, e a saída é igual à do texto.
+- As soluções encontram todos os defeitos plantados dos seus exercícios, e a suíte do próprio projeto encontra os 72 dos catálogos.
+- Cada exemplo da referência é um trecho de um arquivo ou um comando real. O CI não executa os comandos escritos como comentário dentro de um trecho.
+- Os dois módulos e a referência foram escritos separadamente e depois lidos em conjunto em inglês. As traduções foram lidas por amostra.
+- O README listava M01 a M03 duas vezes desde o Sprint 4. Isso foi corrigido, e agora o validador recusa uma entrada repetida, ausente ou fora do lugar.
+
+O CI não compara as saídas de `--durations`, porque os tempos mudam. O start do exercício de teste instável não é executado, porque só falha às vezes. Este registro não verifica: o Windows e o Codex Review, que ficam no PR.

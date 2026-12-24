@@ -3,13 +3,13 @@ import unittest
 
 from scripts.validate import ROOT
 from scripts.validate_curriculum import (
-    MANIFEST, SCHEMA, parse_json, validate_manifest, validate_repository, schema_errors,
+    MANIFEST, SCHEMA, guide_index_errors, parse_json, validate_manifest, validate_repository, schema_errors,
     windows_reserved_component,
 )
 
 
 # Modules whose lessons are all published; extend once per module sprint.
-PUBLISHED_MODULES = ("M00", "M01", "M02", "M03", "M04", "M05", "M06")
+PUBLISHED_MODULES = ("M00", "M01", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M10")
 PUBLISHED_ENTRIES = ()
 
 class CurriculumTests(unittest.TestCase):
@@ -29,6 +29,22 @@ class CurriculumTests(unittest.TestCase):
 
     def test_repository_manifest(self):
         self.assertEqual(validate_repository(), [])
+
+    def test_guide_index(self):
+        def errors(*lines):
+            index = "".join(f"{i}. [{title}]({path})\n" for i, (title, path) in enumerate(lines, 1))
+            return guide_index_errors(manifest, {"README.md": index})
+
+        entries = [{"status": status, "titles": dict.fromkeys(("en", "pt-BR", "es"), name),
+                    "localizedPaths": dict.fromkeys(("en", "pt-BR", "es"), name + "/README.md")}
+                   for name, status in (("one", "published"), ("two", "published"), ("three", "planned"))]
+        manifest = {"modules": [{"entries": entries}]}
+        one, two = ("one", "one/README.md"), ("two", "two/README.md")
+        message = "README.md: the list must have each published entry once, in order"
+        self.assertNotIn(message, errors(one, two))
+        for lines in ((one,), (one, two, one), (two, one), (one, ("two", "one/README.md"))):
+            with self.subTest(lines=lines):
+                self.assertIn(message, errors(*lines))
 
     def test_planned_inventory(self):
         modules = self.manifest["modules"]

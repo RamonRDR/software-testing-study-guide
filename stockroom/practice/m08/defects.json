@@ -1,0 +1,52 @@
+{
+  "defects": {
+    "m08-label-keeps-spaces": {
+      "file": "stockroom/labels.py",
+      "description": "the spaces around the name are printed",
+      "old": "p.name.strip().upper()",
+      "new": "p.name.upper()"
+    },
+    "m08-order-never-waits": {
+      "file": "stockroom/orders.py",
+      "description": "an order that could wait is rejected",
+      "old": "return \"backorder\" if backorder_allowed else \"reject\"",
+      "new": "return \"reject\""
+    }
+  },
+  "exercises": {
+    "m08/tdd-cycle": {
+      "defects": [
+        "boxes-ignore-reorder-point",
+        "boxes-forget-stock",
+        "boxes-round-down",
+        "boxes-one-too-many"
+      ],
+      "start": "MISSED"
+    },
+    "m08/legacy-code": {
+      "defects": [
+        "label-cuts-one-more",
+        "label-marks-box",
+        "m08-label-keeps-spaces"
+      ],
+      "start": "MISSED"
+    },
+    "m08/reviewing-tests": {
+      "defects": [
+        "remove-all-changes-before-failing",
+        "restock-ignores-reorder-point",
+        "days-left-rounds"
+      ],
+      "start": "MISSED"
+    },
+    "m08/test-maintenance": {
+      "defects": [
+        "decision-refuses-last-unit",
+        "decision-ignores-payment",
+        "decision-ignores-backorder",
+        "m08-order-never-waits"
+      ],
+      "start": "must pass on the correct code"
+    }
+  }
+}

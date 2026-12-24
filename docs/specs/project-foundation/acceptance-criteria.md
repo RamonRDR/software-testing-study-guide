@@ -50,6 +50,20 @@ A checked item has evidence in the repository or in the PR; the others depend on
 - [x] AC-04.05 · The project's own suite catches every planted defect in the shared catalog and in the catalogs of the modules
 - [x] AC-04.06 · No test uses the network, and FastAPI is used only in M05
 - [x] AC-04.07 · The English lessons and the text of the answers were read together, and the translations by sample
-- [ ] AC-04.08 · CI passes on Ubuntu and Windows, with logs read
-- [ ] AC-04.09 · Codex Review and separate audit on the exact HEAD
-- [ ] AC-04.10 · Authorized squash and check of main after the merge
+- [x] AC-04.08 · CI passes on Ubuntu and Windows, with logs read
+- [x] AC-04.09 · Codex Review and separate audit on the exact HEAD
+- [x] AC-04.10 · Authorized squash and check of main after the merge
+
+## Sprint 5
+
+- [x] AC-05.01 · M07 and M08 published with 14 lessons in three languages, with equal code and results
+- [x] AC-05.02 · M10 published with 12 categories and 100 entries, each with purpose, signature, checked example and lesson
+- [x] AC-05.03 · Every activity has an answer, linked from the lesson, in three languages
+- [x] AC-05.04 · Stockroom 0.4.0 passes in two orders, without skips and with full branch coverage
+- [x] AC-05.05 · Each solution catches the defects of its exercise, and each start is reported as incomplete
+- [x] AC-05.06 · The project's own suite catches every planted defect in the shared catalog and in the catalogs of the modules
+- [x] AC-05.07 · The English lessons, answers and reference were read together, and the translations by sample
+- [x] AC-05.08 · The guide README lists each published entry once and in order, in three languages, and the validator checks it
+- [ ] AC-05.09 · CI passes on Ubuntu and Windows, with logs read
+- [ ] AC-05.10 · Codex Review and separate audit on the exact HEAD
+- [ ] AC-05.11 · Authorized squash and check of main after the merge

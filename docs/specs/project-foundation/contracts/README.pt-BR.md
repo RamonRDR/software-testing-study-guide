@@ -15,11 +15,16 @@ O [manifesto](../../../../curriculum/manifest.json) é o inventário planejado, 
 
 ## Referência
 
-Doze categorias, com 100 registros no total. Os campos de cada registro são definidos no Sprint 5.
+Doze categorias com 100 entradas no total. O [validador](../../../../scripts/reference.py) confere cada página publicada:
+
+- As entradas têm os mesmos quatro campos, nesta ordem: finalidade, assinatura, exemplo e aula.
+- O título de uma entrada é o nome a consultar. O código em um título é o mesmo nos três idiomas.
+- Todo exemplo é um trecho de um arquivo da pasta `stockroom`, ou um comando com a saída real. As últimas seções executam os exemplos e levam ao guia.
+- A aula é uma aula publicada deste guia, no mesmo idioma.
 
 ## Stockroom
 
-O [Stockroom](../../../../stockroom/stockroom/rules.py) 0.3.0 tem estes módulos:
+O [Stockroom](../../../../stockroom/stockroom/rules.py) 0.4.0 tem estes módulos:
 
 - `rules`: `Product`, `receive`, `remove` e `needs_restock`. Eles devolvem um produto novo e nunca alteram o original.
 - `stock`: `Stock` guarda vários produtos e muda no próprio objeto. `remove_all` retira unidades de todos os produtos pedidos ou de nenhum.
@@ -33,6 +38,8 @@ O [Stockroom](../../../../stockroom/stockroom/rules.py) 0.3.0 tem estes módulos
 - `references`: `new_reference` depende da data e do acaso, e os dois podem ser passados como parâmetro.
 - `cli`: `main` devolve 0, ou 1 quando o estoque recusa o comando. O `argparse` termina com 2 quando o uso está errado.
 - `api`: `create_app` responde 404 para um SKU desconhecido, 409 para estoque insuficiente e 422 para dados inválidos. É o único módulo que precisa do FastAPI.
+- `purchasing`: `boxes_to_order` devolve as caixas inteiras que levam um produto até a quantidade desejada.
+- `labels`: `label` mantém os casos estranhos de um sistema antigo. Os testes dela registram esses casos.
 
 Tipos inválidos geram `TypeError`, valores inválidos geram `ValueError`, retirar mais do que o estoque gera `InsufficientStock`, e um SKU que não está no estoque gera `UnknownProduct`. Os próximos sprints ampliam este contrato por versão.
 

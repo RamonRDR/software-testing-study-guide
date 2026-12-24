@@ -15,11 +15,16 @@ The [manifest](../../../../curriculum/manifest.json) is the planned inventory, c
 
 ## Reference
 
-Twelve categories with 100 entries in total. The fields of each entry are defined in Sprint 5.
+Twelve categories with 100 entries in total. The [validator](../../../../scripts/reference.py) checks each published page:
+
+- The entries have the same four fields, in this order: purpose, signature, example and lesson.
+- The heading of an entry is the name to look up. Code in a heading is the same in the three languages.
+- Every example is a passage of a file in the `stockroom` folder, or a command with its real output. The last sections run the examples and link to the guide.
+- The lesson is a published lesson of this guide, in the same language.
 
 ## Stockroom
 
-[Stockroom](../../../../stockroom/stockroom/rules.py) 0.3.0 has these modules:
+[Stockroom](../../../../stockroom/stockroom/rules.py) 0.4.0 has these modules:
 
 - `rules`: `Product`, `receive`, `remove` and `needs_restock`. They return a new product and never change the original.
 - `stock`: `Stock` keeps several products and changes in place. `remove_all` takes units from all the requested products or from none.
@@ -33,6 +38,8 @@ Twelve categories with 100 entries in total. The fields of each entry are define
 - `references`: `new_reference` depends on the date and on chance, and both can be passed in.
 - `cli`: `main` returns 0, or 1 when the stock refuses the command. `argparse` ends with 2 for wrong usage.
 - `api`: `create_app` answers 404 for an unknown SKU, 409 for not enough stock and 422 for invalid data. It is the only module that needs FastAPI.
+- `purchasing`: `boxes_to_order` returns the whole boxes that bring a product to a target.
+- `labels`: `label` keeps the odd cases of an older system. Its tests record them.
 
 Invalid types raise `TypeError`, invalid values raise `ValueError`, removing more than the stock raises `InsufficientStock`, and a SKU that is not in the stock raises `UnknownProduct`. Later sprints extend this contract by version.
 
