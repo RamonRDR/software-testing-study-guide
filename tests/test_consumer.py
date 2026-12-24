@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from scripts import consumer
 from scripts.validate import ROOT, tracked_regular_files
@@ -144,6 +145,21 @@ class ConsumerTests(unittest.TestCase):
         for path in ("../a", "/a", "a//b", "a/./b", "a\\b", ".git/config", "a/.GIT/b", ""):
             with self.subTest(path=path):
                 self.assertTrue(consumer.path_error(path))
+
+    def test_large_snapshots_are_refused_before_the_content_is_read(self):
+        largest = max(entry["size"] for entry in self.lock["files"].values())
+        total = sum(entry["size"] for entry in self.lock["files"].values())
+        for name, limit, message in (("MAX_FILE_BYTES", largest, "missing or too large"),
+                                     ("MAX_TOTAL_BYTES", total, "too large together"),
+                                     ("MAX_FILES", len(self.lock["files"]), "too many files")):
+            with self.subTest(name=name):
+                with mock.patch.object(consumer, name, limit):
+                    consumer.read_blobs(self.repository, self.first)
+                with (mock.patch.object(consumer, name, limit - 1),
+                      mock.patch.object(consumer.subprocess, "run", wraps=subprocess.run) as run):
+                    self.refused(message, consumer.read_blobs, self.repository, self.first)
+                commands = [call.args[0] for call in run.call_args_list]
+                self.assertFalse(any("cat-file" in command for command in commands))
 
     # The content
 

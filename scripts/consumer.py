@@ -36,7 +36,8 @@ SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 SAFE_PATH = re.compile(r"[A-Za-z0-9._/-]+\Z")
 MODES = {"100644", "100755"}
 MAX_FILES = 5000
-MAX_BYTES = 2_000_000
+MAX_FILE_BYTES = 2_000_000
+MAX_TOTAL_BYTES = 50_000_000
 
 
 class Refused(Exception):
@@ -77,19 +78,25 @@ def tree_of(repository, commit):
 def read_blobs(repository, commit):
     """Return {path: (blob, bytes)} for the frozen paths. Only regular files are accepted."""
     frozen = parse_json(trusted(CONTRACT))["frozenPaths"]
-    listing = git(repository, "ls-tree", "-r", "-z", "--full-tree", commit, "--", *frozen)
-    names = {}
+    listing = git(repository, "ls-tree", "-r", "-l", "-z", "--full-tree", commit, "--", *frozen)
+    names, total = {}, 0
     for line in filter(None, listing.split(b"\0")):
         details, _, path = line.partition(b"\t")
-        mode, _, blob = details.decode("ascii").split(" ")
+        mode, _, blob, size = details.decode("ascii").split()
         path = path.decode("utf-8", "replace")
         if mode not in MODES:
             raise Refused(path + ": only regular files are accepted, not links or submodules")
         if path_error(path):
             raise Refused(repr(path) + ": unsafe path")
+        # The sizes are checked before any content is read.
+        if not size.isdigit() or int(size) > MAX_FILE_BYTES:
+            raise Refused(path + ": missing or too large")
+        total += int(size)
         names[path] = blob
     if len(names) > MAX_FILES:
         raise Refused("too many files")
+    if total > MAX_TOTAL_BYTES:
+        raise Refused("the files are too large together")
     if len({path.casefold() for path in names}) != len(names):
         raise Refused("two paths differ only by capital letters")
     process = subprocess.run(["git", "--no-replace-objects", "-C", str(repository), "cat-file",
@@ -101,8 +108,8 @@ def read_blobs(repository, commit):
     for path, blob in names.items():
         end = output.index(b"\n", position)
         header = output[position:end].decode("ascii").split(" ")
-        if header[:2] != [blob, "blob"] or int(header[2]) > MAX_BYTES:
-            raise Refused(path + ": missing or too large")
+        if header[:2] != [blob, "blob"]:
+            raise Refused(path + ": missing")
         content = output[end + 1:end + 1 + int(header[2])]
         files[path] = (blob, content)
         position = end + 2 + int(header[2])
