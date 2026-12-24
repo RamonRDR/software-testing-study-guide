@@ -135,4 +135,4 @@ TOTAL                        10      2      4      2    71%
 
 ## Navegação
 
-[Guia](../../docs/localized/README.pt-BR.md) · [Anterior: Ferramentas de debugging](../debugging-tools/README.pt-BR.md)
+[Guia](../../docs/localized/README.pt-BR.md) · [Anterior: Ferramentas de depuração](../debugging-tools/README.pt-BR.md)

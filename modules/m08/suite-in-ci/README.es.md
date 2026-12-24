@@ -1,4 +1,4 @@
-# La suite en CI
+# La suite en la CI
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)
 
@@ -156,7 +156,7 @@ def test_an_accent_is_kept(tmp_path):
 python -X warn_default_encoding -m pytest -q --tb=no -W error::EncodingWarning practice/m08/suite-in-ci/start
 ```
 
-Compara con la [respuesta](../answers/README.es.md#la-suite-en-ci).
+Compara con la [respuesta](../answers/README.es.md#la-suite-en-la-ci).
 
 ## Resumen
 

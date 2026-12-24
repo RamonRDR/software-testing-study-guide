@@ -20,7 +20,7 @@ Enquanto você trabalha em uma regra, não precisa da suíte inteira a cada vez.
 
 O quarto você já conhece, `--lf`: só os testes que falharam na última vez em que foram executados.
 
-Uma expressão alcança mais do que parece. O `-k` procura no nome da função, mas também no nome do arquivo e das pastas dentro do projeto, sem diferenciar maiúsculas de minúsculas. Acrescente `--collect-only` para ver o que uma seleção inclui antes de confiar nela.
+Uma expressão alcança mais do que parece. O `-k` procura no nome da função, mas também no nome do arquivo e das pastas dentro do projeto e nos marcadores do teste, sem diferenciar maiúsculas de minúsculas. Acrescente `--collect-only` para ver o que uma seleção inclui antes de confiar nela.
 
 ## Exemplos
 

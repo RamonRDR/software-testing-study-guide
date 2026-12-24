@@ -23,7 +23,7 @@ Son metas de estudio, sin promesa de empleo ni certificación.
 - **Mid-level:** elige el nivel de la prueba, aísla bases y archivos, usa dobles sin exceso, lee la cobertura y corrige pruebas inestables.
 - **Senior:** define una estrategia por riesgo, revisa suites, prueba código heredado, equilibra coste y confianza y explica lo que la suite no cubre.
 
-## Currículo planificado
+## Currículo
 
 | ID | Módulo | Entradas |
 |---|---|---:|
@@ -46,9 +46,9 @@ Total: 96 entradas (68 lecciones, 8 proyectos, 12 categorías de referencia, 8 c
 
 - Junior: Stock Rules Suite. Escribir la suite de pruebas de las reglas de inventario y detectar todos los defectos plantados.
 - Junior: Validation & Negative Cases. Cubrir la validación de productos con particiones, límites y casos negativos.
-- Junior: Tested CSV Importer. Probar y completar un importador de CSV que informa cada línea rechazada.
+- Junior: Tested CSV Importer. Probar y completar un importador de CSV que informa de cada línea rechazada.
 - Mid-level: Isolated SQLite Persistence. Probar la persistencia en SQLite con una base aislada, restricciones y rollback.
-- Mid-level: Restock Alerts with Test Doubles. Probar el servicio de avisos de reposición con dobles y sin exceso de mocks.
+- Mid-level: Restock Alerts with Test Doubles. Probar el servicio de alertas de reposición con dobles y sin exceso de mocks.
 - Mid-level: Defect Hunt & Regression. Reproducir, reducir y corregir defectos informados, cada uno con una prueba de regresión.
 - Senior: Flaky Suite Rescue. Hacer repetible en cualquier orden una suite inestable y explicar cada causa.
 - Senior: Risk-Based Suite Review. Revisar una suite y defender una estrategia de pruebas basada en riesgo y coste.

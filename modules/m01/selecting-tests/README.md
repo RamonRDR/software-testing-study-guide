@@ -20,7 +20,7 @@ While you work on one rule, you do not need the whole suite each time. There are
 
 You already know the fourth, `--lf`: only the tests that failed the last time they ran.
 
-An expression is wider than it looks. `-k` searches the name of the function, but also the name of the file and of the folders inside the project, without distinguishing capital letters. Add `--collect-only` to see what a selection includes before you trust it.
+An expression is wider than it looks. `-k` searches the name of the function, but also the name of the file and of the folders inside the project, and the markers of the test, without distinguishing capital letters. Add `--collect-only` to see what a selection includes before you trust it.
 
 ## Examples
 

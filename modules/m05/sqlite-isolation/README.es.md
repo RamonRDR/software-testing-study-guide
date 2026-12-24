@@ -8,7 +8,7 @@ Dar a cada prueba su propia base SQLite, con esquema y datos conocidos
 
 ## Prerrequisitos
 
-[Archivos e importación de CSV](../files-and-csv/README.es.md), con el entorno activo y la terminal en la carpeta `stockroom`.
+[Archivos e importación de CSV](../files-and-csv/README.es.md), con el entorno activo y la terminal en la carpeta `stockroom`. También necesitas SQL básico: `SELECT`, `INSERT` y `UPDATE`.
 
 ## Conceptos
 

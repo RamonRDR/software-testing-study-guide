@@ -102,7 +102,7 @@ Una guía gratuita e independiente de pruebas de software con Python y pytest, e
 3. [Probar código heredado](../../modules/m08/legacy-code/README.es.md)
 4. [Una estrategia de pruebas por riesgo](../../modules/m08/risk-based-strategy/README.es.md)
 5. [Revisar pruebas](../../modules/m08/reviewing-tests/README.es.md)
-6. [La suite en CI](../../modules/m08/suite-in-ci/README.es.md)
+6. [La suite en la CI](../../modules/m08/suite-in-ci/README.es.md)
 7. [Mantener y eliminar pruebas](../../modules/m08/test-maintenance/README.es.md)
 
 **M09 · Proyectos prácticos**
@@ -142,7 +142,7 @@ Una guía gratuita e independiente de pruebas de software con Python y pytest, e
 7. [Simulacro de entrevista Mid-level](../../interviews/mocks/mid/README.es.md)
 8. [Simulacro de entrevista Senior](../../interviews/mocks/senior/README.es.md)
 
-Cada lección termina con una actividad, y las respuestas están en un archivo separado para cada módulo. Antes de ejecutar los ejemplos, [prepara el entorno](../../modules/m00/python-environment/README.es.md).
+Cada lección termina con una actividad, y las respuestas están en un archivo separado para cada módulo. Necesitas funciones, excepciones y clases simples en Python y, para M05, también SQL y HTTP básicos. Antes de ejecutar los ejemplos, [prepara el entorno](../../modules/m00/python-environment/README.es.md).
 
 ## Más sobre la guía
 

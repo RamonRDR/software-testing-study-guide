@@ -26,7 +26,7 @@ Choose the inputs by reading the code. Each `if` and each parameter is a questio
 
 ## Examples
 
-In the last lesson, we protected only the marks of the shelf labels before changing `label`. What does it do with a name of more than 20 letters? Ask:
+In the last lesson, we protected only the marks of the shelf labels before changing `label`. What does it do with a name of more than 20 characters? Ask:
 
 ```python
 # practice/m08/legacy-code/example/test_1_question.py
@@ -66,7 +66,7 @@ FAILED practice/m08/legacy-code/example/test_1_question.py::test_what_happens_to
 1 failed in 0.02s
 ```
 
-The product is a "Mechanical keyboard full size", and the label says `MECHANICAL KEYBOARD.`, with a period at the end. The name was cut, but it looks complete. Is it a defect? You do not know yet. Somebody may have a printer that only takes 20 letters. Record it, ask the people who use the labels, and change it later if they agree.
+The product is a "Mechanical keyboard full size", and the label says `MECHANICAL KEYBOARD.`, with a period at the end. The name was cut, but it looks complete. Is it a defect? You do not know yet. Somebody may have a printer that only takes 20 characters. Record it, ask the people who use the labels, and change it later if they agree.
 
 ```text
 $ python -m pytest -q practice/m08/legacy-code/example/test_2_record.py
@@ -108,7 +108,7 @@ python practice/check.py m08/legacy-code
 
 Ask the code about these points, one by one, and turn each answer into a test:
 
-1. A name with exactly as many letters as the width `w`. You can choose a small `w` instead of a long name.
+1. A name with exactly as many characters as the width `w`. You can choose a small `w` instead of a long name.
 2. A box label, with `f=1`. Does it show that the product is low?
 3. Spaces before and after the name.
 

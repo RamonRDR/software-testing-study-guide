@@ -142,7 +142,7 @@ A free, independent guide to software testing with Python and pytest, in English
 7. [Mid-level Mock Interview](interviews/mocks/mid/README.md)
 8. [Senior Mock Interview](interviews/mocks/senior/README.md)
 
-Each lesson ends with an activity, and the answers are in a separate file for each module. Before you run the examples, [prepare the environment](modules/m00/python-environment/README.md).
+Each lesson ends with an activity, and the answers are in a separate file for each module. You need functions, exceptions and simple classes in Python, and for M05 also basic SQL and HTTP. Before you run the examples, [prepare the environment](modules/m00/python-environment/README.md).
 
 ## More about the guide
 

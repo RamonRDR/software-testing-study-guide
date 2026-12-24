@@ -8,7 +8,7 @@ Verify that a failed operation rolls back and that constraints reject bad data
 
 ## Prerequisites
 
-[An Isolated SQLite Database](../sqlite-isolation/README.md), with the environment active and the terminal in the `stockroom` folder.
+[An Isolated SQLite Database](../sqlite-isolation/README.md), with the environment active and the terminal in the `stockroom` folder. You also need basic SQL: `SELECT`, `INSERT` and `UPDATE`.
 
 ## Concepts
 

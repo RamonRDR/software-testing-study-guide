@@ -153,4 +153,4 @@ Pregunta primero si la prueba puede fallar, después si importa y después si es
 
 ## Navegación
 
-[Guía](../../../docs/localized/README.es.md) · [Anterior: Una estrategia de pruebas por riesgo](../risk-based-strategy/README.es.md) · [Siguiente: La suite en CI](../suite-in-ci/README.es.md)
+[Guía](../../../docs/localized/README.es.md) · [Anterior: Una estrategia de pruebas por riesgo](../risk-based-strategy/README.es.md) · [Siguiente: La suite en la CI](../suite-in-ci/README.es.md)

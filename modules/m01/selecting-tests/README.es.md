@@ -20,7 +20,7 @@ Mientras trabajas en una regla, no necesitas la suite completa cada vez. Hay tre
 
 La cuarta ya la conoces, `--lf`: solo las pruebas que fallaron la última vez que se ejecutaron.
 
-Una expresión alcanza más de lo que parece. `-k` busca en el nombre de la función, pero también en el nombre del archivo y de las carpetas dentro del proyecto, sin distinguir mayúsculas de minúsculas. Añade `--collect-only` para ver qué incluye una selección antes de confiar en ella.
+Una expresión alcanza más de lo que parece. `-k` busca en el nombre de la función, pero también en el nombre del archivo y de las carpetas dentro del proyecto y en los marcadores de la prueba, sin distinguir mayúsculas de minúsculas. Añade `--collect-only` para ver qué incluye una selección antes de confiar en ella.
 
 ## Ejemplos
 

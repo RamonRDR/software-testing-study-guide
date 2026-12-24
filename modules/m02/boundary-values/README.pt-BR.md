@@ -4,7 +4,7 @@
 
 ## Objetivo
 
-Testar os valores no limite e ao lado de cada limite de uma regra
+Testar os valores em cada limite de uma regra e ao lado dele
 
 ## Pré-requisitos
 

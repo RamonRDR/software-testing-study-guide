@@ -8,7 +8,7 @@ Dar a cada teste seu próprio banco SQLite, com schema e dados conhecidos
 
 ## Pré-requisitos
 
-[Arquivos e importação de CSV](../files-and-csv/README.pt-BR.md), com o ambiente ativo e o terminal na pasta `stockroom`.
+[Arquivos e importação de CSV](../files-and-csv/README.pt-BR.md), com o ambiente ativo e o terminal na pasta `stockroom`. Você também precisa de SQL básico: `SELECT`, `INSERT` e `UPDATE`.
 
 ## Conceitos
 

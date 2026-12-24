@@ -63,7 +63,7 @@ Una prueba, 30 casos. Pero una propiedad es más débil que un ejemplo en un pun
 
 ## Errores comunes
 
-Repetir en la prueba el cálculo del código: entonces el mismo error está en los dos lados. Un bucle sin valores, como `range(1, 1)`: no se comprueba nada, y la prueba pasa. Entradas aleatorias sin una semilla fija: el fallo desaparece en la próxima ejecución. Incluir entradas que la regla rechaza: una propiedad habla de las válidas.
+Repetir en la prueba el cálculo del código: entonces el mismo error está en los dos lados. Un bucle sin valores, como `range(1, 1)`: no se comprueba nada, y la prueba pasa. Entradas aleatorias sin una semilla fija, el número del que parte el generador: el fallo desaparece en la próxima ejecución. Incluir entradas que la regla rechaza: una propiedad habla de las válidas.
 
 ## Seguridad
 

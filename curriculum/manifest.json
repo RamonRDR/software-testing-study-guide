@@ -661,10 +661,10 @@
               "Test the values on and beside each boundary of a rule"
             ],
             "pt-BR": [
-              "Testar os valores no limite e ao lado de cada limite de uma regra"
+              "Testar os valores em cada limite de uma regra e ao lado dele"
             ],
             "es": [
-              "Probar los valores en el límite y junto a cada límite de una regla"
+              "Probar los valores en cada límite de una regla y junto a él"
             ]
           },
           "prerequisites": [
@@ -2355,7 +2355,7 @@
           "titles": {
             "en": "The Suite in CI",
             "pt-BR": "A suíte no CI",
-            "es": "La suite en CI"
+            "es": "La suite en la CI"
           },
           "objectives": {
             "en": [
@@ -2511,7 +2511,7 @@
               "Testar e completar um importador de CSV que informa cada linha recusada"
             ],
             "es": [
-              "Probar y completar un importador de CSV que informa cada línea rechazada"
+              "Probar y completar un importador de CSV que informa de cada línea rechazada"
             ]
           },
           "prerequisites": [
@@ -2575,10 +2575,10 @@
               "Test the restock alert service with doubles and without excessive mocking"
             ],
             "pt-BR": [
-              "Testar o serviço de avisos de reposição com dublês e sem excesso de mocks"
+              "Testar o serviço de alertas de reposição com dublês e sem excesso de mocks"
             ],
             "es": [
-              "Probar el servicio de avisos de reposición con dobles y sin exceso de mocks"
+              "Probar el servicio de alertas de reposición con dobles y sin exceso de mocks"
             ]
           },
           "prerequisites": [
@@ -2719,7 +2719,7 @@
               "Look up the entries of the Command-Line Options category by purpose, signature, example and the lesson that teaches it"
             ],
             "pt-BR": [
-              "Consultar as entradas da categoria Opções de linha de comando por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+              "Consultar as entradas da categoria Opções de linha de comando por finalidade, assinatura, exemplo e a aula que ensina o assunto"
             ],
             "es": [
               "Consultar las entradas de la categoría Opciones de línea de comandos por finalidad, firma, ejemplo y la lección que enseña el tema"
@@ -2751,7 +2751,7 @@
               "Look up the entries of the Configuration Options category by purpose, signature, example and the lesson that teaches it"
             ],
             "pt-BR": [
-              "Consultar as entradas da categoria Opções de configuração por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+              "Consultar as entradas da categoria Opções de configuração por finalidade, assinatura, exemplo e a aula que ensina o assunto"
             ],
             "es": [
               "Consultar las entradas de la categoría Opciones de configuración por finalidad, firma, ejemplo y la lección que enseña el tema"
@@ -2783,7 +2783,7 @@
               "Look up the entries of the Assertions and Exceptions category by purpose, signature, example and the lesson that teaches it"
             ],
             "pt-BR": [
-              "Consultar as entradas da categoria Asserções e exceções por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+              "Consultar as entradas da categoria Asserções e exceções por finalidade, assinatura, exemplo e a aula que ensina o assunto"
             ],
             "es": [
               "Consultar las entradas de la categoría Aserciones y excepciones por finalidad, firma, ejemplo y la lección que enseña el tema"
@@ -2815,7 +2815,7 @@
               "Look up the entries of the Built-in Markers category by purpose, signature, example and the lesson that teaches it"
             ],
             "pt-BR": [
-              "Consultar as entradas da categoria Marcadores nativos por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+              "Consultar as entradas da categoria Marcadores nativos por finalidade, assinatura, exemplo e a aula que ensina o assunto"
             ],
             "es": [
               "Consultar las entradas de la categoría Marcadores integrados por finalidad, firma, ejemplo y la lección que enseña el tema"
@@ -2847,7 +2847,7 @@
               "Look up the entries of the Parametrization Options category by purpose, signature, example and the lesson that teaches it"
             ],
             "pt-BR": [
-              "Consultar as entradas da categoria Opções de parametrização por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+              "Consultar as entradas da categoria Opções de parametrização por finalidade, assinatura, exemplo e a aula que ensina o assunto"
             ],
             "es": [
               "Consultar las entradas de la categoría Opciones de parametrización por finalidad, firma, ejemplo y la lección que enseña el tema"
@@ -2879,7 +2879,7 @@
               "Look up the entries of the Fixture Options category by purpose, signature, example and the lesson that teaches it"
             ],
             "pt-BR": [
-              "Consultar as entradas da categoria Opções de fixtures por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+              "Consultar as entradas da categoria Opções de fixtures por finalidade, assinatura, exemplo e a aula que ensina o assunto"
             ],
             "es": [
               "Consultar las entradas de la categoría Opciones de fixtures por finalidad, firma, ejemplo y la lección que enseña el tema"
@@ -2911,7 +2911,7 @@
               "Look up the entries of the Built-in Fixtures category by purpose, signature, example and the lesson that teaches it"
             ],
             "pt-BR": [
-              "Consultar as entradas da categoria Fixtures nativas por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+              "Consultar as entradas da categoria Fixtures nativas por finalidade, assinatura, exemplo e a aula que ensina o assunto"
             ],
             "es": [
               "Consultar las entradas de la categoría Fixtures integradas por finalidad, firma, ejemplo y la lección que enseña el tema"
@@ -2943,7 +2943,7 @@
               "Look up the entries of the Mock Objects and Checks category by purpose, signature, example and the lesson that teaches it"
             ],
             "pt-BR": [
-              "Consultar as entradas da categoria Objetos mock e verificações por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+              "Consultar as entradas da categoria Objetos mock e verificações por finalidade, assinatura, exemplo e a aula que ensina o assunto"
             ],
             "es": [
               "Consultar las entradas de la categoría Objetos mock y verificaciones por finalidad, firma, ejemplo y la lección que enseña el tema"
@@ -2975,7 +2975,7 @@
               "Look up the entries of the Patching Tools category by purpose, signature, example and the lesson that teaches it"
             ],
             "pt-BR": [
-              "Consultar as entradas da categoria Ferramentas de patch por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+              "Consultar as entradas da categoria Ferramentas de patch por finalidade, assinatura, exemplo e a aula que ensina o assunto"
             ],
             "es": [
               "Consultar las entradas de la categoría Herramientas de patch por finalidad, firma, ejemplo y la lección que enseña el tema"
@@ -3007,7 +3007,7 @@
               "Look up the entries of the Integration Patterns category by purpose, signature, example and the lesson that teaches it"
             ],
             "pt-BR": [
-              "Consultar as entradas da categoria Padrões de integração por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+              "Consultar as entradas da categoria Padrões de integração por finalidade, assinatura, exemplo e a aula que ensina o assunto"
             ],
             "es": [
               "Consultar las entradas de la categoría Patrones de integración por finalidad, firma, ejemplo y la lección que enseña el tema"
@@ -3031,7 +3031,7 @@
           "type": "reference-category",
           "titles": {
             "en": "Debugging Tools",
-            "pt-BR": "Ferramentas de debugging",
+            "pt-BR": "Ferramentas de depuração",
             "es": "Herramientas de depuración"
           },
           "objectives": {
@@ -3039,7 +3039,7 @@
               "Look up the entries of the Debugging Tools category by purpose, signature, example and the lesson that teaches it"
             ],
             "pt-BR": [
-              "Consultar as entradas da categoria Ferramentas de debugging por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+              "Consultar as entradas da categoria Ferramentas de depuração por finalidade, assinatura, exemplo e a aula que ensina o assunto"
             ],
             "es": [
               "Consultar las entradas de la categoría Herramientas de depuración por finalidad, firma, ejemplo y la lección que enseña el tema"
@@ -3071,7 +3071,7 @@
               "Look up the entries of the Coverage Options category by purpose, signature, example and the lesson that teaches it"
             ],
             "pt-BR": [
-              "Consultar as entradas da categoria Opções de cobertura por finalidade, assinatura, exemplo e a lição que ensina o assunto"
+              "Consultar as entradas da categoria Opções de cobertura por finalidade, assinatura, exemplo e a aula que ensina o assunto"
             ],
             "es": [
               "Consultar las entradas de la categoría Opciones de cobertura por finalidad, firma, ejemplo y la lección que enseña el tema"

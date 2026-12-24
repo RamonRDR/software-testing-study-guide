@@ -75,7 +75,7 @@ def daily_alert(stock, history):
     return notify(stock, send, history, date.today())
 ```
 
-And the suite that the team does not trust:
+And the suite that the team does not trust. In it, `ANY` is equal to any value, and `assert_called_with` checks only the last call:
 
 ```python
 # practice/m09/restock-alerts-doubles/start/test_alerts.py

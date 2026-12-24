@@ -146,11 +146,11 @@ Planted defects caught: 3 of 3
 This does not prove that the suite is complete.
 ```
 
-1. Con `w=9`, "USB cable" tiene exactamente 9 letras y no se corta.
+1. Con `w=9`, "USB cable" tiene exactamente 9 caracteres, contando el espacio, y no se corta.
 2. No. La etiqueta de caja de un producto con pocas unidades muestra solo las unidades. Puede ser a propósito o no. La prueba lo registra, y una persona decide.
 3. Los espacios se eliminan.
 
-`tests/test_labels.py` también registra que la marca no cuenta en el ancho: con `w=9`, un producto con pocas unidades da `001 * USB CABLE`, que tiene más de 9 letras. Registra además la etiqueta de estante y la de caja con 0 unidades. Una buena respuesta nombra al menos un punto que tus pruebas no registran y dice si se notaría un cambio ahí.
+`tests/test_labels.py` también registra que la marca no cuenta en el ancho: con `w=9`, un producto con pocas unidades da `001 * USB CABLE`, que tiene más de 9 caracteres. Registra además la etiqueta de estante y la de caja con 0 unidades. Una buena respuesta nombra al menos un punto que tus pruebas no registran y dice si se notaría un cambio ahí.
 
 ## Una estrategia de pruebas por riesgo
 
@@ -209,7 +209,7 @@ This does not prove that the suite is complete.
 
 `needs_restock` también sale del import, porque la prueba ya no la usa.
 
-## La suite en CI
+## La suite en la CI
 
 **Parte 1**
 

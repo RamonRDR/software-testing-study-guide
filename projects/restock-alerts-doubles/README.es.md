@@ -4,7 +4,7 @@
 
 ## Objetivo
 
-Probar el servicio de avisos de reposición con dobles y sin exceso de mocks
+Probar el servicio de alertas de reposición con dobles y sin exceso de mocks
 
 ## Nivel
 
@@ -75,7 +75,7 @@ def daily_alert(stock, history):
     return notify(stock, send, history, date.today())
 ```
 
-Y la suite en la que el equipo no confía:
+Y la suite en la que el equipo no confía. En ella, `ANY` es igual a cualquier valor, y `assert_called_with` comprueba solo la última llamada:
 
 ```python
 # practice/m09/restock-alerts-doubles/start/test_alerts.py

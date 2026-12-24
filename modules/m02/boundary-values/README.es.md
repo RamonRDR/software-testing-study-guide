@@ -4,7 +4,7 @@
 
 ## Objetivo
 
-Probar los valores en el límite y junto a cada límite de una regla
+Probar los valores en cada límite de una regla y junto a él
 
 ## Prerrequisitos
 

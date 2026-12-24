@@ -146,11 +146,11 @@ Planted defects caught: 3 of 3
 This does not prove that the suite is complete.
 ```
 
-1. Com `w=9`, "USB cable" tem exatamente 9 letras e não é cortado.
+1. Com `w=9`, "USB cable" tem exatamente 9 caracteres, contando o espaço, e não é cortado.
 2. Não. A etiqueta de caixa de um produto com estoque baixo mostra só as unidades. Pode ser de propósito ou não. O teste registra, e uma pessoa decide.
 3. Os espaços são removidos.
 
-`tests/test_labels.py` também registra que a marca não conta na largura: com `w=9`, um produto com estoque baixo dá `001 * USB CABLE`, que tem mais de 9 letras. Registra ainda a etiqueta de prateleira e a de caixa com 0 unidades. Uma boa resposta cita pelo menos um ponto que os seus testes não registram e diz se uma mudança ali seria percebida.
+`tests/test_labels.py` também registra que a marca não conta na largura: com `w=9`, um produto com estoque baixo dá `001 * USB CABLE`, que tem mais de 9 caracteres. Registra ainda a etiqueta de prateleira e a de caixa com 0 unidades. Uma boa resposta cita pelo menos um ponto que os seus testes não registram e diz se uma mudança ali seria percebida.
 
 ## Uma estratégia de testes por risco
 

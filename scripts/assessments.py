@@ -100,7 +100,7 @@ WORDS = {
                           "correcto y que fallen con cada defecto plantado. Detectarlos todos no demuestra "
                           "que la suite esté completa.",
         "how-questions": "Responde en voz alta, en dos o tres minutos, antes de abrir las respuestas. "
-                         "Después, evalúate con la rúbrica. Nadie más y ningún programa pone la nota.",
+                         "Después, evalúate con la rúbrica. Ninguna otra persona ni ningún programa te pone nota.",
         "how-mocks": "Reserva {minutes} minutos, con un reloj y sin otro material. Haz las etapas en orden "
                      "y detén cada una cuando se acabe su tiempo. Si puedes, pide a una persona que lea las "
                      "preguntas. Evalúate solo al final.",

@@ -139,7 +139,7 @@ Test these rules without opening any connection:
 - The connection has a time limit, so that the program never waits forever. The exact number is a detail.
 - The message has the recipient, the subject and the text, each one in its place.
 
-Read `mail.py` and find the last name of the project before the network. Replace that name with a small fake that keeps what it receives. Look at how the code uses the object: it opens it with `with`.
+Read `mail.py` and find the last name of the project before the network. Replace that name with a small fake that keeps what it receives. Look at how the code uses the object: it opens it with `with`. A class works with `with` when it has the methods `__enter__`, which returns the object, and `__exit__`. A `MagicMock` has both.
 
 Your work goes in `practice/m11/mail-without-server/start`. Check it from the `stockroom` folder:
 

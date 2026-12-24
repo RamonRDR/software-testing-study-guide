@@ -146,11 +146,11 @@ Planted defects caught: 3 of 3
 This does not prove that the suite is complete.
 ```
 
-1. With `w=9`, "USB cable" has exactly 9 letters and is not cut.
+1. With `w=9`, "USB cable" has exactly 9 characters, counting the space, and is not cut.
 2. No. The box label of a low product shows only the units. This may be on purpose or not. The test records it, and a person decides.
 3. The spaces are removed.
 
-`tests/test_labels.py` also records that the mark does not count in the width: with `w=9`, a low product gives `001 * USB CABLE`, which is longer than 9 letters. It also records the shelf label with 0 units and the box label with 0 units. A good answer names at least one point that your tests do not record, and says whether a change there would be noticed.
+`tests/test_labels.py` also records that the mark does not count in the width: with `w=9`, a low product gives `001 * USB CABLE`, which is longer than 9 characters. It also records the shelf label with 0 units and the box label with 0 units. A good answer names at least one point that your tests do not record, and says whether a change there would be noticed.
 
 ## A Risk-Based Test Strategy
 

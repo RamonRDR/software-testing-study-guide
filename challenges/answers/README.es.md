@@ -415,7 +415,7 @@ def test_the_problem_says_the_line_and_the_column():
     assert read_products(FILE).problems == ["line 3: quantity must be a whole number"]
 ```
 
-**Lección:** [La suite en CI](../../modules/m08/suite-in-ci/README.es.md), [Archivos temporales con tmp_path](../../modules/m03/tmp-path/README.es.md)
+**Lección:** [La suite en la CI](../../modules/m08/suite-in-ci/README.es.md), [Archivos temporales con tmp_path](../../modules/m03/tmp-path/README.es.md)
 
 ### 10. Pruebas que no pueden fallar
 

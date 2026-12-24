@@ -139,7 +139,7 @@ Teste estas regras sem abrir nenhuma conexão:
 - A conexão tem um tempo limite, para que o programa nunca espere para sempre. O número exato é um detalhe.
 - A mensagem tem o destinatário, o assunto e o texto, cada um no seu lugar.
 
-Leia `mail.py` e encontre o último nome do projeto antes da rede. Substitua esse nome por um pequeno fake que guarde o que recebe. Observe como o código usa o objeto: ele o abre com `with`.
+Leia `mail.py` e encontre o último nome do projeto antes da rede. Substitua esse nome por um pequeno fake que guarde o que recebe. Observe como o código usa o objeto: ele o abre com `with`. Uma classe funciona com `with` quando tem os métodos `__enter__`, que devolve o objeto, e `__exit__`. Um `MagicMock` tem os dois.
 
 Seu trabalho fica em `practice/m11/mail-without-server/start`. Confira a partir da pasta `stockroom`:
 

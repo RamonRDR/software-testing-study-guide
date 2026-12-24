@@ -93,13 +93,18 @@ Terminar con `--lf`: la corrección puede haber roto otra prueba, así que la ú
 Recorre el ciclo con un cambio real. En `stockroom/rules.py`, dentro de `remove`, cambia `if amount > product.quantity:` por `if amount >= product.quantity:`. Antes de ejecutar, anota qué prueba crees que fallará. Después ejecuta:
 
 ```bash
-python -m pytest -q -x --tb=short
+python -m pytest -q -x --tb=short tests/test_rules.py
+```
+
+Lee el fallo y di en una frase qué regla se rompió. Después deshaz el cambio, guarda el archivo y ejecuta:
+
+```bash
 python -m pytest -q --lf
 python -m pytest -q
 git diff stockroom/rules.py
 ```
 
-Después del primer comando, lee el fallo y di en una frase qué regla se rompió. Deshaz el cambio y repite los otros comandos. Al final, `git diff stockroom/rules.py` no debe mostrar nada. Compara con la [respuesta](../answers/README.es.md#el-ciclo-diario-de-pruebas).
+Al final, `git diff stockroom/rules.py` no debe mostrar nada. Compara con la [respuesta](../answers/README.es.md#el-ciclo-diario-de-pruebas).
 
 ## Resumen
 

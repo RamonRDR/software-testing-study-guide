@@ -93,13 +93,18 @@ Finishing with `--lf`: the fix may have broken another test, so the last run is 
 Go through the loop with a real change. In `stockroom/rules.py`, inside `remove`, change `if amount > product.quantity:` to `if amount >= product.quantity:`. Before running, write down which test you think will fail. Then run:
 
 ```bash
-python -m pytest -q -x --tb=short
+python -m pytest -q -x --tb=short tests/test_rules.py
+```
+
+Read the failure and say in one sentence which rule was broken. Then undo the change, save the file and run:
+
+```bash
 python -m pytest -q --lf
 python -m pytest -q
 git diff stockroom/rules.py
 ```
 
-After the first command, read the failure and say in one sentence which rule was broken. Undo the change and repeat the other commands. At the end, `git diff stockroom/rules.py` must show nothing. Compare with the [answer](../answers/README.md#the-daily-test-loop).
+At the end, `git diff stockroom/rules.py` must show nothing. Compare with the [answer](../answers/README.md#the-daily-test-loop).
 
 ## Summary
 

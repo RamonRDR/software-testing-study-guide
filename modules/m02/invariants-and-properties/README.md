@@ -63,7 +63,7 @@ One test, 30 cases. But a property is weaker than an example in one way: some wr
 
 ## Common errors
 
-Repeating the calculation of the code inside the test: the same mistake is then on both sides. A loop with no values, such as `range(1, 1)`: nothing is checked, and the test passes. Random inputs without a fixed seed: the failure disappears on the next run. Including inputs that the rule refuses: a property is about the valid ones.
+Repeating the calculation of the code inside the test: the same mistake is then on both sides. A loop with no values, such as `range(1, 1)`: nothing is checked, and the test passes. Random inputs without a fixed seed, the number from which the generator starts: the failure disappears on the next run. Including inputs that the rule refuses: a property is about the valid ones.
 
 ## Safety
 

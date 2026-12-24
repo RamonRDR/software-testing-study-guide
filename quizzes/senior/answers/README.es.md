@@ -88,7 +88,7 @@ Un producto que desaparece en silencio tiene un impacto alto, porque el inventar
 
 Con `newline="\r\n"`, cada línea termina con dos caracteres. `read_bytes` los devuelve como están, y la división en `\n` deja el `\r` al final del SKU, así que una comparación con `CAB-001` falla. `read_text` ocultaría la diferencia, porque convierte los dos finales en `\n`.
 
-**Lección:** [La suite en CI](../../../modules/m08/suite-in-ci/README.es.md)
+**Lección:** [La suite en la CI](../../../modules/m08/suite-in-ci/README.es.md)
 
 ## Pregunta 12
 

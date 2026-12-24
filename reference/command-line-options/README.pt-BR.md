@@ -4,7 +4,7 @@
 
 Opções que você escreve depois de `python -m pytest` para escolher testes e controlar o relatório. Execute os comandos na pasta `stockroom`.
 
-## ID do teste `::`
+## Node ID `::`
 
 **Finalidade:** Executa exatamente um teste. Copie o endereço de uma linha `FAILED`. Sem os colchetes de um caso, são executados todos os casos de um teste parametrizado.
 

@@ -353,7 +353,7 @@ En cada pull request ejecuto lo que puede decir "no unas esto" con rapidez y fia
 - Da ejemplos para la ejecución menos frecuente y dice quién lee el resultado
 - Considera el tiempo que la gente espera
 
-**Lección:** [La suite en CI](../../../modules/m08/suite-in-ci/README.es.md), [Pruebas de integración rápidas y fiables](../../../modules/m05/reliable-integration/README.es.md)
+**Lección:** [La suite en la CI](../../../modules/m08/suite-in-ci/README.es.md), [Pruebas de integración rápidas y fiables](../../../modules/m05/reliable-integration/README.es.md)
 
 ### Pregunta 24
 

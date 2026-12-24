@@ -139,7 +139,7 @@ Se o verificador disser que um defeito passou, olhe o número de testes: com 1 e
 
 ## O ciclo diário de testes
 
-O teste que falha é `test_remove_can_empty_the_stock`. A regra quebrada: precisa ser possível retirar todas as unidades. O verificador mostra a mesma falha sem mudar os seus arquivos:
+O teste que falha é `test_remove_can_empty_the_stock`. A regra quebrada: precisa ser possível retirar todas as unidades. Na suíte inteira, quatro testes de outros arquivos também falham com essa mudança, porque usam a mesma regra. O verificador mostra a mesma falha sem mudar os seus arquivos:
 
 ```text
 $ python practice/check.py tests/test_rules.py --show remove-rejects-last-unit

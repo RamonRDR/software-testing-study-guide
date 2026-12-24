@@ -189,4 +189,4 @@ $ python -m pytest -q practice/m10/integration-patterns
 
 ## Navegação
 
-[Guia](../../docs/localized/README.pt-BR.md) · [Anterior: Ferramentas de patch](../patching-tools/README.pt-BR.md) · [Próxima: Ferramentas de debugging](../debugging-tools/README.pt-BR.md)
+[Guia](../../docs/localized/README.pt-BR.md) · [Anterior: Ferramentas de patch](../patching-tools/README.pt-BR.md) · [Próxima: Ferramentas de depuração](../debugging-tools/README.pt-BR.md)

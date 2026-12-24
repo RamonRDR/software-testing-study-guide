@@ -139,7 +139,7 @@ Si el verificador dice que un defecto no se encontró, mira el número de prueba
 
 ## El ciclo diario de pruebas
 
-La prueba que falla es `test_remove_can_empty_the_stock`. La regla rota: debe ser posible retirar todas las unidades. El verificador muestra el mismo fallo sin cambiar tus archivos:
+La prueba que falla es `test_remove_can_empty_the_stock`. La regla rota: debe ser posible retirar todas las unidades. En la suite completa, cuatro pruebas de otros archivos también fallan con este cambio, porque usan la misma regla. El verificador muestra el mismo fallo sin cambiar tus archivos:
 
 ```text
 $ python practice/check.py tests/test_rules.py --show remove-rejects-last-unit

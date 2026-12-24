@@ -139,7 +139,7 @@ If the checker says that a defect was missed, look at the number of tests: with 
 
 ## The Daily Test Loop
 
-The test that fails is `test_remove_can_empty_the_stock`. The broken rule: it must be possible to remove all the units. The checker shows the same failure without changing your files:
+The test that fails is `test_remove_can_empty_the_stock`. The broken rule: it must be possible to remove all the units. In the whole suite, four tests of other files also fail with this change, because they use the same rule. The checker shows the same failure without changing your files:
 
 ```text
 $ python practice/check.py tests/test_rules.py --show remove-rejects-last-unit

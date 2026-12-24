@@ -26,7 +26,7 @@ Elige las entradas leyendo el código. Cada `if` y cada parámetro es una pregun
 
 ## Ejemplos
 
-En la lección anterior, protegimos solo las marcas de las etiquetas de estante antes de cambiar `label`. ¿Qué hace con un nombre de más de 20 letras? Pregunta:
+En la lección anterior, protegimos solo las marcas de las etiquetas de estante antes de cambiar `label`. ¿Qué hace con un nombre de más de 20 caracteres? Pregunta:
 
 ```python
 # practice/m08/legacy-code/example/test_1_question.py
@@ -66,7 +66,7 @@ FAILED practice/m08/legacy-code/example/test_1_question.py::test_what_happens_to
 1 failed in 0.02s
 ```
 
-El producto es un "Mechanical keyboard full size", y la etiqueta dice `MECHANICAL KEYBOARD.`, con un punto al final. El nombre se cortó, pero parece completo. ¿Es un defecto? Todavía no lo sabes. Alguien puede tener una impresora que solo acepta 20 letras. Regístralo, pregunta a quienes usan las etiquetas y cámbialo después, si están de acuerdo.
+El producto es un "Mechanical keyboard full size", y la etiqueta dice `MECHANICAL KEYBOARD.`, con un punto al final. El nombre se cortó, pero parece completo. ¿Es un defecto? Todavía no lo sabes. Alguien puede tener una impresora que solo acepta 20 caracteres. Regístralo, pregunta a quienes usan las etiquetas y cámbialo después, si están de acuerdo.
 
 ```text
 $ python -m pytest -q practice/m08/legacy-code/example/test_2_record.py
@@ -108,7 +108,7 @@ python practice/check.py m08/legacy-code
 
 Pregúntale al código sobre estos puntos, uno por uno, y convierte cada respuesta en una prueba:
 
-1. Un nombre con exactamente tantas letras como el ancho `w`. Puedes elegir un `w` pequeño en lugar de un nombre largo.
+1. Un nombre con exactamente tantos caracteres como el ancho `w`. Puedes elegir un `w` pequeño en lugar de un nombre largo.
 2. Una etiqueta de caja, con `f=1`. ¿Muestra que quedan pocas unidades?
 3. Espacios antes y después del nombre.
 
