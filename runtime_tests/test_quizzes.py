@@ -34,6 +34,16 @@ class QuizCodeTests(unittest.TestCase):
                 if quiz["type"] == "text":
                     self.assertEqual(output.strip(), quiz["answer"])
 
+    def test_pytest_reads_only_the_folder_of_the_quiz(self):
+        """Without --confcutdir, pytest on Windows also reads the folders beside it.
+
+        The run then fails when another program deletes one of them at that moment.
+        """
+        for quiz in json.loads(QUIZZES.read_text(encoding="utf-8"))["quizzes"]:
+            code = quiz.get("check", {}).get("code", "")
+            with self.subTest(quiz=quiz["id"]):
+                self.assertEqual('"--rootdir"' in code, '"--confcutdir"' in code)
+
 
 if __name__ == "__main__":
     unittest.main()
