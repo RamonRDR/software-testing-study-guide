@@ -16,9 +16,6 @@ IMPORTS = "import pytest\nfrom stockroom.rules import Product, remove\n\n"
 GOOD = IMPORTS + (
     "def test_remove():\n"
     "    assert remove(Product('CAB-001', 'USB cable', 10, 4), 3).quantity == 7\n")
-# What the published start folder does before the learner changes it.
-STARTS = {"m00/first-test": "found no tests", "m00/test-layout": "found no tests",
-          "m00/watching-a-test-fail": "MISSED"}
 
 
 def run(*arguments):
@@ -40,31 +37,62 @@ class PracticeCheckTests(unittest.TestCase):
             checker.check(self.suite(text), ["remove-adds-units"])
 
     def test_every_defect_fits_in_one_place(self):
-        source = (PROJECT / checker.RULES).read_text(encoding="utf-8")
         for name, defect in CATALOG["defects"].items():
             with self.subTest(defect=name):
+                source = (PROJECT / checker.target(defect)).read_text(encoding="utf-8")
                 broken = checker.plant(source, defect)
                 self.assertNotEqual(broken, source)
                 compile(broken, name, "exec")
 
     def test_solutions_catch_every_defect(self):
-        self.assertEqual(set(STARTS), set(CATALOG["exercises"]))
-        for exercise, names in CATALOG["exercises"].items():
+        for exercise, details in CATALOG["exercises"].items():
+            names = details["defects"]
             with self.subTest(exercise=exercise):
                 code, output = run(exercise, "--solution")
                 self.assertEqual(code, 0, output)
                 self.assertIn(f"caught: {len(names)} of {len(names)}", output)
 
     def test_starts_are_incomplete_as_documented(self):
-        for exercise, message in STARTS.items():
+        """Each exercise records what its start folder does before the learner changes it."""
+        for exercise, details in CATALOG["exercises"].items():
             with self.subTest(exercise=exercise):
                 code, output = run(exercise)
                 self.assertEqual(code, 1, output)
-                self.assertIn(message, output)
+                self.assertIn(details["start"], output)
 
     def test_project_suite_catches_every_defect(self):
         code, output = run("tests")
         self.assertEqual(code, 0, output)
+
+    def test_one_file_of_the_project_suite(self):
+        code, output = run("tests/test_orders.py")
+        self.assertEqual(code, 0, output)
+        self.assertIn("decision-ignores-payment", output)
+        self.assertNotIn("remove-adds-units", output)
+
+    def test_order_dependence_is_reported(self):
+        text = "SEEN = []\n\n\ndef test_a():\n    SEEN.append(1)\n\n\ndef test_b():\n    assert SEEN\n"
+        self.assertEqual(checker.check(self.suite(text), []), (2, {}))
+        with self.assertRaisesRegex(checker.CheckError, "in reverse order"):
+            checker.check(self.suite(text), [], any_order=True)
+        self.assertEqual(checker.check(self.suite(GOOD), [], any_order=True), (1, {}))
+
+    def test_skip_in_the_reverse_order_is_reported(self):
+        text = ("import pytest\n\nSEEN = []\n\n\ndef test_a():\n    SEEN.append(1)\n\n\n"
+                "def test_b():\n    if not SEEN:\n        pytest.skip('run test_a first')\n")
+        self.assertEqual(checker.check(self.suite(text), []), (2, {}))
+        with self.assertRaisesRegex(checker.CheckError, "in reverse order"):
+            checker.check(self.suite(text), [], any_order=True)
+
+    def test_repeated_names_are_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            for name in ("m00", "m01"):
+                path = Path(folder) / "practice" / name
+                path.mkdir(parents=True)
+                (path / "defects.json").write_text('{"exercises": {"same": {}}}', encoding="utf-8")
+            (Path(folder) / "practice" / "defects.json").write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(checker.CheckError, "repeated name"):
+                checker.load_catalog(Path(folder))
 
     def test_good_and_weak_suites(self):
         names = ["remove-adds-units", "remove-ignores-amount"]

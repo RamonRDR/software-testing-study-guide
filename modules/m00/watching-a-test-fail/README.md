@@ -35,11 +35,11 @@ def test_remove_takes_units():
     assert remove(cable, 3).quantity == 8
 ```
 
-The second command breaks the code instead. It plants a defect in a copy, `remove` always takes one unit, and runs the project's own suite against it:
+The second command breaks the code instead. It plants a defect in a copy, `remove` always takes one unit, and runs the project's own tests of the rules against it:
 
 ```bash
 python -m pytest -q practice/m00/watching-a-test-fail/example
-python practice/check.py tests --show remove-ignores-amount
+python practice/check.py tests/test_rules.py --show remove-ignores-amount
 ```
 
 ## Expected results
@@ -66,7 +66,7 @@ FAILED practice/m00/watching-a-test-fail/example/test_wrong_expectation.py::test
 Read the failure in this order: the last line says how many failed; the line with `>` is the `assert` that stopped the test; the lines with `E` show the values, 7 obtained and 8 expected. Here the test is wrong, not the code.
 
 ```text
-$ python practice/check.py tests --show remove-ignores-amount
+$ python practice/check.py tests/test_rules.py --show remove-ignores-amount
 .FF.........................                                             [100%]
 =================================== FAILURES ===================================
 ___________________________ test_remove_takes_units ____________________________
@@ -86,7 +86,7 @@ E    +      where Product(sku='CAB-001', name='USB cable', quantity=10, reorder_
 =========================== short test summary info ============================
 FAILED suite/test_rules.py::test_remove_takes_units - AssertionError: assert ...
 FAILED suite/test_rules.py::test_remove_can_empty_the_stock - AssertionError:...
-2 failed, 26 passed in 0.05s
+2 failed, 26 passed in 0.04s
 ```
 
 Two tests noticed the defect. In the first one the expected value, 7, is right, and the code returned 9. The message is similar in both cases. pytest shows that the two sides differ; deciding which side is wrong is your job, and the rule is what decides.

@@ -1,0 +1,17 @@
+# practice/m01/comparing-values/solution/test_reports.py
+from stockroom.forecast import days_left
+from stockroom.rules import Product
+from stockroom.stock import Stock
+
+
+def test_days_left_keeps_the_fraction():
+    cable = Product("CAB-001", "USB cable", quantity=10, reorder_point=4)
+    assert days_left(cable, 4) == 2.5
+
+
+def test_restock_list_is_in_sku_order():
+    stock = Stock([
+        Product("MOU-001", "Mouse", quantity=3, reorder_point=5),
+        Product("KEY-001", "Keyboard", quantity=1, reorder_point=2),
+    ])
+    assert stock.to_restock() == ["KEY-001", "MOU-001"]

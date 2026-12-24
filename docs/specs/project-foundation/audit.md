@@ -24,3 +24,15 @@ Checked locally on 2026-12-23 with Python 3.12.3 on Linux:
 - The daily loop activity was done by hand: the predicted test failed, passed after the change was undone, and no change was left.
 
 Not verified by this record: the PowerShell commands of the environment lesson, Windows and Codex Review. The last two belong to the PR. The planted defects show what a suite detects, not that it is complete.
+
+## Sprint 3
+
+Checked locally on 2026-12-23 with Python 3.12.3 on Linux:
+
+- Every console and Python session of M00 to M03 was run, and the output matches the text, ignoring run times.
+- The consoles were also run with Python 3.12.13, which underlines more code in a traceback than 3.12.3. The lesson test ignores those lines.
+- The solutions catch all the planted defects of their exercises, and the project's own suite catches the 32 in the catalogs.
+- That last check found a gap in the suite: no test noticed accents saved as codes. A test was added.
+- The three modules were written separately and then read together in English. The translations were read by sample.
+
+Not verified by this record: the PowerShell exit code commands of M01, Windows and Codex Review. The last two belong to the PR. Two statements about the temporary folders of pytest in M03 come from its documentation and were not tested.

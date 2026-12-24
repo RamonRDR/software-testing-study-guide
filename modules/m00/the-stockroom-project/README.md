@@ -14,7 +14,7 @@ Describe the rules of the Stockroom project and find each one in its code
 
 You cannot test a rule that you do not know. Before you write tests, read what the code promises.
 
-Stockroom keeps products. The whole project is one file, `stockroom/rules.py`, with one class and three functions:
+Stockroom keeps products. Its rules are in one file, `stockroom/rules.py`, with one class and three functions. The other files of the project build on it, and later modules present them:
 
 | Rule | Where | When the rule is broken |
 |---|---|---|
@@ -81,7 +81,7 @@ Then check each answer at the prompt and compare with the [answer](../answers/RE
 
 ## Summary
 
-Stockroom has one class, three functions and a handful of rules. Each rule has a line in the code, and each one will need a test that can fail.
+The rules of Stockroom fit in one class and three functions. Each rule has a line in the code, and each one will need a test that can fail.
 
 ## Navigation
 

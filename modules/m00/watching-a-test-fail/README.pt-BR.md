@@ -35,11 +35,11 @@ def test_remove_takes_units():
     assert remove(cable, 3).quantity == 8
 ```
 
-O segundo comando quebra o código. Ele planta um defeito em uma cópia, em que `remove` sempre tira uma unidade, e executa a suíte do próprio projeto contra ela:
+O segundo comando quebra o código. Ele planta um defeito em uma cópia, em que `remove` sempre tira uma unidade, e executa contra ela os testes das regras do próprio projeto:
 
 ```bash
 python -m pytest -q practice/m00/watching-a-test-fail/example
-python practice/check.py tests --show remove-ignores-amount
+python practice/check.py tests/test_rules.py --show remove-ignores-amount
 ```
 
 ## Resultados esperados
@@ -66,7 +66,7 @@ FAILED practice/m00/watching-a-test-fail/example/test_wrong_expectation.py::test
 Leia a falha nesta ordem: a última linha diz quantos falharam; a linha com `>` é o `assert` que parou o teste; as linhas com `E` mostram os valores, 7 obtido e 8 esperado. Aqui quem está errado é o teste, não o código.
 
 ```text
-$ python practice/check.py tests --show remove-ignores-amount
+$ python practice/check.py tests/test_rules.py --show remove-ignores-amount
 .FF.........................                                             [100%]
 =================================== FAILURES ===================================
 ___________________________ test_remove_takes_units ____________________________
@@ -86,7 +86,7 @@ E    +      where Product(sku='CAB-001', name='USB cable', quantity=10, reorder_
 =========================== short test summary info ============================
 FAILED suite/test_rules.py::test_remove_takes_units - AssertionError: assert ...
 FAILED suite/test_rules.py::test_remove_can_empty_the_stock - AssertionError:...
-2 failed, 26 passed in 0.05s
+2 failed, 26 passed in 0.04s
 ```
 
 Dois testes perceberam o defeito. No primeiro, o valor esperado, 7, está certo, e o código devolveu 9. A mensagem é parecida nos dois casos. O pytest mostra que os dois lados são diferentes; decidir qual está errado é trabalho seu, e quem decide é a regra.

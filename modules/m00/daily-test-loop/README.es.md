@@ -78,7 +78,7 @@ FAILED practice/m00/daily-test-loop/example/test_loop.py::test_remove_takes_unit
 1 failed, 2 passed in 0.02s
 ```
 
-El segundo repite el mismo fallo y termina con "1 failed": las dos pruebas que pasaron quedaron fuera. El tercero ejecuta la suite del proyecto, que no incluye esta carpeta, y sus 28 pruebas pasan.
+El segundo repite el mismo fallo y termina con "1 failed": las dos pruebas que pasaron quedaron fuera. El tercero ejecuta la suite del proyecto, que no incluye esta carpeta, y todas sus pruebas pasan.
 
 ## Errores comunes
 

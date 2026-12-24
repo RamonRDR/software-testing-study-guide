@@ -34,6 +34,8 @@ class TestingSmokeTests(unittest.TestCase):
 
     def test_order_dependence_is_an_error(self):
         project = self.copy()
+        for path in (project / "tests").glob("test_*.py"):
+            path.unlink()
         (project / "tests" / "test_rules.py").write_text(
             "import stockroom.rules\n\nSEEN = []\n\n"
             "def test_first():\n    SEEN.append(1)\n\n"

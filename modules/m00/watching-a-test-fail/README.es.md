@@ -35,11 +35,11 @@ def test_remove_takes_units():
     assert remove(cable, 3).quantity == 8
 ```
 
-El segundo comando rompe el código. Planta un defecto en una copia, donde `remove` siempre quita una unidad, y ejecuta la suite del propio proyecto contra ella:
+El segundo comando rompe el código. Planta un defecto en una copia, donde `remove` siempre quita una unidad, y ejecuta contra ella las pruebas de las reglas del propio proyecto:
 
 ```bash
 python -m pytest -q practice/m00/watching-a-test-fail/example
-python practice/check.py tests --show remove-ignores-amount
+python practice/check.py tests/test_rules.py --show remove-ignores-amount
 ```
 
 ## Resultados esperados
@@ -66,7 +66,7 @@ FAILED practice/m00/watching-a-test-fail/example/test_wrong_expectation.py::test
 Lee el fallo en este orden: la última línea dice cuántas fallaron; la línea con `>` es el `assert` que detuvo la prueba; las líneas con `E` muestran los valores, 7 obtenido y 8 esperado. Aquí la que está mal es la prueba, no el código.
 
 ```text
-$ python practice/check.py tests --show remove-ignores-amount
+$ python practice/check.py tests/test_rules.py --show remove-ignores-amount
 .FF.........................                                             [100%]
 =================================== FAILURES ===================================
 ___________________________ test_remove_takes_units ____________________________
@@ -86,7 +86,7 @@ E    +      where Product(sku='CAB-001', name='USB cable', quantity=10, reorder_
 =========================== short test summary info ============================
 FAILED suite/test_rules.py::test_remove_takes_units - AssertionError: assert ...
 FAILED suite/test_rules.py::test_remove_can_empty_the_stock - AssertionError:...
-2 failed, 26 passed in 0.05s
+2 failed, 26 passed in 0.04s
 ```
 
 Dos pruebas notaron el defecto. En la primera, el valor esperado, 7, es correcto, y el código devolvió 9. El mensaje es parecido en los dos casos. pytest muestra que los dos lados son distintos; decidir cuál está mal es tu trabajo, y quien decide es la regla.

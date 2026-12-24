@@ -19,19 +19,28 @@ Doce categorías, con 100 registros en total. Los campos de cada registro se def
 
 ## Stockroom
 
-[Stockroom](../../../../stockroom/stockroom/rules.py) 0.1.0 ofrece `Product`, `receive`, `remove` y `needs_restock`. Los tipos inválidos generan `TypeError`, los valores inválidos generan `ValueError`, y retirar más que el inventario genera `InsufficientStock`. Las operaciones devuelven un producto nuevo y nunca cambian el original. Los próximos sprints amplían este contrato por versión.
+[Stockroom](../../../../stockroom/stockroom/rules.py) 0.2.0 tiene cinco módulos:
+
+- `rules`: `Product`, `receive`, `remove` y `needs_restock`. Devuelven un producto nuevo y nunca cambian el original.
+- `stock`: `Stock` guarda varios productos y cambia en el propio objeto. `remove_all` retira unidades de todos los productos pedidos o de ninguno.
+- `orders`: `decide_order` devuelve `"ship"`, `"hold"`, `"backorder"` o `"reject"`.
+- `forecast`: `days_left` devuelve cuántos días duran las existencias.
+- `storage`: `save` y `load` guardan un inventario en un archivo JSON.
+
+Los tipos inválidos generan `TypeError`, los valores inválidos generan `ValueError`, retirar más que las existencias genera `InsufficientStock`, y un SKU que no está en el inventario genera `UnknownProduct`. Los próximos sprints amplían este contrato por versión.
 
 ## Lecciones y práctica
 
 M00 define el formato de las lecciones de los demás módulos. El [validador](../../../../scripts/lesson_code.py) y la [prueba de las lecciones](../../../../runtime_tests/test_lessons.py) lo comprueban.
 
 - Los bloques de código son iguales en los tres idiomas.
-- Un bloque que empieza con `# practice/...` es copia exacta de ese archivo en la carpeta `stockroom`.
-- Un bloque de texto que empieza con `$ python` muestra un comando y su salida real, y un bloque `pycon` es una sesión real de Python. CI ejecuta los dos.
+- Un bloque que empieza con `# practice/...`, `# tests/...` o `# pyproject.toml` es copia exacta de ese archivo en la carpeta `stockroom`.
+- Un bloque que empieza con `# from` y una ruta muestra un fragmento de ese archivo.
+- Un bloque de texto que empieza con `$ python` muestra un comando y su salida real, y un bloque `pycon` es una sesión real de Python. CI ejecuta los dos. La comparación ignora los tiempos, el ancho de las líneas de separación y las líneas que solo subrayan código con `^`, porque cambian con el sistema y con la versión de corrección de Python 3.12.
 - Los comandos se ejecutan en la carpeta `stockroom`.
 - Las respuestas de un módulo están en `modules/mNN/answers`, con un título por lección.
 
-Un ejercicio está en `stockroom/practice/mNN/slug`, con `start` y `solution`. Sus defectos plantados están en el [catálogo](../../../../stockroom/practice/defects.json): cada uno reemplaza un fragmento que aparece exactamente una vez en `rules.py`. El [verificador](../../../../stockroom/practice/check.py) exige una suite que pase con el código correcto, sin pruebas omitidas, y que falle con cada defecto.
+Un ejercicio está en `stockroom/practice/mNN/slug`, con `start` y `solution`. Sus defectos plantados vienen del [catálogo común](../../../../stockroom/practice/defects.json) o del `defects.json` del módulo: cada uno reemplaza un fragmento que aparece exactamente una vez en un archivo de Stockroom. El ejercicio con `anyOrder` también debe pasar de la última prueba a la primera. El [verificador](../../../../stockroom/practice/check.py) exige una suite que pase con el código correcto, sin pruebas omitidas, y que falle con cada defecto.
 
 ## Learning Hub
 

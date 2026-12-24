@@ -1,0 +1,25 @@
+{
+  "exercises": {
+    "m00/first-test": {
+      "defects": [
+        "remove-adds-units",
+        "remove-ignores-amount"
+      ],
+      "start": "found no tests"
+    },
+    "m00/watching-a-test-fail": {
+      "defects": [
+        "restock-ignores-reorder-point",
+        "restock-always"
+      ],
+      "start": "MISSED"
+    },
+    "m00/test-layout": {
+      "defects": [
+        "receive-ignores-amount",
+        "remove-ignores-amount"
+      ],
+      "start": "found no tests"
+    }
+  }
+}

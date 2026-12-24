@@ -14,7 +14,7 @@ Describir las reglas del proyecto Stockroom y localizar cada una en su código
 
 No se puede probar una regla que no conoces. Antes de escribir pruebas, lee lo que el código promete.
 
-Stockroom guarda productos. Todo el proyecto es un archivo, `stockroom/rules.py`, con una clase y tres funciones:
+Stockroom guarda productos. Sus reglas están en un archivo, `stockroom/rules.py`, con una clase y tres funciones. Los demás archivos del proyecto parten de él, y los próximos módulos los presentan:
 
 | Regla | Dónde | Cuando la regla se rompe |
 |---|---|---|
@@ -81,7 +81,7 @@ Después comprueba cada respuesta en el prompt y compara con la [respuesta](../a
 
 ## Resumen
 
-Stockroom tiene una clase, tres funciones y pocas reglas. Cada regla tiene una línea en el código, y cada una necesitará una prueba capaz de fallar.
+Las reglas de Stockroom caben en una clase y tres funciones. Cada regla tiene una línea en el código, y cada una necesitará una prueba capaz de fallar.
 
 ## Navegación
 

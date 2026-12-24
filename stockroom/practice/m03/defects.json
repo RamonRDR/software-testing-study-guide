@@ -1,0 +1,62 @@
+{
+  "exercises": {
+    "m03/first-fixture": {
+      "defects": [
+        "receive-ignores-amount",
+        "remove-ignores-amount",
+        "decision-refuses-last-unit"
+      ],
+      "start": "MISSED"
+    },
+    "m03/setup-and-cleanup": {
+      "defects": [
+        "receive-ignores-amount",
+        "remove-ignores-amount"
+      ],
+      "start": "must pass on the correct code"
+    },
+    "m03/fixture-scope": {
+      "defects": [
+        "remove-ignores-amount",
+        "restock-ignores-reorder-point"
+      ],
+      "start": "MISSED"
+    },
+    "m03/conftest": {
+      "defects": [
+        "add-replaces-product",
+        "remove-all-changes-before-failing"
+      ],
+      "start": "must pass on the correct code"
+    },
+    "m03/tmp-path": {
+      "defects": [
+        "save-escapes-accents",
+        "save-loses-reorder-point"
+      ],
+      "start": "MISSED"
+    },
+    "m03/data-factories": {
+      "defects": [
+        "restock-ignores-reorder-point",
+        "days-left-rounds"
+      ],
+      "start": "MISSED"
+    },
+    "m03/parametrized-fixtures": {
+      "defects": [
+        "remove-ignores-amount",
+        "remove-all-changes-before-failing"
+      ],
+      "start": "MISSED"
+    },
+    "m03/isolation-and-order": {
+      "defects": [
+        "remove-ignores-amount",
+        "remove-all-changes-before-failing"
+      ],
+      "start": "in reverse order",
+      "anyOrder": true
+    }
+  }
+}

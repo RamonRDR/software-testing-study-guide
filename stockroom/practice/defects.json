@@ -29,11 +29,60 @@
       "description": "every product needs restock",
       "old": "return product.quantity <= product.reorder_point",
       "new": "return True"
+    },
+    "decision-ignores-payment": {
+      "file": "stockroom/orders.py",
+      "description": "an unpaid order ships",
+      "old": "return \"ship\" if paid else \"hold\"",
+      "new": "return \"ship\""
+    },
+    "decision-ignores-backorder": {
+      "file": "stockroom/orders.py",
+      "description": "every order without stock waits as a backorder",
+      "old": "return \"backorder\" if backorder_allowed else \"reject\"",
+      "new": "return \"backorder\""
+    },
+    "decision-refuses-last-unit": {
+      "file": "stockroom/orders.py",
+      "description": "an order for the whole stock does not ship",
+      "old": "if amount <= product.quantity:",
+      "new": "if amount < product.quantity:"
+    },
+    "days-left-rounds": {
+      "file": "stockroom/forecast.py",
+      "description": "days_left drops the fraction of a day",
+      "old": "return product.quantity / daily_use",
+      "new": "return product.quantity // daily_use"
+    },
+    "remove-all-changes-before-failing": {
+      "file": "stockroom/stock.py",
+      "description": "a failed remove_all keeps the changes made before the error",
+      "old": "        changed = {sku: rules.remove(self.get(sku), amount)\n                   for sku, amount in amounts.items()}\n        self._products.update(changed)",
+      "new": "        for sku, amount in amounts.items():\n            self.remove(sku, amount)"
+    },
+    "stock-shares-products": {
+      "file": "stockroom/stock.py",
+      "description": "every Stock uses the same products",
+      "old": "    def __init__(self, products=()):\n        self._products = {}\n",
+      "new": "    _products = {}\n\n    def __init__(self, products=()):\n"
+    },
+    "add-replaces-product": {
+      "file": "stockroom/stock.py",
+      "description": "adding a repeated SKU replaces the product",
+      "old": "        if product.sku in self._products:\n",
+      "new": "        if False:\n"
+    },
+    "save-escapes-accents": {
+      "file": "stockroom/storage.py",
+      "description": "save writes accented letters as codes",
+      "old": "ensure_ascii=False",
+      "new": "ensure_ascii=True"
+    },
+    "save-loses-reorder-point": {
+      "file": "stockroom/storage.py",
+      "description": "save always writes 0 as the reorder point",
+      "old": "json.dumps([asdict(product) for product",
+      "new": "json.dumps([{**asdict(product), \"reorder_point\": 0} for product"
     }
-  },
-  "exercises": {
-    "m00/first-test": ["remove-adds-units", "remove-ignores-amount"],
-    "m00/watching-a-test-fail": ["restock-ignores-reorder-point", "restock-always"],
-    "m00/test-layout": ["receive-ignores-amount", "remove-ignores-amount"]
   }
 }
