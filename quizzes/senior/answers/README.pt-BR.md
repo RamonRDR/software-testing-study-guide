@@ -22,7 +22,7 @@ Nos dois casos com 11 unidades, `paid` e `backorder_allowed` têm o mesmo valor,
 
 **Resposta:** `2`
 
-A recusa passa, porque há 10 unidades, e não muda nada. Depois saem 5 unidades, e o teste encontra 5 onde espera 10. Por fim chegam 5 unidades, e o teste encontra 10 onde espera 15. A recusa passa nas duas ordens, mas também divide o estoque. Uma fixture que cria um `Stock` novo para cada teste corrige o arquivo.
+A recusa passa, porque há 10 unidades, e não muda nada. Depois saem 5 unidades, e o teste encontra 5 onde espera 10. Por fim chegam 5 unidades, e o teste encontra 10 onde espera 15. A recusa passa nas duas ordens, mas também compartilha o estoque. Uma fixture que cria um `Stock` novo para cada teste corrige o arquivo.
 
 **Aula:** [Testes que dependem da ordem](../../../modules/m07/order-dependence/README.pt-BR.md), [Isolamento e ordem dos testes](../../../modules/m03/isolation-and-order/README.pt-BR.md)
 

@@ -12,7 +12,7 @@ Revelar uma dependência escondida mudando a ordem e executando um teste sozinho
 
 ## Conceitos
 
-O M03 mostrou dois testes que dividiam um estoque, e a causa estava à vista no começo do arquivo. Em uma suíte maior, você só vê um teste vermelho, e o que mudou alguma coisa passou. Esta aula mostra como encontrá-lo.
+O M03 mostrou dois testes que compartilhavam um estoque, e a causa estava à vista no começo do arquivo. Em uma suíte maior, você só vê um teste vermelho, e o que mudou alguma coisa passou. Esta aula mostra como encontrá-lo.
 
 Primeiro, faça a dependência aparecer. Uma suíte executada sempre na mesma ordem pode escondê-la por anos, até alguém acrescentar, remover ou selecionar um teste. Execute-a do último teste para o primeiro, escrevendo os node IDs nessa ordem.
 
@@ -164,7 +164,7 @@ Compare com a [resposta](../answers/README.pt-BR.md#testes-que-dependem-da-ordem
 
 ## Resumo
 
-Mude a ordem para ver a dependência, execute o teste vermelho sozinho para saber de que tipo ela é e divida os outros ao meio para achar quem divide algo com ele. Conserte quem compartilha, e não a ordem.
+Mude a ordem para ver a dependência, execute o teste vermelho sozinho para saber de que tipo ela é e divida os outros ao meio para achar quem compartilha algo com ele. Conserte quem compartilha, e não a ordem.
 
 ## Navegação
 

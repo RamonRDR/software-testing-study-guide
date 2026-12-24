@@ -74,7 +74,7 @@ Com `== 16` há 1 falha e 1 teste que passa. O primeiro teste falha por causa do
 
 ## Escopo de fixtures
 
-`restock-ignores-reorder-point` passa sem ser encontrado. O primeiro teste retira 2 das 4 unidades, então o segundo vê 2, e não as 4 que o nome promete. Com 2, tanto `<` quanto `<=` pedem reposição. Sem o escopo dividido, ele vê 4 e encontra o defeito:
+`restock-ignores-reorder-point` passa sem ser encontrado. O primeiro teste retira 2 das 4 unidades, então o segundo vê 2, e não as 4 que o nome promete. Com 2, tanto `<` quanto `<=` pedem reposição. Sem o escopo compartilhado, ele vê 4 e encontra o defeito:
 
 ```python
 # from practice/m03/fixture-scope/solution/test_restock.py
@@ -94,9 +94,9 @@ This does not prove that the suite is complete.
 
 Para as três fixtures:
 
-1. `function`. Dividir seria seguro, porque produtos não mudam, mas a preparação não custa quase nada.
+1. `function`. Compartilhar seria seguro, porque produtos não mudam, mas a preparação não custa quase nada.
 2. `module` ou `session`. É lenta, e nenhum teste a muda.
-3. `function`, embora seja lenta, porque alguns testes a mudam. Uma boa resposta também pode dividir só os dados lentos que não mudam e montar um `Stock` novo com eles, como o exemplo faz com `products`.
+3. `function`, embora seja lenta, porque alguns testes a mudam. Uma boa resposta também pode compartilhar só os dados lentos que não mudam e montar um `Stock` novo com eles, como o exemplo faz com `products`.
 
 ## Compartilhar fixtures com conftest.py
 
@@ -235,11 +235,11 @@ Planted defects caught: 2 of 2
 This does not prove that the suite is complete.
 ```
 
-Quem encontra o defeito é `test_all_the_cables_can_leave[after_refusal]`. Com ele, o pedido recusado já tinha levado 2 cabos, então restam só 8 e não é possível retirar 10. O mesmo teste com `[new]` passa, porque o estoque nunca recusou nada. `test_only_the_mouse_needs_restock` passa nos dois contextos: 8 cabos ainda estão acima do ponto de reposição.
+Quem encontra o defeito é `test_all_the_cables_can_leave[after_refusal]`. Com o defeito, o pedido recusado já tinha levado 2 cabos, então restam só 8 e não é possível retirar 10. O mesmo teste com `[new]` passa, porque o estoque nunca recusou nada. `test_only_the_mouse_needs_restock` passa nos dois contextos: 8 cabos ainda estão acima do ponto de reposição.
 
 ## Isolamento e ordem dos testes
 
-As duas coisas divididas são o `stock` com escopo `module` e o dicionário `ORDER`, que o segundo teste muda:
+As duas coisas compartilhadas são o `stock` com escopo `module` e o dicionário `ORDER`, que o segundo teste muda:
 
 ```python
 # practice/m03/isolation-and-order/solution/test_orders.py

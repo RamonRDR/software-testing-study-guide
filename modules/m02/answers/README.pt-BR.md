@@ -10,8 +10,8 @@ A frase tem duas partes, "os SKUs que precisam de reposição" e "em ordem". A p
 
 | Parte da regra | Entradas | Resultado esperado |
 |---|---|---|
-| Só os que precisam de reposição | Um mouse em falta e um cabo com estoque cheio | `["MOU-001"]` |
-| Em ordem | Um mouse em falta e depois um teclado em falta | `["KEY-001", "MOU-001"]` |
+| Só os que precisam de reposição | Um mouse com estoque baixo e um cabo com estoque cheio | `["MOU-001"]` |
+| Em ordem | Um mouse com estoque baixo e depois um teclado com estoque baixo | `["KEY-001", "MOU-001"]` |
 | Nenhum precisa de reposição | Um cabo com estoque cheio | `[]` |
 
 ```python
@@ -45,7 +45,7 @@ Planted defects caught: 2 of 2
 This does not prove that the suite is complete.
 ```
 
-Um estoque com um único produto nunca consegue verificar a ordem, e um estoque só com produtos em falta não mostra que os outros ficam de fora. No segundo teste, o mouse entra primeiro de propósito: se os produtos já estivessem em ordem, o defeito não apareceria.
+Um estoque com um único produto nunca consegue verificar a ordem, e um estoque só com produtos com estoque baixo não mostra que os outros ficam de fora. No segundo teste, o mouse entra primeiro de propósito: se os produtos já estivessem em ordem, o defeito não apareceria.
 
 O terceiro caso não está escrito na frase. A lista vazia é a leitura natural, mas em um projeto real é uma boa pergunta a fazer. Uma boa resposta tem uma linha para cada parte e valores concretos em cada linha.
 

@@ -67,7 +67,7 @@ def test_the_configured_buyer_gets_the_mail(monkeypatch):
 
 ## `capsys`
 
-**Finalidade:** Captura o que o código Python escreve na saída normal e na saída de erros. Não enxerga a saída de outro processo.
+**Finalidade:** Captura o que o código Python escreve na saída normal e no fluxo de erro. Não enxerga a saída de outro processo.
 
 **Assinatura:** `capsys`, com `readouterr()`
 

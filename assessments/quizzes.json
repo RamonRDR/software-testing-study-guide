@@ -132,7 +132,7 @@
       "answer": "10",
       "explanation": {
         "en": "`remove` and `receive` are pure functions of the rules: they return a new product and never change the one they receive. Nobody kept the two results, so `cable` still has 10 units. The answer 12 would be right for a `Stock`, which changes in place.",
-        "pt-BR": "`remove` e `receive` são funções puras das regras: devolvem um produto novo e nunca mudam o que recebem. Ninguém guardou os dois resultados, então `cable` continua com 10 unidades. A resposta 12 estaria certa para um `Stock`, que muda no próprio lugar.",
+        "pt-BR": "`remove` e `receive` são funções puras das regras: devolvem um produto novo e nunca mudam o que recebem. Ninguém guardou os dois resultados, então `cable` continua com 10 unidades. A resposta 12 estaria certa para um `Stock`, que muda ele mesmo.",
         "es": "`remove` y `receive` son funciones puras de las reglas: devuelven un producto nuevo y nunca cambian el que reciben. Nadie guardó los dos resultados, así que `cable` sigue con 10 unidades. La respuesta 12 sería correcta para un `Stock`, que cambia en su lugar."
       },
       "check": {
@@ -505,7 +505,7 @@
       "answer": "b",
       "explanation": {
         "en": "With `scope=\"module\"`, the two tests share one `Stock`, and a `Stock` changes in place. The first test leaves 15 units, so the second finds 12 where it expects 7. pytest does not notice that a shared value changed. With the default scope, each test gets a new stock, and both pass.",
-        "pt-BR": "Com `scope=\"module\"`, os dois testes dividem um `Stock`, e um `Stock` muda no próprio lugar. O primeiro teste deixa 15 unidades, então o segundo encontra 12 onde espera 7. O pytest não percebe que um valor compartilhado mudou. Com o escopo padrão, cada teste recebe um estoque novo, e os dois passam.",
+        "pt-BR": "Com `scope=\"module\"`, os dois testes compartilham um `Stock`, e um `Stock` muda. O primeiro teste deixa 15 unidades, então o segundo encontra 12 onde espera 7. O pytest não percebe que um valor compartilhado mudou. Com o escopo padrão, cada teste recebe um estoque novo, e os dois passam.",
         "es": "Con `scope=\"module\"`, las dos pruebas comparten un `Stock`, y un `Stock` cambia en su lugar. La primera prueba deja 15 unidades, así que la segunda encuentra 12 donde espera 7. pytest no nota que un valor compartido cambió. Con el alcance por defecto, cada prueba recibe un inventario nuevo, y las dos pasan."
       },
       "check": {
@@ -1211,7 +1211,7 @@
       "answer": "2",
       "explanation": {
         "en": "The refusal passes, because there are 10 units, and it changes nothing. Then 5 units leave, and the test finds 5 where it expects 10. At last 5 units arrive, and the test finds 10 where it expects 15. The refusal passes in both orders, but it also shares the stock. A fixture that creates a new `Stock` for each test corrects the file.",
-        "pt-BR": "A recusa passa, porque há 10 unidades, e não muda nada. Depois saem 5 unidades, e o teste encontra 5 onde espera 10. Por fim chegam 5 unidades, e o teste encontra 10 onde espera 15. A recusa passa nas duas ordens, mas também divide o estoque. Uma fixture que cria um `Stock` novo para cada teste corrige o arquivo.",
+        "pt-BR": "A recusa passa, porque há 10 unidades, e não muda nada. Depois saem 5 unidades, e o teste encontra 5 onde espera 10. Por fim chegam 5 unidades, e o teste encontra 10 onde espera 15. A recusa passa nas duas ordens, mas também compartilha o estoque. Uma fixture que cria um `Stock` novo para cada teste corrige o arquivo.",
         "es": "El rechazo pasa, porque hay 10 unidades, y no cambia nada. Después salen 5 unidades, y la prueba encuentra 5 donde espera 10. Al final llegan 5 unidades, y la prueba encuentra 10 donde espera 15. El rechazo pasa en los dos órdenes, pero también comparte el inventario. Una fixture que crea un `Stock` nuevo para cada prueba corrige el archivo."
       },
       "check": {
@@ -1314,7 +1314,7 @@
           "id": "c",
           "text": {
             "en": "Keep the thirty tests and let them share one database, with a fixture of scope `session`",
-            "pt-BR": "Manter os trinta testes e fazê-los dividir um banco, com uma fixture de escopo `session`",
+            "pt-BR": "Manter os trinta testes e fazê-los compartilhar um banco, com uma fixture de escopo `session`",
             "es": "Conservar las treinta pruebas y hacer que compartan una base, con una fixture de alcance `session`"
           }
         },

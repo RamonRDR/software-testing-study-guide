@@ -45,7 +45,7 @@ def label(p, w=20, f=0):
     return p.sku[4:] + " " + s
 ```
 
-Vamos mover a parte que marca produtos baixos e esgotados para uma função própria. A mudança só mexe nas etiquetas de prateleira, então estes três testes são a proteção de que precisamos:
+Vamos mover a parte que marca produtos com estoque baixo e esgotados para uma função própria. A mudança só mexe nas etiquetas de prateleira, então estes três testes são a proteção de que precisamos:
 
 ```python
 # practice/m08/refactoring-with-tests/example/test_1_before.py
@@ -192,7 +192,7 @@ python -m pytest -q practice/m08/refactoring-with-tests/start
 ```
 
 1. Refatore-a em pelo menos três passos pequenos. Sugestões: usar `needs_restock`, dar um nome ao cálculo, mover a linha de um produto para uma função. Execute os testes depois de cada passo, sem mudá-los.
-2. Quais destas mudanças são refatorações, e quais mudam o comportamento? (a) `t` vira `text`. (b) As linhas passam a vir em ordem alfabética. (c) O laço vira um `join`. (d) Uma lista vazia de produtos lança `ValueError`.
+2. Quais destas mudanças são refatorações, e quais mudam o comportamento? (a) `t` vira `text`. (b) As linhas passam a vir em ordem alfabética. (c) O laço vira um `join`. (d) Uma lista vazia de produtos gera `ValueError`.
 3. Um produto com 0 unidades e ponto de reposição 0 produz a linha `CAB-001: 0 units`. Nenhum teste mostra isso. O que você faz a respeito durante a refatoração?
 
 Compare com a [resposta](../answers/README.pt-BR.md#refatorar-com-testes).

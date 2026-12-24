@@ -22,7 +22,7 @@ Um teste só prova algo sobre o caso que ele executa. Outros valores ainda podem
 
 **Resposta:** `10`
 
-`remove` e `receive` são funções puras das regras: devolvem um produto novo e nunca mudam o que recebem. Ninguém guardou os dois resultados, então `cable` continua com 10 unidades. A resposta 12 estaria certa para um `Stock`, que muda no próprio lugar.
+`remove` e `receive` são funções puras das regras: devolvem um produto novo e nunca mudam o que recebem. Ninguém guardou os dois resultados, então `cable` continua com 10 unidades. A resposta 12 estaria certa para um `Stock`, que muda ele mesmo.
 
 **Aula:** [O projeto Stockroom](../../../modules/m00/the-stockroom-project/README.pt-BR.md)
 
@@ -86,7 +86,7 @@ Só o nome pode ser inválido. Nas linhas com SKU em minúsculas ou com a quanti
 
 **Resposta:** b) O primeiro teste passa, e o segundo falha porque encontra 12 unidades
 
-Com `scope="module"`, os dois testes dividem um `Stock`, e um `Stock` muda no próprio lugar. O primeiro teste deixa 15 unidades, então o segundo encontra 12 onde espera 7. O pytest não percebe que um valor compartilhado mudou. Com o escopo padrão, cada teste recebe um estoque novo, e os dois passam.
+Com `scope="module"`, os dois testes compartilham um `Stock`, e um `Stock` muda. O primeiro teste deixa 15 unidades, então o segundo encontra 12 onde espera 7. O pytest não percebe que um valor compartilhado mudou. Com o escopo padrão, cada teste recebe um estoque novo, e os dois passam.
 
 **Aula:** [Escopo de fixtures](../../../modules/m03/fixture-scope/README.pt-BR.md), [Isolamento e ordem dos testes](../../../modules/m03/isolation-and-order/README.pt-BR.md)
 

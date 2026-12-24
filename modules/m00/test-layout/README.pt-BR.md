@@ -53,7 +53,7 @@ markers = ["slow: takes longer than the others"]
 - `--import-mode=importlib`: permite que duas pastas tenham arquivos de teste com o mesmo nome.
 - As duas opções `--strict` transformam em erro as falhas de digitação em marcadores e configurações. `xfail_strict` trata de testes marcados como falha esperada. `markers` lista os marcadores que o projeto aceita. O módulo M01 volta a eles.
 
-Esta pasta de exemplo tem dois arquivos, `test_receive.py` e `remove_checks.py`. O primeiro tem duas conferências:
+Esta pasta de exemplo tem dois arquivos, `test_receive.py` e `remove_checks.py`. O primeiro tem duas verificações:
 
 ```python
 # practice/m00/test-layout/example/test_receive.py
@@ -89,11 +89,11 @@ practice/m00/test-layout/example/test_receive.py::test_receive_adds_units
 1 test collected in 0.01s
 ```
 
-Um teste em três conferências. `receive_keeps_the_original` não começa com `test`, e o arquivo `remove_checks.py` inteiro foi ignorado por causa do nome. Nada falhou, e nada avisou você.
+Um teste em três verificações. `receive_keeps_the_original` não começa com `test`, e o arquivo `remove_checks.py` inteiro foi ignorado por causa do nome. Nada falhou, e nada avisou você.
 
 ## Erros comuns
 
-Executar o pytest na pasta acima de `stockroom`: ele não encontra este `pyproject.toml`, e os imports falham com "No module named stockroom.rules". Confiar em "passed" sem olhar o número de testes. Chamar uma função auxiliar de `test_alguma_coisa`: o pytest vai executá-la como teste.
+Executar o pytest na pasta acima de `stockroom`: ele não encontra este `pyproject.toml`, e os imports falham com "No module named stockroom.rules". Confiar em "passed" sem olhar o número de testes. Chamar uma função auxiliar de `test_something`: o pytest vai executá-la como teste.
 
 ## Segurança
 
@@ -101,7 +101,7 @@ A coleta importa os arquivos de teste, então todo código fora das funções é
 
 ## Atividade guiada
 
-A pasta `practice/m00/test-layout/start` tem um arquivo com duas conferências, e o pytest não encontra nenhuma:
+A pasta `practice/m00/test-layout/start` tem um arquivo com duas verificações, e o pytest não encontra nenhuma:
 
 ```python
 # practice/m00/test-layout/start/stock_checks.py
@@ -120,7 +120,7 @@ def test_remove_takes_units():
     assert remove(make_cable(), 3).quantity == 7
 ```
 
-Sem mudar o que as conferências fazem, renomeie o que for preciso para que o pytest encontre as duas. Depois confirme:
+Sem mudar o que as verificações fazem, renomeie o que for preciso para que o pytest encontre as duas. Depois confirme:
 
 ```bash
 python -m pytest --collect-only -q practice/m00/test-layout/start

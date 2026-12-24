@@ -16,7 +16,7 @@ As aulas do M02 até [Entradas inválidas e casos negativos](../../modules/m02/n
 
 ## Cenário
 
-O Stockroom logo terá um formulário em que os fornecedores cadastram os próprios produtos. Até agora, só duas pessoas do time faziam isso, e elas sabiam as regras de cor. Os fornecedores não sabem. Eles vão deixar campos vazios, copiar um SKU com um espaço no fim e escrever "dez" na quantidade.
+O Stockroom logo terá um formulário em que os fornecedores cadastram os próprios produtos. Até agora, só duas pessoas da equipe faziam isso, e elas sabiam as regras de cor. Os fornecedores não sabem. Eles vão deixar campos vazios, copiar um SKU com um espaço no fim e escrever "dez" na quantidade.
 
 `Product` é a única porta: o que ele aceita vai para o estoque. Quem escreve o formulário também depende dos erros dele, porque o formulário mostra a mensagem de um `ValueError` ao lado do campo. Um `TypeError` tem outro significado: o próprio formulário mandou um valor do tipo errado, e quem o programa precisa corrigi-lo.
 

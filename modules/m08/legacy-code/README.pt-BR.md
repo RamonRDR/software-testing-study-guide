@@ -109,7 +109,7 @@ python practice/check.py m08/legacy-code
 Pergunte ao código sobre estes pontos, um por um, e transforme cada resposta em um teste:
 
 1. Um nome com exatamente tantas letras quanto a largura `w`. Você pode escolher um `w` pequeno em vez de um nome longo.
-2. Uma etiqueta de caixa, com `f=1`. Ela mostra que o produto está baixo?
+2. Uma etiqueta de caixa, com `f=1`. Ela mostra que o produto está com estoque baixo?
 3. Espaços antes e depois do nome.
 
 O projeto tem os próprios testes em `tests/test_labels.py`. Não os abra ainda. Quando os seus testes encontrarem todos os defeitos do verificador, compare-os com os do projeto: o que eles registram que os seus não registram? Depois veja a [resposta](../answers/README.pt-BR.md#testar-código-legado).

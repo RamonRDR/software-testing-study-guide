@@ -12,7 +12,7 @@ Usar saída capturada e logs como evidência, e testar os registros de log impor
 
 ## Conceitos
 
-Enquanto um teste é executado, o pytest guarda o que o código imprime e o que ele escreve no log. Se o teste passa, você não vê nada. Se falha, o relatório mostra os dois, nas seções "Captured stdout call" e "Captured log call". Eles são evidência do que aconteceu antes da falha.
+Enquanto um teste é executado, o pytest guarda o que o código imprime e o que ele escreve no log. Se o teste passa, você não vê nada. Se falha, o relatório mostra os dois, nas seções "Captured stdout call" e "Captured log call". Eles são evidências do que aconteceu antes da falha.
 
 Um `print` que você põe para investigar é temporário. Um log faz parte do programa: cada registro tem um nível, como `INFO` ou `ERROR`, o nome da parte que o escreveu e uma mensagem. Quem cuida do programa lê o log quando nenhum teste está sendo executado.
 

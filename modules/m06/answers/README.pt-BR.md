@@ -31,7 +31,7 @@ FAILED practice/m06/reading-tracebacks/start/test_stock_lines.py::test_one_line_
 1 failed in 0.03s
 ```
 
-1. `UnknownProduct`, lançada em `stockroom/stock.py`. A mensagem tem dois espaços antes de `MOU-001`: o próprio SKU começa com um espaço.
+1. `UnknownProduct`, gerada em `stockroom/stock.py`. A mensagem tem dois espaços antes de `MOU-001`: o próprio SKU começa com um espaço.
 2. "During handling" significa que o código que tratava o produto desconhecido também falhou. O `TypeError` não explica o primeiro problema. É outro.
 3. `read_skus` deixa no SKU o espaço depois da vírgula. `stock_lines` junta um texto e uma exceção, o que o Python não permite.
 

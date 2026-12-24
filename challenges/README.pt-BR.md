@@ -18,7 +18,7 @@ Teste estas regras:
 - Um produto acima do ponto de reposição não está na lista.
 - Os SKUs vêm em ordem, seja qual for a ordem em que os produtos foram adicionados.
 
-Escolha um produto para cada situação que pode mudar a resposta. Escreva uma pequena factory, para que cada teste mostre só os valores que importam para ele.
+Escolha um produto para cada situação que pode mudar a resposta. Escreva uma pequena fábrica de dados, para que cada teste mostre só os valores que importam para ele.
 
 Seu trabalho fica em `practice/m11/restock-list/start`. Confira a partir da pasta `stockroom`:
 
@@ -117,7 +117,7 @@ Teste o que o comando faz então:
 - Um produto que já existe fica como está. As unidades que a loja tem agora valem mais do que as do arquivo.
 - Os produtos novos são adicionados, também quando vêm depois de um que existe.
 - O total na tela conta só os produtos que foram adicionados.
-- Cada SKU que já existe é informado na saída de erros, e o código de saída é 1.
+- Cada SKU que já existe é informado no fluxo de erro, e o código de saída é 1.
 
 O teste inicial cobre só a primeira importação, em um banco vazio. Pense no que precisa acontecer entre as duas importações para que o teste diferencie um valor antigo de um novo.
 
@@ -223,7 +223,7 @@ Cerca de 45 minutos. Em `cli.py`, as funções `_receive` e `_remove` são quase
 
 Este desafio também confere código. A sua versão é `start/code/cli.py`, e a pasta `stockroom/stockroom` não muda.
 
-1. Primeiro escreva os testes que tornam a refatoração segura, em `start/test_commands.py`. Eles descrevem o que cada comando faz hoje: o código de saída, a saída normal e a saída de erros, quando funciona e quando o estoque o recusa.
+1. Primeiro escreva os testes que tornam a refatoração segura, em `start/test_commands.py`. Eles descrevem o que cada comando faz hoje: o código de saída, a saída normal e o fluxo de erro, quando funciona e quando o estoque o recusa.
 2. Depois junte as duas funções em passos pequenos. Execute sua suíte na sua versão após cada um:
 
 ```bash

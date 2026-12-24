@@ -24,7 +24,7 @@ Um teste pode ter várias linhas de `assert`, desde que todas confiram o resulta
 
 ## Exemplos
 
-`Stock` guarda vários produtos e, ao contrário das regras, muda no próprio objeto. O primeiro teste abaixo tem duas ações. Os outros dois têm uma ação cada. Todas as expectativas têm uma unidade a mais de propósito:
+`Stock` guarda vários produtos e, ao contrário das funções das regras, altera o próprio objeto. O primeiro teste abaixo tem duas ações. Os outros dois têm uma ação cada. Todas as expectativas têm uma unidade a mais de propósito:
 
 ```python
 # practice/m01/arrange-act-assert/example/test_two_actions.py
@@ -102,7 +102,7 @@ FAILED practice/m01/arrange-act-assert/example/test_two_actions.py::test_remove_
 
 ## Erros comuns
 
-Conferir antes da ação e não depois dela: o teste só confirma a preparação. Acrescentar "mais uma conferência" a um teste que já existe, com uma ação nova. Calcular o valor esperado com o código testado: escreva o número que vem da regra. Colocar comentários como `# Arrange` em todo teste: as linhas em branco bastam.
+Conferir antes da ação e não depois dela: o teste só confirma a preparação. Acrescentar "mais uma verificação" a um teste que já existe, com uma ação nova. Calcular o valor esperado com o código testado: escreva o número que vem da regra. Colocar comentários como `# Arrange` em todo teste: as linhas em branco bastam.
 
 ## Segurança
 

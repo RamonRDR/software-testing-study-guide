@@ -293,7 +293,7 @@ E na cópia, com `from stockroom.rules import needs_restock` no começo do arqui
             if needs_restock(p) and not history.was_sent(p.sku, today)]
 ```
 
-O resultado é o mesmo para qualquer estoque. Na suíte original, dois dos três testes falham, porque o mock só conhece `to_restock`. Na solução, todos passam. É a outra queixa do time, reproduzida: um teste que falha sem defeito ensina as pessoas a ignorar as falhas.
+O resultado é o mesmo para qualquer estoque. Na suíte original, dois dos três testes falham, porque o mock só conhece `to_restock`. Na solução, todos passam. É a outra queixa da equipe, reproduzida: um teste que falha sem defeito ensina as pessoas a ignorar as falhas.
 
 ## Navegação
 

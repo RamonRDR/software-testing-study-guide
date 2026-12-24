@@ -65,7 +65,7 @@ This does not prove that the suite is complete.
 
 ## Nomes que explicam o comportamento
 
-O pytest encontra só um teste. As duas funções se chamam `test_remove`, então a segunda substituiu a primeira, e a conferência com 10 unidades nunca foi executada. É por isso que `remove-rejects-last-unit` não é encontrado.
+O pytest encontra só um teste. As duas funções se chamam `test_remove`, então a segunda substituiu a primeira, e a verificação com 10 unidades nunca foi executada. É por isso que `remove-rejects-last-unit` não é encontrado.
 
 ```python
 # practice/m01/test-names/solution/test_remove.py

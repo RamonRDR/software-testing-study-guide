@@ -123,7 +123,7 @@ Uma boa suíte pode ter mais ou menos casos. Compare os grupos, não o número.
 
 **`make_product` recebe só o que muda.** Em `make_product(quantity=-1)`, quem lê vê o único valor inválido, e um segundo problema não entra por descuido.
 
-**Os dois campos numéricos dividem os testes.** A regra é a mesma para os dois, e a mensagem traz o nome do campo. Esse nome importa: com o defeito `m09-message-names-wrong-field`, o produto é recusado com o tipo certo, e o formulário mostra o erro ao lado do campo errado.
+**Os dois campos numéricos compartilham os testes.** A regra é a mesma para os dois, e a mensagem traz o nome do campo. Esse nome importa: com o defeito `m09-message-names-wrong-field`, o produto é recusado com o tipo certo, e o formulário mostra o erro ao lado do campo errado.
 
 **Alternativas recusadas:**
 

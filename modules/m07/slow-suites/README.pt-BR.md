@@ -80,7 +80,7 @@ Esta é a saída de uma execução. Os tempos mudam em cada computador, então c
 3 passed in 0.17s
 ```
 
-Um teste gasta quase todo o tempo. Os outros dois ficam abaixo de 0.005 segundo, e o pytest os esconde. A versão rápida do mesmo teste também é mais forte: ela confere a duração das pausas, e a lenta só espera por elas. Aqui a lenta pode ser removida.
+Um teste gasta quase todo o tempo. Os outros dois ficam abaixo de 0,005 segundo, e o pytest os esconde. A versão rápida do mesmo teste também é mais forte: ela confere a duração das pausas, e a lenta só espera por elas. Aqui a lenta pode ser removida.
 
 Sem a opção, o resultado é o de sempre:
 
@@ -92,11 +92,11 @@ $ python -m pytest -q practice/m07/slow-suites/example
 
 ## Erros comuns
 
-Melhorar um teste de 0.01 segundo porque é fácil, quando outro leva dois segundos. Trocar tudo por dublês: a suíte fica rápida, e ninguém confere se as partes reais se encaixam. Ampliar o escopo de uma fixture que os testes modificam: você ganha tempo e uma dependência de ordem. Medir uma vez só: a primeira execução pode incluir um trabalho que as próximas não repetem.
+Melhorar um teste de 0,01 segundo porque é fácil, quando outro leva dois segundos. Trocar tudo por dublês: a suíte fica rápida, e ninguém confere se as partes reais se encaixam. Ampliar o escopo de uma fixture que os testes modificam: você ganha tempo e uma dependência de ordem. Medir uma vez só: a primeira execução pode incluir um trabalho que as próximas não repetem.
 
 ## Segurança
 
-Antes de substituir um processo ou um banco, descubra qual defeito só o real mostra. Faça essa conferência com a versão lenta ainda presente, para poder comparar.
+Antes de substituir um processo ou um banco, descubra qual defeito só o real mostra. Faça essa verificação com a versão lenta ainda presente, para poder comparar.
 
 ## Atividade guiada
 

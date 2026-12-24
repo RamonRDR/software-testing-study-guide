@@ -94,7 +94,7 @@ O caminho do banco deve vir sempre da fixture. Nunca o leia, em um teste, da con
 
 ## Atividade guiada
 
-Estes dois testes passam, mas dividem um banco na memória:
+Estes dois testes passam, mas compartilham um banco na memória:
 
 ```python
 # practice/m05/sqlite-isolation/start/test_database.py

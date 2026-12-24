@@ -188,7 +188,7 @@ Comparar conjuntos no teste também acabaria com a falha, mas a mensagem continu
 Os dois relatos:
 
 - A. O relógio. A meia-noite chegou entre as duas leituras da data. Confirme com uma data fixa para o código e o dia seguinte para o teste: a falha aparece a qualquer hora. Depois passe uma única data fixa para os dois.
-- B. Um tempo limite curto. Confirme medindo quanto o processo leva com o computador livre e com ele ocupado, e compare com 0.2 segundo. O limite só existe para o teste não esperar para sempre, então pode ser bem maior, como 30 segundos. O teste continua terminando assim que o processo termina.
+- B. Um tempo limite curto. Confirme medindo quanto o processo leva com o computador livre e com ele ocupado, e compare com 0,2 segundo. O limite só existe para o teste não esperar para sempre, então pode ser bem maior, como 30 segundos. O teste continua terminando assim que o processo termina.
 
 Uma boa resposta tem uma evidência para cada causa, e não só o nome dela.
 
@@ -363,7 +363,7 @@ $ python -m pytest -q practice/m07/suite-health/solution
 | Pergunta | Antes | Depois |
 |---|---|---|
 | Defeitos | 1 de 3 | 3 de 3 |
-| Custo | Cinco pausas de 0.05 s | Nenhuma pausa, e três testes para manter |
+| Custo | Cinco pausas de 0,05 s | Nenhuma pausa, e três testes para manter |
 | Confiança | Um nome prometia demais | Cada nome corresponde ao seu `assert`, e as duas ordens passam |
 
 Uma frase como esta é um bom fim: "Dá para confiar nela para retiradas, pedidos recusados e a lista de reposição. Ela não testa produtos repetidos nem desconhecidos." Ela diz o que a suíte não cobre. "Agora está boa" não diz. Menos testes, mais defeitos encontrados: a medida não era o número de testes.

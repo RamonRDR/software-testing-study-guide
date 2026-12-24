@@ -109,7 +109,7 @@ def test_low_product_needs_restock(quantity):
 
 ## `usefixtures`
 
-**Finalidade:** Prepara uma fixture cujo valor o teste não precisa. Não pode ser usado em outra fixture, que deve pedi-la com um parâmetro.
+**Finalidade:** Prepara uma fixture de cujo valor o teste não precisa. Não pode ser usado em outra fixture, que deve pedi-la com um parâmetro.
 
 **Assinatura:** `@pytest.mark.usefixtures(fixturename1, fixturename2, ...)`
 

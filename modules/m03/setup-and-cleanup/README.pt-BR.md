@@ -57,7 +57,7 @@ def test_read_uses_capital_letters():
     scanner.close()
 ```
 
-O segundo arquivo tem a mesma classe e as mesmas conferências, mas uma fixture abre e fecha o leitor:
+O segundo arquivo tem a mesma classe e as mesmas verificações, mas uma fixture abre e fecha o leitor:
 
 ```python
 # from practice/m03/setup-and-cleanup/example/test_close_in_fixture.py

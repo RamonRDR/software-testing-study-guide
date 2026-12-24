@@ -16,13 +16,13 @@ O nome de um teste é a primeira coisa que você lê quando ele falha, muitas ve
 
 `test_needs_restock` só repete o nome da função. Quando ele falha, você ainda precisa abrir o arquivo para saber qual regra quebrou. `test_product_at_the_reorder_point_needs_restock` ("produto no ponto de reposição precisa de reposição") já é a regra. Aqui nomes longos não são problema, porque ninguém precisa chamar essas funções.
 
-Uma conferência rápida: leia o nome sem `test_`, como uma frase. Se ela pudesse ser falsa, o nome é bom. "Precisa de reposição 2" não pode ser verdadeiro nem falso.
+Uma verificação rápida: leia o nome sem `test_`, como uma frase. Se ela pode ser falsa, o nome é bom. "Precisa de reposição 2" não pode ser verdadeiro nem falso.
 
 O nome também precisa ser único no arquivo. Quando o Python encontra duas funções com o mesmo nome, a segunda substitui a primeira, e o pytest nunca vê a que foi substituída.
 
 ## Exemplos
 
-Estes dois arquivos têm as mesmas conferências. Só os nomes mudam:
+Estes dois arquivos têm as mesmas verificações. Só os nomes mudam:
 
 ```python
 # practice/m01/test-names/example/test_vague.py
@@ -84,7 +84,7 @@ Os nomes aparecem em relatórios que outras pessoas podem ler. Não coloque nele
 
 ## Atividade guiada
 
-Este arquivo tem duas conferências para `remove`, ambas corretas:
+Este arquivo tem duas verificações para `remove`, ambas corretas:
 
 ```python
 # practice/m01/test-names/start/test_remove.py
@@ -108,7 +108,7 @@ python -m pytest -q --collect-only practice/m01/test-names/start
 python practice/check.py m01/test-names
 ```
 
-Qual defeito não foi encontrado, e por quê, se o arquivo tem uma conferência para ele? Mude só os nomes em `practice/m01/test-names/start/test_remove.py`, para que cada um diga a situação e o resultado esperado. Compare com a [resposta](../answers/README.pt-BR.md#nomes-que-explicam-o-comportamento).
+Qual defeito não foi encontrado, e por quê, se o arquivo tem uma verificação para ele? Mude só os nomes em `practice/m01/test-names/start/test_remove.py`, para que cada um diga a situação e o resultado esperado. Compare com a [resposta](../answers/README.pt-BR.md#nomes-que-explicam-o-comportamento).
 
 ## Resumo
 

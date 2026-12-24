@@ -31,7 +31,7 @@ O que sobra ainda pode ser lento, como um teste que inicia um processo. Marque-o
 
 ## Exemplos
 
-A mesma conferência em duas velocidades. A segunda inicia um processo de verdade, com um limite de 30 segundos para não esperar sem fim:
+A mesma verificação em duas velocidades. A segunda inicia um processo de verdade, com um limite de 30 segundos para não esperar sem fim:
 
 ```python
 # practice/m05/reliable-integration/example/test_list.py

@@ -12,7 +12,7 @@ Verificar que uma operação recusada não altera os dados
 
 ## Conceitos
 
-O estado são os dados que o código guarda entre uma chamada e outra. As funções de `rules.py` não têm estado, porque devolvem produtos novos. Um `Stock` tem: ele muda no próprio lugar.
+O estado são os dados que o código guarda entre uma chamada e outra. As funções de `rules.py` não têm estado, porque devolvem produtos novos. Um `Stock` tem: ele mesmo muda.
 
 Quando uma operação assim recusa algo, há duas perguntas. Ela deu o erro certo? E os dados continuam como estavam antes? Um teste que para no erro responde só à primeira. O defeito que sobra é um dos piores de descobrir depois: a pessoa vê um erro, acredita que nada aconteceu, e o estoque já está errado.
 

@@ -12,18 +12,18 @@ Escolher um escopo pesando velocidade e isolamento
 
 ## Conceitos
 
-O escopo de uma fixture diz quanto tempo o valor dela dura. No padrão, `function`, cada teste recebe um novo. Com `scope="module"`, todos os testes de um arquivo dividem um valor, e com `scope="session"`, todos os testes da execução. O código depois do `yield` passa a ser executado uma única vez, quando termina o último desses testes.
+O escopo de uma fixture diz quanto tempo o valor dela dura. No padrão, `function`, cada teste recebe um novo. Com `scope="module"`, todos os testes de um arquivo compartilham um valor, e com `scope="session"`, todos os testes da execução. O código depois do `yield` passa a ser executado uma única vez, quando termina o último desses testes.
 
 Um escopo maior economiza tempo quando a preparação é lenta. Em troca, você perde isolamento: um teste passa a poder afetar o resultado de outro. Faça duas perguntas, nesta ordem:
 
 1. Um teste pode mudar o valor? Se pode, mantenha `function`.
 2. Se não pode, a preparação é lenta a ponto de importar? Se não é, mantenha `function` também.
 
-Um `Product` não pode ser mudado, então os testes podem dividi-lo. Um `Stock` muda no próprio lugar, então não podem.
+Um `Product` não pode ser mudado, então os testes podem compartilhá-lo. Um `Stock` muda, então eles não podem.
 
 ## Exemplos
 
-Aqui um arquivo inteiro divide um estoque:
+Aqui um arquivo inteiro compartilha um estoque:
 
 ```python
 # practice/m03/fixture-scope/example/test_shared_stock.py
@@ -49,7 +49,7 @@ def test_remove_takes_units(stock):
     assert cable.quantity == 7
 ```
 
-No segundo arquivo, só os produtos são divididos, e cada teste monta o próprio estoque com eles. Uma fixture pede outra do mesmo jeito que um teste, com um parâmetro:
+No segundo arquivo, só os produtos são compartilhados, e cada teste monta o próprio estoque com eles. Uma fixture pede outra do mesmo jeito que um teste, com um parâmetro:
 
 ```python
 # from practice/m03/fixture-scope/example/test_shared_products.py
@@ -72,7 +72,7 @@ python -m pytest -q --setup-show practice/m03/fixture-scope/example/test_shared_
 
 ## Resultados esperados
 
-Com o estoque dividido, há um SETUP para dois testes. O segundo teste esperava 10 menos 3, mas o primeiro já tinha somado 5, então ele encontrou 12:
+Com o estoque compartilhado, há um SETUP para dois testes. O segundo teste esperava 10 menos 3, mas o primeiro já tinha somado 5, então ele encontrou 12:
 
 ```text
 $ python -m pytest -q --tb=short --setup-show practice/m03/fixture-scope/example/test_shared_stock.py
@@ -108,15 +108,15 @@ $ python -m pytest -q --setup-show practice/m03/fixture-scope/example/test_share
 
 ## Erros comuns
 
-Ampliar o escopo para ganhar tempo sem medir: criar um objeto pequeno não custa quase nada. "ScopeMismatch": uma fixture de escopo maior pediu outra de escopo menor, que terminaria cedo demais. Corrigir o número esperado para a versão dividida passar: 12 só estaria certo enquanto o outro teste fosse executado antes.
+Ampliar o escopo para ganhar tempo sem medir: criar um objeto pequeno não custa quase nada. "ScopeMismatch": uma fixture de escopo maior pediu outra de escopo menor, que terminaria cedo demais. Corrigir o número esperado para a versão compartilhada passar: 12 só estaria certo enquanto o outro teste fosse executado antes.
 
 ## Segurança
 
-Com um escopo maior, o recurso fica aberto até o último teste que o divide. Tenha ainda mais cuidado quando ele é algo fora do teste, como um arquivo.
+Com um escopo maior, o recurso fica aberto até o último teste que o compartilha. Tenha ainda mais cuidado quando ele é algo fora do teste, como um arquivo.
 
 ## Atividade guiada
 
-Este arquivo passa, e mesmo assim o estoque dividido esconde um defeito:
+Este arquivo passa, e mesmo assim o estoque compartilhado esconde um defeito:
 
 ```python
 # practice/m03/fixture-scope/start/test_restock.py
@@ -156,7 +156,7 @@ Compare com a [resposta](../answers/README.pt-BR.md#escopo-de-fixtures).
 
 ## Resumo
 
-Comece com `function`. Amplie o escopo só para algo lento que nenhum teste muda. Um objeto dividido que muda pode fazer um teste falhar, ou fazê-lo passar escondendo um defeito.
+Comece com `function`. Amplie o escopo só para algo lento que nenhum teste muda. Um objeto compartilhado que muda pode fazer um teste falhar, ou fazê-lo passar escondendo um defeito.
 
 ## Navegação
 

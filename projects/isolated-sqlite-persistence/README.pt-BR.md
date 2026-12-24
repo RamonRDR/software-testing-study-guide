@@ -28,7 +28,7 @@ Você vai escrever a suíte que responde a esses medos antes da mudança. Já ex
 
 ## Requisitos
 
-1. Cada teste tem o próprio banco, em um arquivo dentro de `tmp_path`, criado pelo esquema de `SqliteStock`. Nenhuma conexão fica aberta, mesmo quando um teste falha.
+1. Cada teste tem o próprio banco, em um arquivo dentro de `tmp_path`, criado pelo schema de `SqliteStock`. Nenhuma conexão fica aberta, mesmo quando um teste falha.
 2. Os testes passam em qualquer ordem, e cada um também passa sozinho.
 3. Para adicionar, receber, retirar e para um pedido com vários produtos, um teste prova que o resultado foi salvo, lendo-o por outra conexão.
 4. A mudança de um produto deixa os outros produtos como estavam.

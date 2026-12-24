@@ -40,7 +40,7 @@ def test_the_last_box_is_not_full():
 
 ## `--cov-report`
 
-**Finalidade:** Escolhe o relatório. `term-missing` acrescenta os números das linhas que nenhum teste executou, que é o que você precisa para agir. Um valor vazio não mostra relatório.
+**Finalidade:** Escolhe o relatório. `term-missing` acrescenta os números das linhas que nenhum teste executou, que é aquilo de que você precisa para agir. Um valor vazio não mostra relatório.
 
 **Assinatura:** `--cov-report=TYPE`, `TYPE`: `term`, `term-missing`, `html`, `xml`, `json`, ...
 

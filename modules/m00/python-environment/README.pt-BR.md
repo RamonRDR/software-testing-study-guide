@@ -14,7 +14,7 @@ Criar um ambiente virtual e instalar o pytest a partir do lock com hashes
 
 Um ambiente virtual é uma pasta com pacotes próprios do Python. O que você instala nela não muda o sistema nem os seus outros projetos.
 
-Uma dependência fixada tem uma versão exata. Este guia vai um passo além: o arquivo `requirements/runtime.txt` é um lock. Ele lista todos os pacotes, inclusive os que o pytest precisa, com a versão exata e os hashes dos arquivos. Um hash é uma impressão digital: se o arquivo baixado não for o que foi registrado, o pip se recusa a instalar.
+Uma dependência fixada tem uma versão exata. Este guia vai um passo além: o arquivo `requirements/runtime.txt` é um lock. Ele lista todos os pacotes, inclusive os de que o pytest precisa, com a versão exata e os hashes dos arquivos. Um hash é uma impressão digital: se o arquivo baixado não for o que foi registrado, o pip se recusa a instalar.
 
 Isso importa para testes porque um resultado deve mudar só quando o seu código muda, não porque uma ferramenta foi atualizada durante a noite.
 
