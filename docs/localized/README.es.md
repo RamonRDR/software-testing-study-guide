@@ -6,7 +6,7 @@
 
 Una guía gratuita e independiente de pruebas de software con Python y pytest, en inglés, portugués y español. Aprendes a diseñar casos, escribir y depurar pruebas, aislar archivos y bases de datos, usar dobles de prueba con cuidado y demostrar que tu suite encuentra defectos. La práctica usa Stockroom, un inventario ficticio pequeño que se ejecuta en tu propia máquina.
 
-**Estado:** en desarrollo. Los módulos M00 a M08 y M10 están publicados. M09 (proyectos) y M11 (entrevistas) están planificados.
+**Estado:** en desarrollo. Todo el contenido de los módulos M00 a M11 está publicado. Los próximos pasos son la revisión final, la identidad visual y la versión 1.0.0.
 
 ## Empieza aquí
 
@@ -105,6 +105,17 @@ Una guía gratuita e independiente de pruebas de software con Python y pytest, e
 6. [La suite en CI](../../modules/m08/suite-in-ci/README.es.md)
 7. [Mantener y eliminar pruebas](../../modules/m08/test-maintenance/README.es.md)
 
+**M09 · Proyectos prácticos**
+
+1. [Stock Rules Suite](../../projects/stock-rules-suite/README.es.md)
+2. [Validation & Negative Cases](../../projects/validation-negative-cases/README.es.md)
+3. [Tested CSV Importer](../../projects/tested-csv-importer/README.es.md)
+4. [Isolated SQLite Persistence](../../projects/isolated-sqlite-persistence/README.es.md)
+5. [Restock Alerts with Test Doubles](../../projects/restock-alerts-doubles/README.es.md)
+6. [Defect Hunt & Regression](../../projects/defect-hunt-regression/README.es.md)
+7. [Flaky Suite Rescue](../../projects/flaky-suite-rescue/README.es.md)
+8. [Risk-Based Suite Review](../../projects/risk-based-suite-review/README.es.md)
+
 **M10 · Referencia de pruebas**
 
 1. [Opciones de línea de comandos](../../reference/command-line-options/README.es.md)
@@ -119,6 +130,17 @@ Una guía gratuita e independiente de pruebas de software con Python y pytest, e
 10. [Patrones de integración](../../reference/integration-patterns/README.es.md)
 11. [Herramientas de depuración](../../reference/debugging-tools/README.es.md)
 12. [Opciones de cobertura](../../reference/coverage-options/README.es.md)
+
+**M11 · Práctica y entrevistas técnicas**
+
+1. [Quiz Junior](../../quizzes/junior/README.es.md)
+2. [Quiz Mid-level](../../quizzes/mid/README.es.md)
+3. [Quiz Senior](../../quizzes/senior/README.es.md)
+4. [Desafíos](../../challenges/README.es.md)
+5. [Preguntas de entrevista técnica](../../interviews/questions/README.es.md)
+6. [Simulacro de entrevista Junior](../../interviews/mocks/junior/README.es.md)
+7. [Simulacro de entrevista Mid-level](../../interviews/mocks/mid/README.es.md)
+8. [Simulacro de entrevista Senior](../../interviews/mocks/senior/README.es.md)
 
 Cada lección termina con una actividad, y las respuestas están en un archivo separado para cada módulo. Antes de ejecutar los ejemplos, [prepara el entorno](../../modules/m00/python-environment/README.es.md).
 

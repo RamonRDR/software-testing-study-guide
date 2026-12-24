@@ -4,6 +4,7 @@
 
 ## Sin publicar
 
+- Sprint 6: módulo M09 con ocho proyectos, cada uno con rúbrica y solución separada, y módulo M11 con 36 quizzes, 12 desafíos, 24 preguntas técnicas y tres simulacros de entrevista, todos con respuestas en páginas separadas. El verificador también comprueba código cambiado por la persona y suites que dependen del orden de los conjuntos. La suite del proyecto tiene seis pruebas más.
 - Sprint 5: módulos M07 (cobertura y calidad de la suite) y M08 (TDD, mantenimiento y estrategia) con 14 lecciones y sus respuestas, la referencia M10 con 100 entradas, y Stockroom 0.4.0 con pedidos en cajas enteras y las etiquetas de un sistema antiguo. La lista de lecciones del README ya no repite M01 a M03.
 - Sprint 4: módulos M04 (dobles de prueba), M05 (pruebas de integración) y M06 (depuración y regresión) con 23 lecciones y sus respuestas, y Stockroom 0.3.0 con importación de CSV, SQLite, alertas, línea de comandos y una API pequeña. El lock incorpora FastAPI y su cliente de prueba.
 - Sprint 3: módulos M01 (fundamentos de pytest), M02 (diseño de casos) y M03 (fixtures) con 24 lecciones y sus respuestas, y Stockroom 0.2.0 con un inventario de varios productos, pedidos, una previsión y archivos JSON.

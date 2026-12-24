@@ -292,7 +292,7 @@ def challenge_blocks(challenges, page, answers, files):
             answers.add("## " + LEVEL_NAMES[level])
         heading = f"### {number}. {challenge['title'][page.locale]}"
         base = f"stockroom/practice/{challenge['exercise']}"
-        start = page.link(f"`practice/{challenge['exercise']}/start`", base + "/start")
+        start = f"`practice/{challenge['exercise']}/start`"
         page.add(heading, page.facts(challenge), challenge["statement"][page.locale],
                  page.words["folder"].format(start=start),
                  f"```bash\npython practice/check.py {challenge['exercise']}\n```")

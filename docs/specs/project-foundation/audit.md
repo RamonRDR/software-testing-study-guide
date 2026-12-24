@@ -59,3 +59,14 @@ Checked locally on 2026-12-24 with Python 3.12.3 and 3.12.13 on Linux:
 - The README had listed M01 to M03 twice since Sprint 4. It was corrected, and the validator now rejects a repeated, missing or misplaced entry.
 
 Not compared by CI: the outputs of `--durations`, because the times change. The start of the flaky test exercise is not run, because it fails only sometimes. Not verified by this record: Windows and Codex Review, which belong to the PR.
+
+## Sprint 6
+
+Checked locally on 2026-12-24 with Python 3.12.3 and 3.12.13 on Linux:
+
+- Every console of the projects and of their solutions was run with both versions, and the output matches the text.
+- The solutions catch all the planted defects of the 8 projects and 12 challenges. The project's own suite catches the 131 in the catalogs, after six new tests for details that it did not notice before.
+- The code of the quizzes was run, and each output agrees with the published answer.
+- The projects, challenges and assessments were written separately and then read together in English. The translations were read by sample.
+
+What the checks do not prove: the quality of an answer to a question or an interview, which depends on the rubric and on the person, and the time that a project takes, which is an estimate. The extensions of the projects are not run by CI. Not verified by this record: Windows and Codex Review, which belong to the PR.

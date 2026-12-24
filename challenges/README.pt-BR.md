@@ -20,7 +20,7 @@ Teste estas regras:
 
 Escolha um produto para cada situação que pode mudar a resposta. Escreva uma pequena factory, para que cada teste mostre só os valores que importam para ele.
 
-Seu trabalho fica em [`practice/m11/restock-list/start`](../stockroom/practice/m11/restock-list/start). Confira a partir da pasta `stockroom`:
+Seu trabalho fica em `practice/m11/restock-list/start`. Confira a partir da pasta `stockroom`:
 
 ```bash
 python practice/check.py m11/restock-list
@@ -40,7 +40,7 @@ Cerca de 25 minutos. A função `label` não tem documentação, então estas s�
 
 Duas condições decidem o texto: o tipo de etiqueta e o estado do estoque. Escreva primeiro a tabela de combinações, e depois um teste que execute todas. `make_label` já escolhe o tipo para você.
 
-Seu trabalho fica em [`practice/m11/label-table/start`](../stockroom/practice/m11/label-table/start). Confira a partir da pasta `stockroom`:
+Seu trabalho fica em `practice/m11/label-table/start`. Confira a partir da pasta `stockroom`:
 
 ```bash
 python practice/check.py m11/label-table
@@ -58,7 +58,7 @@ Cerca de 25 minutos. `boxes_to_order` diz quantas caixas pedir ao fornecedor. An
 
 O teste inicial usa uma meta longe do limite e aceita qualquer `ValueError`. Teste cada recusa onde ela começa. Para cada limite, teste também o valor aceito mais próximo.
 
-Seu trabalho fica em [`practice/m11/impossible-orders/start`](../stockroom/practice/m11/impossible-orders/start). Confira a partir da pasta `stockroom`:
+Seu trabalho fica em `practice/m11/impossible-orders/start`. Confira a partir da pasta `stockroom`:
 
 ```bash
 python practice/check.py m11/impossible-orders
@@ -78,7 +78,7 @@ Teste estas regras:
 
 Um arquivo pode estar estragado de mais de uma maneira. Leia `load` e pergunte que passos podem falhar: ler o texto como JSON, verificar que é uma lista e criar cada produto. Escreva os arquivos em `tmp_path`.
 
-Seu trabalho fica em [`practice/m11/broken-stock-files/start`](../stockroom/practice/m11/broken-stock-files/start). Confira a partir da pasta `stockroom`:
+Seu trabalho fica em `practice/m11/broken-stock-files/start`. Confira a partir da pasta `stockroom`:
 
 ```bash
 python practice/check.py m11/broken-stock-files
@@ -100,7 +100,7 @@ Teste este contrato:
 
 A fixture `client` chama a aplicação no mesmo processo, sem um servidor.
 
-Seu trabalho fica em [`practice/m11/api-answers/start`](../stockroom/practice/m11/api-answers/start). Confira a partir da pasta `stockroom`:
+Seu trabalho fica em `practice/m11/api-answers/start`. Confira a partir da pasta `stockroom`:
 
 ```bash
 python practice/check.py m11/api-answers
@@ -121,7 +121,7 @@ Teste o que o comando faz então:
 
 O teste inicial cobre só a primeira importação, em um banco vazio. Pense no que precisa acontecer entre as duas importações para que o teste diferencie um valor antigo de um novo.
 
-Seu trabalho fica em [`practice/m11/second-import/start`](../stockroom/practice/m11/second-import/start). Confira a partir da pasta `stockroom`:
+Seu trabalho fica em `practice/m11/second-import/start`. Confira a partir da pasta `stockroom`:
 
 ```bash
 python practice/check.py m11/second-import
@@ -141,7 +141,7 @@ Teste estas regras sem abrir nenhuma conexão:
 
 Leia `mail.py` e encontre o último nome do projeto antes da rede. Substitua esse nome por um pequeno fake que guarde o que recebe. Observe como o código usa o objeto: ele o abre com `with`.
 
-Seu trabalho fica em [`practice/m11/mail-without-server/start`](../stockroom/practice/m11/mail-without-server/start). Confira a partir da pasta `stockroom`:
+Seu trabalho fica em `practice/m11/mail-without-server/start`. Confira a partir da pasta `stockroom`:
 
 ```bash
 python practice/check.py m11/mail-without-server
@@ -162,7 +162,7 @@ O contrato de um histórico é:
 
 Escreva um só conjunto de testes para o contrato e execute-o nos dois históricos. Se um teste falhar com só um deles, descubra qual quebra o contrato. O fake está no arquivo de testes, e você pode alterá-lo. `SqliteHistory` está correto.
 
-Seu trabalho fica em [`practice/m11/trusted-fake/start`](../stockroom/practice/m11/trusted-fake/start). Confira a partir da pasta `stockroom`:
+Seu trabalho fica em `practice/m11/trusted-fake/start`. Confira a partir da pasta `stockroom`:
 
 ```bash
 python practice/check.py m11/trusted-fake
@@ -189,7 +189,7 @@ Primeiro, explique a diferença em uma frase. Depois corrija o teste, para que e
 - O nome do produto chega com os acentos.
 - A linha com a quantidade errada é informada com o número da linha e o nome da coluna.
 
-Seu trabalho fica em [`practice/m11/clean-machine/start`](../stockroom/practice/m11/clean-machine/start). Confira a partir da pasta `stockroom`:
+Seu trabalho fica em `practice/m11/clean-machine/start`. Confira a partir da pasta `stockroom`:
 
 ```bash
 python practice/check.py m11/clean-machine
@@ -209,7 +209,7 @@ As regras nos nomes estão certas:
 
 Para cada teste, descubra por que ele continua verde antes de alterá-lo. Escreva o motivo em uma frase, como um comentário para quem o escreveu. Depois corrija o teste e mantenha o nome. Você mesmo pode plantar cada defeito, em uma cópia do código ou com `--show` e o nome dele no verificador.
 
-Seu trabalho fica em [`practice/m11/silent-tests/start`](../stockroom/practice/m11/silent-tests/start). Confira a partir da pasta `stockroom`:
+Seu trabalho fica em `practice/m11/silent-tests/start`. Confira a partir da pasta `stockroom`:
 
 ```bash
 python practice/check.py m11/silent-tests
@@ -232,7 +232,7 @@ python practice/check.py m11/command-refactor --run
 
 O comportamento continua o mesmo, e o texto `now has` aparece só uma vez no arquivo. O verificador diz `the acceptance tests fail on your code` até que isso seja verdade. Depois, ele planta erros comuns nesse tipo de mudança.
 
-Seu trabalho fica em [`practice/m11/command-refactor/start`](../stockroom/practice/m11/command-refactor/start). Confira a partir da pasta `stockroom`:
+Seu trabalho fica em `practice/m11/command-refactor/start`. Confira a partir da pasta `stockroom`:
 
 ```bash
 python practice/check.py m11/command-refactor
@@ -254,7 +254,7 @@ Não tente adivinhar a situação. Escreva um teste que repita muitas operaçõe
 
 Depois pergunte se as suas operações são variadas o bastante. Os estoques ficam vazios? Ficam grandes? Há pedidos com muitos produtos?
 
-Seu trabalho fica em [`practice/m11/random-operations/start`](../stockroom/practice/m11/random-operations/start). Confira a partir da pasta `stockroom`:
+Seu trabalho fica em `practice/m11/random-operations/start`. Confira a partir da pasta `stockroom`:
 
 ```bash
 python practice/check.py m11/random-operations

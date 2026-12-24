@@ -59,3 +59,14 @@ Verificado localmente el 24/12/2026 con Python 3.12.3 y 3.12.13 en Linux:
 - El README listaba M01 a M03 dos veces desde el Sprint 4. Se corrigió, y ahora el validador rechaza una entrada repetida, ausente o fuera de lugar.
 
 CI no compara las salidas de `--durations`, porque los tiempos cambian. El start del ejercicio de la prueba inestable no se ejecuta, porque solo falla a veces. Este registro no verifica: Windows ni Codex Review, que quedan en el PR.
+
+## Sprint 6
+
+Verificado localmente el 24/12/2026 con Python 3.12.3 y 3.12.13 en Linux:
+
+- Todos los comandos de los proyectos y de sus soluciones se ejecutaron con las dos versiones, y la salida coincide con el texto.
+- Las soluciones encuentran todos los defectos plantados de los 8 proyectos y 12 desafíos. La suite del propio proyecto encuentra los 131 de los catálogos, después de seis pruebas nuevas para detalles que antes no notaba.
+- El código de los quizzes se ejecutó, y cada salida coincide con la respuesta publicada.
+- Los proyectos, desafíos y evaluaciones se escribieron por separado y después se leyeron en conjunto en inglés. Las traducciones se leyeron por muestra.
+
+Lo que las comprobaciones no demuestran: la calidad de una respuesta a una pregunta o entrevista, que depende de la rúbrica y de la persona, y el tiempo de cada proyecto, que es una estimación. La CI no ejecuta las extensiones de los proyectos. Este registro no verifica: Windows ni Codex Review, que quedan en el PR.
